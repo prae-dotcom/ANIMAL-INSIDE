@@ -1,6 +1,6 @@
 /* =========================================================
    ANIMAL INSIDE — Vintage Soft Blue Edition
-   Shared Script: js/main.js (v2 — Visual FX + Shared Utilities)
+   Shared Script: js/main.js (v3 — Visual FX + Shared Utilities)
    ใช้ร่วมกันได้ทุกหน้า (index.html, about.html, quiz.html, result.html)
    วางไฟล์นี้ทับที่ js/main.js ได้เลย
    ========================================================= */
@@ -24,6 +24,7 @@
   /* ---------------------------------------------------------
      0. ฉีดสไตล์เอฟเฟกต์ (Vintage Soft Blue) อัตโนมัติ
         - แยกคลาสขึ้นต้นด้วย .ai- เพื่อไม่ให้ชนกับสไตล์เดิม
+        - ไม่ยุ่งกับ .site-header, ไม่ใส่แถบ progress และไม่มีปุ่มวงกลม #ai-back-to-top
      --------------------------------------------------------- */
   function injectEffectStyles() {
     if (document.getElementById('ai-fx-styles')) return;
@@ -31,7 +32,7 @@
     const style = document.createElement('style');
     style.id = 'ai-fx-styles';
     style.textContent = `
-      /* แก้ overflow-x: hidden ทั้ง 4 หน้า เพื่อให้ sticky header ทำงานได้เสถียรทุกเบราว์เซอร์ */
+      /* แก้ overflow-x: hidden ทั้ง 4 หน้า */
       @supports (overflow-x: clip) {
         body.home-page,
         body.about-page,
@@ -41,79 +42,7 @@
         }
       }
 
-      /* 1. แถบความคืบหน้าการอ่านด้านบนสุด */
-      #ai-scroll-progress {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 3px;
-        z-index: 120;
-        pointer-events: none;
-        transform-origin: left center;
-        transform: scaleX(0);
-        background: linear-gradient(90deg, #526D8B 0%, #8EA4BC 52%, #7C9281 100%);
-        box-shadow: 0 1px 8px rgba(82, 109, 139, 0.35);
-        opacity: 0;
-        transition: opacity 0.25s ease;
-        will-change: transform;
-      }
-
-      #ai-scroll-progress.is-visible {
-        opacity: 1;
-      }
-
-      /* 2. Frosted Sticky Header เมื่อเลื่อนหน้า */
-      .site-header.ai-sticky {
-        position: sticky;
-        top: 0;
-        z-index: 60;
-        transition:
-          background-color 0.32s ease,
-          backdrop-filter 0.32s ease,
-          -webkit-backdrop-filter 0.32s ease,
-          box-shadow 0.32s ease,
-          border-color 0.32s ease,
-          padding 0.32s ease;
-      }
-
-      body.home-page .site-header.ai-sticky,
-      body.about-page .site-header.ai-sticky,
-      body.quiz-page .site-header.ai-sticky,
-      body.result-page .site-header.ai-sticky {
-        position: sticky;
-        top: 0;
-        z-index: 60;
-        background-color: rgba(245, 243, 237, 0.35);
-      }
-
-      body.home-page .site-header.ai-sticky {
-        background-color: rgba(250, 248, 243, 0.35);
-      }
-
-      body.home-page .site-header.ai-sticky.is-scrolled,
-      body.about-page .site-header.ai-sticky.is-scrolled,
-      body.quiz-page .site-header.ai-sticky.is-scrolled,
-      body.result-page .site-header.ai-sticky.is-scrolled,
-      .site-header.ai-sticky.is-scrolled {
-        background-color: rgba(245, 243, 237, 0.86);
-        -webkit-backdrop-filter: blur(12px);
-        backdrop-filter: blur(12px);
-        border-bottom-color: rgba(82, 109, 139, 0.28);
-        box-shadow: 0 10px 28px rgba(38, 59, 86, 0.08);
-      }
-
-      body.home-page .site-header.ai-sticky.is-scrolled {
-        background-color: rgba(250, 248, 243, 0.86);
-      }
-
-      /* ซ่อนปุ่มกลับด้านบนเมื่อเปิดหน้าต่างแชร์ใน result.html (modal ใช้ z-index: 90) */
-      body.modal-open #ai-back-to-top {
-        opacity: 0 !important;
-        pointer-events: none !important;
-      }
-
-      /* 3. เฟดนุ่ม ๆ ตอนเปิด/เปลี่ยนหน้า */
+      /* 1. เฟดนุ่ม ๆ ตอนเปิด/เปลี่ยนหน้า */
       body.ai-page-leaving {
         opacity: 0;
         transform: translateY(-6px);
@@ -137,7 +66,7 @@
         animation: aiPageArrive 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
       }
 
-      /* 4. Scroll Reveal ที่เห็นชัดและละมุน */
+      /* 2. Scroll Reveal ที่เห็นชัดและละมุน */
       .ai-reveal {
         opacity: 0;
         transform: translateY(30px) scale(0.985);
@@ -153,7 +82,7 @@
         transform: translateY(0) scale(1);
       }
 
-      /* 5. บรรยากาศเมืองสีน้ำเงิน: ละอองดาว & แสงจันทร์ตามเมาส์ */
+      /* 3. บรรยากาศเมืองสีน้ำเงิน: ละอองดาว & แสงจันทร์ตามเมาส์ */
       #ai-ambient-layer {
         position: fixed;
         inset: 0;
@@ -215,7 +144,7 @@
         opacity: 1;
       }
 
-      /* 6. การ์ดสัตว์ + Pillar + Step: 3D Tilt, แสงกวาด & Ripple */
+      /* 4. การ์ดสัตว์ + Pillar + Step: 3D Tilt, แสงกวาด & Ripple */
       .creature-card,
       .ab-pillar,
       .ab-step,
@@ -293,67 +222,6 @@
         }
       }
 
-      /* 7. ปุ่มเลื่อนกลับด้านบนพร้อมวงแหวน Progress */
-      #ai-back-to-top {
-        position: fixed;
-        right: 22px;
-        bottom: 22px;
-        width: 48px;
-        height: 48px;
-        border-radius: 50%;
-        border: 1px solid rgba(82, 109, 139, 0.28);
-        background-color: rgba(255, 254, 252, 0.9);
-        -webkit-backdrop-filter: blur(8px);
-        backdrop-filter: blur(8px);
-        color: #263B56;
-        box-shadow: 0 10px 24px rgba(38, 59, 86, 0.12);
-        cursor: pointer;
-        display: grid;
-        place-items: center;
-        padding: 0;
-        z-index: 90;
-        opacity: 0;
-        transform: translateY(14px) scale(0.9);
-        pointer-events: none;
-        transition:
-          opacity 0.28s ease,
-          transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-          box-shadow 0.22s ease,
-          background-color 0.22s ease;
-      }
-
-      #ai-back-to-top.is-visible {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        pointer-events: auto;
-      }
-
-      #ai-back-to-top:hover {
-        background-color: #FFFFFF;
-        transform: translateY(-3px) scale(1.04);
-        box-shadow: 0 14px 28px rgba(38, 59, 86, 0.17);
-      }
-
-      #ai-back-to-top:active {
-        transform: translateY(-1px) scale(0.97);
-      }
-
-      #ai-back-to-top .ai-btt-ring {
-        position: absolute;
-        inset: -1px;
-        width: calc(100% + 2px);
-        height: calc(100% + 2px);
-        transform: rotate(-90deg);
-        pointer-events: none;
-      }
-
-      #ai-back-to-top .ai-btt-arrow {
-        width: 18px;
-        height: 18px;
-        position: relative;
-        z-index: 1;
-      }
-
       /* ประกายดาว ✦ ขยับนุ่ม ๆ ตอน Parallax */
       .ab-sparkle,
       .ab-blob,
@@ -364,7 +232,7 @@
         will-change: transform;
       }
 
-      /* รองรับโหมดลดการเคลื่อนไหวของระบบ (ยังคง sticky header & progress bar ไว้) */
+      /* รองรับโหมดลดการเคลื่อนไหวของระบบ */
       @media (prefers-reduced-motion: reduce) {
         body.ai-page-enter > main,
         body.ai-page-enter > .site-footer,
@@ -383,15 +251,6 @@
 
         #ai-cursor-aura {
           display: none !important;
-        }
-      }
-
-      @media (max-width: 600px) {
-        #ai-back-to-top {
-          right: 16px;
-          bottom: 16px;
-          width: 44px;
-          height: 44px;
         }
       }
     `;
@@ -548,7 +407,7 @@
   }
 
   /* ---------------------------------------------------------
-     2. ไฮไลต์เมนูนำทาง + Sticky Header + Reading Progress Bar
+     2. ไฮไลต์เมนูนำทาง
      --------------------------------------------------------- */
   function initActiveNav() {
     const navLinks = Array.from(document.querySelectorAll('.site-nav a'));
@@ -570,44 +429,6 @@
       matched.classList.add('active');
       matched.setAttribute('aria-current', 'page');
     }
-  }
-
-  function getScrollRatio() {
-    const doc = document.documentElement;
-    const maxScroll = Math.max(doc.scrollHeight - window.innerHeight, 0);
-    if (maxScroll <= 0) return 0;
-    return Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
-  }
-
-  function initHeaderAndProgress() {
-    const header = document.querySelector('.site-header');
-    if (header && !isArchiveMode()) {
-      header.classList.add('ai-sticky');
-    }
-
-    let progressBar = document.getElementById('ai-scroll-progress');
-    if (!progressBar) {
-      progressBar = document.createElement('div');
-      progressBar.id = 'ai-scroll-progress';
-      progressBar.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(progressBar);
-    }
-
-    const sync = () => {
-      const y = window.scrollY || 0;
-      const ratio = getScrollRatio();
-
-      if (header) {
-        header.classList.toggle('is-scrolled', y > 12);
-      }
-
-      progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
-      progressBar.classList.toggle('is-visible', y > 4 && ratio > 0.002);
-    };
-
-    sync();
-    window.addEventListener('scroll', sync, { passive: true });
-    window.addEventListener('resize', sync, { passive: true });
   }
 
   /* ---------------------------------------------------------
@@ -642,7 +463,6 @@
       return;
     }
 
-    // เก็บไว้เพื่อจัดจังหวะ stagger ทีละใบภายในกลุ่มเดียวกัน
     const pending = new Set();
 
     const finishReveal = (el) => {
@@ -651,7 +471,6 @@
       pending.delete(el);
       el.classList.add('ai-reveal-in');
 
-      // ล้างคลาสแอนิเมชันหลังจบเพื่อให้ hover / 3D tilt ทำงานลื่นที่สุด
       const delayMs = parseFloat(el.style.getPropertyValue('--ai-delay')) || 0;
       window.setTimeout(() => {
         el.classList.remove('ai-reveal', 'ai-reveal-in');
@@ -663,7 +482,6 @@
 
     targets.forEach((el, idx) => {
       const rect = el.getBoundingClientRect();
-      // ถ้าเลยขึ้นมาแล้วไม่ต้องซ่อนซ้ำ
       if (rect.bottom < 0) return;
 
       const isInitiallyVisible = rect.top <= foldLine;
@@ -706,7 +524,6 @@
       pending.forEach((el) => observer.observe(el));
     }
 
-    // ตัวกันเหนียว: หากเลื่อนเร็วหรือกด End ข้ามมา ให้เปิดทุกใบที่ขึ้นมาเหนือขอบล่างจอ
     const sweepVisible = () => {
       const limit = window.innerHeight * 0.95;
       let batch = 0;
@@ -737,7 +554,6 @@
   function initAtmosphereFX() {
     if (prefersReducedMotion()) return;
 
-    // 4.1 ละอองดาวนุ่ม ๆ ลอยเบา ๆ ด้านหลัง
     if (!document.getElementById('ai-ambient-layer')) {
       const layer = document.createElement('div');
       layer.id = 'ai-ambient-layer';
@@ -776,12 +592,9 @@
       document.body.prepend(layer);
     }
 
-    // 4.2 Parallax ตามเมาส์และ scroll สำหรับประกาย ✦ และ blob เดิม
-    // (ไม่ใส่ .decor-star ของ index.html เพราะตัวนั้นใช้ CSS keyframe transform scale อยู่แล้ว)
     const sparkles = Array.from(document.querySelectorAll('.ab-sparkle, .ql-sparkle, .res-sparkle'));
     const blobs = Array.from(document.querySelectorAll('.ab-blob, .decor-blob, .res-blob'));
 
-    // 4.3 แสงจันทร์สีน้ำเงินนุ่ม ๆ ตามเมาส์ (เฉพาะคอมพิวเตอร์)
     let aura = null;
     if (isFinePointer()) {
       aura = document.getElementById('ai-cursor-aura');
@@ -909,7 +722,6 @@
       }
     });
 
-    // เอฟเฟกต์ Ripple นุ่ม ๆ ตอนกดการ์ดหรือปุ่ม
     if (!prefersReducedMotion()) {
       document.addEventListener('pointerdown', (event) => {
         const target = event.target.closest('.creature-card, .btn-quiz');
@@ -932,12 +744,11 @@
   }
 
   /* ---------------------------------------------------------
-     6. เอฟเฟกต์เฟดเปลี่ยนหน้า + ปุ่มกลับด้านบนพร้อมวงแหวน Progress
+     6. เอฟเฟกต์เฟดเปลี่ยนหน้า
      --------------------------------------------------------- */
   function initPageTransitions() {
     if (prefersReducedMotion()) return;
 
-    // เฟดเข้ามาเบา ๆ เมื่อโหลดหน้า (ยกเว้นโหมดซองจดหมายของ result.html)
     if (!isArchiveMode()) {
       document.body.classList.add('ai-page-enter');
       window.setTimeout(() => {
@@ -945,7 +756,6 @@
       }, 650);
     }
 
-    // คืนค่าปกติเมื่อกดปุ่ม Back ของเบราว์เซอร์ (bfcache)
     window.addEventListener('pageshow', () => {
       document.body.classList.remove('ai-page-leaving');
     });
@@ -987,63 +797,6 @@
         window.location.href = destUrl.href;
       }, 220);
     });
-  }
-
-  function initBackToTop() {
-    if (document.getElementById('ai-back-to-top')) return;
-
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.id = 'ai-back-to-top';
-    btn.setAttribute('aria-label', 'เลื่อนกลับด้านบน');
-    btn.title = 'กลับด้านบน';
-
-    const radius = 22;
-    const circumference = 2 * Math.PI * radius;
-
-    btn.innerHTML = `
-      <svg class="ai-btt-ring" viewBox="0 0 48 48" aria-hidden="true">
-        <circle cx="24" cy="24" r="${radius}" fill="none" stroke="rgba(142,164,188,0.22)" stroke-width="2" />
-        <circle
-          class="ai-btt-progress"
-          cx="24" cy="24" r="${radius}"
-          fill="none"
-          stroke="#526D8B"
-          stroke-width="2.2"
-          stroke-linecap="round"
-          stroke-dasharray="${circumference.toFixed(2)}"
-          stroke-dashoffset="${circumference.toFixed(2)}"
-        />
-      </svg>
-      <svg class="ai-btt-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polyline points="18 15 12 9 6 15"></polyline>
-      </svg>
-    `;
-
-    document.body.appendChild(btn);
-
-    const ringCircle = btn.querySelector('.ai-btt-progress');
-
-    const sync = () => {
-      const ratio = getScrollRatio();
-      const show = window.scrollY > 360;
-      btn.classList.toggle('is-visible', show);
-      if (ringCircle) {
-        const offset = circumference * (1 - ratio);
-        ringCircle.style.strokeDashoffset = offset.toFixed(2);
-      }
-    };
-
-    btn.addEventListener('click', () => {
-      window.scrollTo({
-        top: 0,
-        behavior: prefersReducedMotion() ? 'auto' : 'smooth'
-      });
-    });
-
-    sync();
-    window.addEventListener('scroll', sync, { passive: true });
-    window.addEventListener('resize', sync, { passive: true });
   }
 
   /* ---------------------------------------------------------
@@ -1130,12 +883,10 @@
   function init() {
     injectEffectStyles();
     initActiveNav();
-    initHeaderAndProgress();
     initScrollReveal();
     initAtmosphereFX();
     initCardInteractions();
     initPageTransitions();
-    initBackToTop();
     initSmoothAnchors();
     initSavedResultLinks();
     initFooterYear();

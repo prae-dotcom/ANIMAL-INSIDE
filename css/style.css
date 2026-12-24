@@ -58,16 +58,23 @@ img {
 }
 
 /* =========================================
-2. แถบนำทางด้านบน (Minimal Editorial)
+2. แถบนำทางด้านบน (Full-Width Transparent Editorial)
    ========================================= */
 .site-header {
+  position: relative;
+  z-index: 1;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 28px 32px;
-  border-bottom: 1px solid rgba(155, 175, 196, 0.35);
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 20px 32px;
+  background-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  border-bottom: 1px solid rgba(155, 175, 196, 0.45);
 }
 
 .brand-logo {
@@ -518,7 +525,6 @@ body.home-page {
   overflow-x: clip;
 }
 
-body.home-page .site-header,
 body.home-page .container,
 body.home-page .site-footer {
   position: relative;
