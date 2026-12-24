@@ -2839,9 +2839,8 @@
         ? `https://line.me/R/share?text=${encTextWithUrl}`
         : `https://social-plugins.line.me/lineit/share?url=${encUrl}&text=${encText}`;
 
-      // X (Twitter): ส่งข้อความ + \n + ลิงก์รวมใน text= ตัวเดียว เพื่อให้ขึ้นบรรทัดใหม่พร้อมลิงก์สีฟ้าเหมือนในภาพ
+      // X (Twitter): ใช้ลิงก์เว็บตรง twitter.com/intent/tweet?text= ไม่ใช้ intent:// ซ้อน
       const xWeb = `https://twitter.com/intent/tweet?text=${encTextWithUrl}`;
-      const xIntent = `intent://post?message=${encTextWithUrl}#Intent;scheme=twitter;package=com.twitter.android;S.browser_fallback_url=${encodeURIComponent(xWeb)};end`;
 
       const tgWeb = `https://t.me/share/url?url=${encUrl}&text=${encText}`;
       const bskyWeb = `https://bsky.app/intent/compose?text=${encTextWithUrl}`;
@@ -2874,7 +2873,7 @@
         env
       );
       applyShareAnchor(shareLineLink, lineUrl, null, env);
-      applyShareAnchor(shareXLink, xWeb, xIntent, env);
+      applyShareAnchor(shareXLink, xWeb, null, env);
 
       applyShareAnchor(
         shareTgLink,
@@ -3781,11 +3780,22 @@
       showFeedback('เปิดหน้าสร้าง Pin บน Pinterest แล้วครับ');
     });
 
-    // Instagram: ลองเปิด Share Sheet ของเครื่องก่อนเพื่อให้เลือกส่งแชท IG ได้ (ถ้าไม่รองรับให้คัดลอกข้อความ+ลิงก์แล้วเปิด DM)
+    // X: บังคับใช้ intent/tweet แบบรวมข้อความ+\n+ลิงก์ เพื่อให้ขึ้นบรรทัดตรงเหมือนในภาพ
+    shareXLink.addEventListener('click', (event) => {
+      if (!currentAnimalKey) return;
+      const shareText = buildShareText(currentAnimalKey);
+      const shareUrl = buildShareUrl();
+      const xWeb = `https://twitter.com/intent/tweet?text=${encodeURIComponent(`${shareText}\n${shareUrl}`)}`;
+
+      event.preventDefault();
+      window.open(xWeb, '_blank', 'noopener,noreferrer');
+      showFeedback('เปิดหน้าโพสต์ X แล้วครับ');
+    });
+
+    // Instagram: เปิด Share Sheet ของเครื่องก่อน (รองรับทั้งเบราว์เซอร์ปกติและ In-App Browser ที่รองรับ)
     shareIgBtn.addEventListener('click', async (event) => {
       if (!currentAnimalKey) return;
 
-      const env = getShareEnv();
       const shareUrl = buildShareUrl();
       const shareText = buildShareText(currentAnimalKey);
       const textWithUrl = `${shareText}\n${shareUrl}`;
@@ -3794,39 +3804,25 @@
         navigator.clipboard.writeText(textWithUrl).catch(() => {});
       }
 
-      if (env.isMobile && !env.isInAppBrowser && typeof navigator.share === 'function') {
+      if (typeof navigator.share === 'function') {
         event.preventDefault();
-        const sharePayload = {
-          title: `ANIMAL INSIDE — ${animalProfiles[currentAnimalKey].nameTh}`,
-          text: shareText,
-          url: shareUrl
-        };
-
         try {
-          const blob = await getOrCreateResultBlob(currentAnimalKey);
-          const file = new File([blob], `animal-inside-${currentAnimalKey}.png`, { type: 'image/png' });
-          if (typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) {
-            sharePayload.files = [file];
-          }
-        } catch (err) {
-          // ถ้าเตรียมไฟล์รูปไม่ทัน ให้แชร์แค่ข้อความกับลิงก์
-        }
-
-        try {
-          await navigator.share(sharePayload);
-          showFeedback('เปิดเมนูแชร์แล้ว เลือก Instagram เพื่อส่งต่อได้เลยครับ');
+          await navigator.share({
+            title: `ANIMAL INSIDE — ${animalProfiles[currentAnimalKey].nameTh}`,
+            text: shareText,
+            url: shareUrl
+          });
+          showFeedback('เปิดเมนูแชร์แล้ว เลือก Instagram เพื่อส่งแชทได้เลยครับ');
           return;
         } catch (err) {
           if (err && err.name === 'AbortError') {
             showFeedback('ยกเลิกการแชร์แล้วครับ');
             return;
           }
-          window.location.href = shareIgBtn.href;
-          return;
         }
       }
 
-      showFeedback('คัดลอกข้อความ+ลิงก์แล้ว — กำลังเปิดหน้าแชท Instagram เพื่อเลือกเพื่อนและกดวางส่งได้เลยครับ');
+      showFeedback('คัดลอกข้อความ+ลิงก์แล้ว — เปิด Instagram แล้ววางในแชทได้เลยครับ');
     });
 
     shareCopyTextBtn.addEventListener('click', handleCopyShareText);
