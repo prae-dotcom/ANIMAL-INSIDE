@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -1769,8 +1770,8 @@
             <span>Tumblr</span>
           </a>
 
-          <!-- Instagram (บันทึกรูปเพื่อไปลง Story / โพสต์) -->
-          <button type="button" class="share-item" id="share-ig-btn">
+          <!-- Instagram (บันทึกรูปแล้วเปิด Instagram เพื่อนำไปลง Story / โพสต์) -->
+          <a class="share-item" id="share-ig-btn" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
             <span class="share-icon-box is-full-badge">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <defs>
@@ -1787,7 +1788,7 @@
               </svg>
             </span>
             <span>Instagram</span>
-          </button>
+          </a>
 
           <!-- อีเมล -->
           <a class="share-item" id="share-mail-link">
@@ -2753,8 +2754,9 @@
       shareBskyLink.href = `https://bsky.app/intent/compose?text=${encodeURIComponent(textWithUrl)}`;
       shareRedditLink.href = `https://www.reddit.com/submit?url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(shareText)}`;
       shareLiLink.href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`;
-      sharePinLink.href = `https://pinterest.com/pin/create/button/?url=${encodeURIComponent(shareUrl)}&description=${encodeURIComponent(shareText)}`;
+      sharePinLink.href = `https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(shareUrl)}&description=${encodeURIComponent(shareText)}`;
       shareTumblrLink.href = `https://www.tumblr.com/widgets/share/tool?canonicalUrl=${encodeURIComponent(shareUrl)}&caption=${encodeURIComponent(shareText)}`;
+      shareIgBtn.href = 'https://www.instagram.com/';
       shareMailLink.href = `mailto:?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(textWithUrl)}`;
       shareSmsLink.href = `sms:?body=${encodeURIComponent(textWithUrl)}`;
     }
@@ -3563,7 +3565,7 @@
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
     }
 
     async function handleCopyLink() {
@@ -3685,11 +3687,26 @@
     });
 
     // ปุ่มเสริมภายในแผง "แอปอื่น ๆ"
+    let isDownloadingIg = false;
     shareIgBtn.addEventListener('click', () => {
-      handleDownloadImage(
-        shareIgBtn,
-        'บันทึกรูปผลลัพธ์แล้ว เปิด Instagram เพื่อเลือกรูปนี้ลง Story หรือโพสต์ได้เลยครับ'
-      );
+      if (!currentAnimalKey || isDownloadingIg) return;
+      isDownloadingIg = true;
+      const cacheKey = getCardCacheKey(currentAnimalKey);
+
+      if (cachedCardKey === cacheKey && cachedCardBlob) {
+        downloadBlob(cachedCardBlob, `animal-inside-${currentAnimalKey}.png`);
+        showFeedback('บันทึกรูปผลลัพธ์แล้ว และกำลังเปิด Instagram — เลือกรูปลง Story หรือโพสต์ได้เลยครับ');
+        setTimeout(() => {
+          isDownloadingIg = false;
+        }, 600);
+      } else {
+        handleDownloadImage(
+          null,
+          'บันทึกรูปผลลัพธ์แล้ว เปิด Instagram เพื่อเลือกรูปนี้ลง Story หรือโพสต์ได้เลยครับ'
+        ).finally(() => {
+          isDownloadingIg = false;
+        });
+      }
     });
     shareCopyTextBtn.addEventListener('click', handleCopyShareText);
 
