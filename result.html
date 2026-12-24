@@ -2838,7 +2838,8 @@
       const lineUrl = env.isMobile
         ? `https://line.me/R/share?text=${encTextWithUrl}`
         : `https://social-plugins.line.me/lineit/share?url=${encUrl}&text=${encText}`;
-      const xWeb = `https://x.com/intent/post?text=${encTextWithUrl}`;
+      const xWeb = `https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}`;
+      const xIntent = `intent://post?message=${encTextWithUrl}#Intent;scheme=twitter;package=com.twitter.android;S.browser_fallback_url=${encodeURIComponent(xWeb)};end`;
       const tgWeb = `https://t.me/share/url?url=${encUrl}&text=${encText}`;
       const bskyWeb = `https://bsky.app/intent/compose?text=${encTextWithUrl}`;
       const redditWeb = `https://www.reddit.com/submit?url=${encUrl}&title=${encText}`;
@@ -2870,12 +2871,7 @@
         env
       );
       applyShareAnchor(shareLineLink, lineUrl, null, env);
-      applyShareAnchor(
-        shareXLink,
-        xWeb,
-        `intent://post?message=${encTextWithUrl}#Intent;scheme=twitter;package=com.twitter.android;S.browser_fallback_url=${encodeURIComponent(xWeb)};end`,
-        env
-      );
+      applyShareAnchor(shareXLink, xWeb, xIntent, env);
 
       applyShareAnchor(
         shareTgLink,
