@@ -1616,7 +1616,7 @@
             id="share-fb-link"
             target="_blank"
             rel="noopener noreferrer"
-            title="แชร์ลง Facebook"
+            title="โพสต์ลงหน้าฟีด Facebook"
             aria-label="Facebook"
           >
             <span class="share-icon-box is-full-badge">
@@ -1654,7 +1654,7 @@
             <span>Messenger</span>
           </a>
 
-          <!-- Instagram (ย้ายขึ้นมาแถบหลัก: มือถือส่งเฉพาะไฟล์รูปผ่าน OS Share Sheet) -->
+          <!-- Instagram (เปิดหน้าส่งข้อความ DM) -->
           <a class="share-item" id="share-ig-btn" href="https://www.instagram.com/direct/inbox/" target="_blank" rel="noopener noreferrer">
             <span class="share-icon-box is-full-badge">
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -2313,12 +2313,11 @@
 
     function detectArchiveMode(params, urlAnimal, urlScores) {
       if (!urlAnimal || !animalProfiles[urlAnimal]) return false;
-      if (urlScores) return false; // มีคะแนนแนบมา = ลิงก์ผลลัพธ์ที่แชร์
+      if (urlScores) return false;
 
       const fromParam = params.get('from');
       if (fromParam === 'about' || params.get('view') === 'archive') return true;
 
-      // รองรับกรณีคลิกมาจาก about.html แม้ยังไม่ได้เติม ?from=about
       try {
         if (document.referrer) {
           const refUrl = new URL(document.referrer);
@@ -2328,7 +2327,6 @@
         // ข้ามกรณี referrer อ่านค่าไม่ได้
       }
 
-      // กรณีเปิด ?animal=... ตรง ๆ โดยไม่ตรงกับผลแบบทดสอบของตัวเอง
       if (!savedResult || savedResult.animal !== urlAnimal) return true;
       return false;
     }
@@ -2479,7 +2477,6 @@
       });
     }
 
-    // แปลงคะแนนดิบเป็นเปอร์เซ็นต์สัดส่วนด้วย Largest Remainder Method ให้ผลรวมเท่ากับ 100%
     function calculateDisplayPercentages(scoresObj, activeKey) {
       const items = animalOrder.map((key, orderIndex) => ({
         key,
@@ -2736,10 +2733,10 @@
         window.scrollTo({ top: Math.max((container ? container.offsetTop : 0) - 16, 0), behavior: 'smooth' });
       }
     }
+
     /* =========================================
        ระบบแชร์: ป๊อปอัปแสดงภาพผลลัพธ์ + แถบแอปแชร์ + แผงแอปอื่น ๆ
        ========================================= */
-    // ลิงก์เว็บจริงสำหรับใช้แชร์และคัดลอกลิงก์
     const SITE_URL = 'https://prae-dotcom.github.io/ANIMAL-INSIDE/';
 
     function buildShareUrl() {
@@ -2749,7 +2746,6 @@
       const url = new URL(window.location.href);
       url.search = '';
       url.hash = '';
-      // ตัดชื่อไฟล์ result.html และ ?animal=... ออก ให้เหลือลิงก์หน้าแรกของเว็บ
       if (url.protocol === 'file:') {
         url.pathname = url.pathname.replace(/[^/]*$/, 'index.html');
       } else {
@@ -2789,7 +2785,6 @@
         el.href = webUrl;
       }
 
-      // บนมือถือ ไม่ใส่ target="_blank" เพื่อให้ OS ส่งต่อไปยังแอปที่ติดตั้งและล็อกอินไว้แล้วผ่าน Universal Link / App Link / Intent โดยตรง
       if (env.isMobile) {
         el.removeAttribute('target');
         el.removeAttribute('rel');
@@ -2834,7 +2829,6 @@
       shareUrlInput.value = shareUrl;
       sharePreviewImg.alt = `ภาพการ์ดผลลัพธ์ ${data.nameTh} (${data.nameEn})`;
 
-      // Web URL มาตรฐาน (ใช้บนคอมพิวเตอร์ และเป็น fallback บนมือถือกรณีไม่ได้ติดตั้งแอป)
       const fbWeb = `https://www.facebook.com/sharer/sharer.php?u=${encUrl}`;
       const messengerWeb = 'https://www.messenger.com/';
       const messengerIos = `fb-messenger://share/?link=${encUrl}`;
@@ -2844,7 +2838,7 @@
       const lineUrl = env.isMobile
         ? `https://line.me/R/share?text=${encTextWithUrl}`
         : `https://social-plugins.line.me/lineit/share?url=${encUrl}&text=${encText}`;
-      const xWeb = `https://x.com/intent/tweet?text=${encText}&url=${encUrl}`;
+      const xWeb = `https://x.com/intent/post?text=${encTextWithUrl}`;
       const tgWeb = `https://t.me/share/url?url=${encUrl}&text=${encText}`;
       const bskyWeb = `https://bsky.app/intent/compose?text=${encTextWithUrl}`;
       const redditWeb = `https://www.reddit.com/submit?url=${encUrl}&title=${encText}`;
@@ -2856,7 +2850,6 @@
       const tumblrWeb = `https://www.tumblr.com/widgets/share/tool?canonicalUrl=${encUrl}&caption=${encText}`;
       const igWeb = 'https://www.instagram.com/direct/inbox/';
 
-      // แถบหลัก (Android ใช้ intent:// พร้อม fallback เพื่อเด้งเข้าแอปที่ล็อกอินไว้อยู่แล้วทันทีโดยไม่ค้างหน้าล็อกอินบนเว็บ)
       applyShareAnchor(shareFbLink, fbWeb, null, env);
       applyShareAnchor(
         shareMessengerLink,
@@ -2880,11 +2873,10 @@
       applyShareAnchor(
         shareXLink,
         xWeb,
-        `intent://x.com/intent/tweet?text=${encText}&url=${encUrl}#Intent;scheme=https;package=com.twitter.android;S.browser_fallback_url=${encodeURIComponent(xWeb)};end`,
+        `intent://post?message=${encTextWithUrl}#Intent;scheme=twitter;package=com.twitter.android;S.browser_fallback_url=${encodeURIComponent(xWeb)};end`,
         env
       );
 
-      // แผง "แอปอื่น ๆ"
       applyShareAnchor(
         shareTgLink,
         tgWeb,
@@ -2978,7 +2970,7 @@
           await navigator.clipboard.writeText(text);
           return;
         } catch (err) {
-          // กรณีเปิดผ่าน file:// หรือเบราว์เซอร์บล็อก Clipboard API ให้ fallback ไปใช้ execCommand ด้านล่าง
+          // fallback
         }
       }
       const temp = document.createElement('textarea');
@@ -3115,7 +3107,7 @@
           const img = await loadImage(data.image, isExternal);
           return { img, isPhoto: true };
         } catch (err) {
-          // หากรูปจริงโหลดไม่ขึ้นให้ใช้ตราลายเส้นแทน
+          // fallback
         }
       }
       const svgUrl = buildSvgDataUrl(data.emblemSvg, data.accent);
@@ -3154,7 +3146,6 @@
       ctx.drawImage(img, (iw - sw) * rx, (ih - sh) * ry, sw, sh, dx, dy, dw, dh);
     }
 
-    /* สร้างภาพผลลัพธ์: รวมทุกส่วนแบบคร่าว ๆ ยกเว้น Reflection Note ที่ใส่เต็มทั้งหมด (ไม่ใส่ร่องรอยคำตอบ 8 สัตว์) */
     async function renderResultCanvas(key, preferRealImage = true) {
       if (document.fonts && document.fonts.ready) {
         await document.fonts.ready;
@@ -3173,22 +3164,19 @@
       const W = 1080;
       const cardX = 72;
       const cardY = 154;
-      const cardW = W - cardX * 2; // 936
+      const cardW = W - cardX * 2;
       const cardPadX = 52;
-      const innerX = cardX + cardPadX; // 124
-      const innerW = cardW - cardPadX * 2; // 832
+      const innerX = cardX + cardPadX;
+      const innerW = cardW - cardPadX * 2;
 
       const artwork = await loadArtworkForCanvas(data, preferRealImage);
-
-      // วัดขนาดตัวหนังสือและจัดหน้าก่อนเพื่อคำนวณความสูงภาพอัตโนมัติ (ข้อความไม่โดนตัด)
       const measureCtx = document.createElement('canvas').getContext('2d');
 
-      // ส่วน Hero (กรอบโปสการ์ดซ้าย + ชื่อ/คำโปรย/คีย์เวิร์ดขวา)
       const postcardCenterX = innerX + 122;
       const frameW = 232;
       const frameH = 272;
       const heroTextX = innerX + 276;
-      const heroTextW = innerW - 276; // 556
+      const heroTextW = innerW - 276;
 
       measureCtx.font = `400 20.5px ${bodyFont}`;
       const taglineLines = wrapCanvasText(measureCtx, data.tagline, heroTextW);
@@ -3204,19 +3192,17 @@
       const rightHeroH = 26 + 34 + 66 + taglineLines.length * taglineLineH + 18 + keywordsH;
       const heroBlockH = Math.max(284, rightHeroH);
 
-      // ส่วน Reflection Note (แสดงแบบเต็มทุกประโยค)
       measureCtx.font = `400 20.5px ${bodyFont}`;
       const storyLines = wrapCanvasText(measureCtx, data.story, innerW);
       const storyLineH = 35;
       const storyBlockH = 32 + storyLines.length * storyLineH;
 
-      // กล่องคู่: จุดแข็ง + ข้อความฝากไว้ให้ใจ & มุมโปรด
       const duoGap = 20;
-      const colW = (innerW - duoGap) / 2; // 406
+      const colW = (innerW - duoGap) / 2;
       const boxPadX = 24;
       const boxPadTop = 22;
       const boxPadBottom = 22;
-      const colTextW = colW - boxPadX * 2; // 358
+      const colTextW = colW - boxPadX * 2;
 
       measureCtx.font = `400 21px ${displayFont}`;
       const strengthsTitleLines = wrapCanvasText(measureCtx, 'จุดแข็งที่ค่อย ๆ เปล่งประกาย', colTextW);
@@ -3245,15 +3231,14 @@
         noteTitleLines.length * boxTitleLineH +
         12 +
         gentleLines.length * gentleLineH +
-        14 + // ช่องว่างก่อนเส้นประ
-        12 + // ช่องว่างหลังเส้นประ
-        22 + // label มุมโปรด
+        14 +
+        12 +
+        22 +
         cornerLines.length * cornerLineH +
         boxPadBottom;
 
       const duoH = Math.max(leftBoxH, rightBoxH);
 
-      // การ์ดเพื่อนเดินเมือง (แบบคร่าว ๆ)
       const subPadX = 26;
       const subPadY = 18;
       const subTextW = innerW - subPadX * 2;
@@ -3262,7 +3247,6 @@
       const subLineH = 27;
       const matchBoxH = subPadY + 24 + 36 + matchDescLines.length * subLineH + subPadY;
 
-      // การ์ดอีกด้านที่แอบซ่อนอยู่ (แสดงเฉพาะเมื่อมีคะแนนจริงหรือจากลิงก์แชร์)
       let runnerDescLines = [];
       let runnerBoxH = 0;
       if (runnerData) {
@@ -3271,7 +3255,6 @@
         runnerBoxH = subPadY + 24 + 36 + runnerDescLines.length * subLineH + subPadY;
       }
 
-      // คำนวณพิกัดแนวตั้งแต่ละช่วง
       const heroStartY = cardY + 38;
       const divider1Y = heroStartY + heroBlockH + 28;
       const storyStartY = divider1Y + 24;
@@ -3283,17 +3266,14 @@
       const cardH = cardBottomY - cardY;
       const H = cardBottomY + 84;
 
-      // สร้าง Canvas จริงด้วยความสูงที่คำนวณได้
       const canvas = document.createElement('canvas');
       canvas.width = W;
       canvas.height = H;
       const ctx = canvas.getContext('2d');
 
-      // พื้นหลังสีครีมไอวอรี
       ctx.fillStyle = '#F5F3ED';
       ctx.fillRect(0, 0, W, H);
 
-      // แผ่นสีน้ำอ่อนมุมบนซ้ายและล่างขวา
       ctx.save();
       ctx.fillStyle = 'rgba(195, 211, 227, 0.44)';
       ctx.beginPath();
@@ -3314,7 +3294,6 @@
       ctx.fill();
       ctx.restore();
 
-      // กรอบกระดาษบางและจุดมุมทั้งสี่
       drawRoundRect(ctx, 32, 32, W - 64, H - 64, 12);
       ctx.strokeStyle = 'rgba(155, 175, 196, 0.42)';
       ctx.lineWidth = 2;
@@ -3332,13 +3311,11 @@
         ctx.fill();
       });
 
-      // ดวงดาววิ้งเล็ก ๆ รอบกรอบ
       drawSparkle(ctx, 98, 108, 12, 'rgba(147, 166, 138, 0.65)');
       drawSparkle(ctx, 976, 118, 15, 'rgba(142, 164, 188, 0.58)');
       drawSparkle(ctx, 108, H - 88, 12, 'rgba(142, 164, 188, 0.52)');
       drawSparkle(ctx, 964, H - 98, 14, 'rgba(184, 197, 177, 0.72)');
 
-      // โลโก้ด้านบน
       ctx.textBaseline = 'alphabetic';
       ctx.font = `600 30px "Cormorant Garamond", serif`;
       const part1 = 'ANIMAL ';
@@ -3357,7 +3334,6 @@
       ctx.fillStyle = '#526D8B';
       ctx.fillText(`YOUR QUIET REFLECTION · ISSUE NO. ${data.number}`, W / 2, 124);
 
-      // การ์ดสีขาวกลางภาพ
       ctx.save();
       ctx.shadowColor = 'rgba(38, 59, 86, 0.08)';
       ctx.shadowBlur = 30;
@@ -3372,7 +3348,6 @@
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      // 1) ส่วน Hero: กรอบโปสการ์ดซ้าย
       const postcardCenterY = heroStartY + heroBlockH / 2;
       ctx.save();
       ctx.translate(postcardCenterX, postcardCenterY);
@@ -3418,7 +3393,6 @@
       ctx.fillText(data.nameEn, artX + artSize - 2, 108);
       ctx.restore();
 
-      // 1) ส่วน Hero: ข้อความฝั่งขวา
       ctx.textAlign = 'left';
       ctx.textBaseline = 'top';
       let hy = heroStartY + (heroBlockH - rightHeroH) / 2;
@@ -3466,7 +3440,6 @@
         hy += keywordLayout.pillH + keywordRowGap;
       });
 
-      // เส้นคั่นที่ 1
       ctx.strokeStyle = 'rgba(155, 175, 196, 0.36)';
       ctx.lineWidth = 1.2;
       ctx.beginPath();
@@ -3474,7 +3447,6 @@
       ctx.lineTo(innerX + innerW, divider1Y);
       ctx.stroke();
 
-      // 2) Reflection Note (เต็มทั้งหมด)
       ctx.textAlign = 'left';
       ctx.textBaseline = 'top';
       ctx.font = `italic 19.5px "Cormorant Garamond", serif`;
@@ -3489,7 +3461,6 @@
         sy += storyLineH;
       });
 
-      // เส้นคั่นที่ 2
       ctx.strokeStyle = 'rgba(155, 175, 196, 0.36)';
       ctx.lineWidth = 1.2;
       ctx.beginPath();
@@ -3497,11 +3468,9 @@
       ctx.lineTo(innerX + innerW, divider2Y);
       ctx.stroke();
 
-      // 3) กล่องคู่: จุดแข็ง + ข้อความฝากไว้ให้ใจ & มุมโปรด
       const leftBoxX = innerX;
       const rightBoxX = innerX + colW + duoGap;
 
-      // กล่องซ้าย: จุดแข็ง
       drawRoundRect(ctx, leftBoxX, duoStartY, colW, duoH, 8);
       ctx.fillStyle = '#FAF9F6';
       ctx.fill();
@@ -3531,7 +3500,6 @@
         ly += bulletGap;
       });
 
-      // กล่องขวา: ข้อความพักใจ & มุมโปรด
       drawRoundRect(ctx, rightBoxX, duoStartY, colW, duoH, 8);
       ctx.fillStyle = 'rgba(184, 197, 177, 0.17)';
       ctx.fill();
@@ -3556,7 +3524,6 @@
       });
       ry += 14;
 
-      // เส้นประคั่นมุมโปรด
       ctx.save();
       ctx.setLineDash([5, 5]);
       ctx.strokeStyle = 'rgba(147, 166, 138, 0.62)';
@@ -3580,7 +3547,6 @@
         ry += cornerLineH;
       });
 
-      // Helper วาดการ์ดย่อยด้านล่าง (แบบคร่าว ๆ)
       function drawSummarySubcard(yPos, boxH, bgColor, eyebrowText, thaiLabel, infoObj, descLines) {
         drawRoundRect(ctx, innerX, yPos, innerW, boxH, 8);
         ctx.fillStyle = bgColor;
@@ -3619,7 +3585,6 @@
         });
       }
 
-      // 4) เพื่อนเดินเมืองที่เข้าจังหวะกัน (คร่าว ๆ)
       drawSummarySubcard(
         matchStartY,
         matchBoxH,
@@ -3630,7 +3595,6 @@
         matchDescLines
       );
 
-      // 5) อีกด้านที่แอบซ่อนอยู่ (คร่าว ๆ — เฉพาะเมื่อมีคะแนนจริงหรือลิงก์แชร์)
       if (runnerData) {
         drawSummarySubcard(
           runnerStartY,
@@ -3643,7 +3607,6 @@
         );
       }
 
-      // ท้ายภาพ
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.font = `400 18px "Cormorant Garamond", serif`;
@@ -3786,7 +3749,6 @@
     shareUrlInput.addEventListener('click', () => shareUrlInput.select());
     shareDownloadImgBtn.addEventListener('click', () => handleDownloadImage(shareDownloadImgBtn));
 
-    // กาง/ซ่อนแผง "แอปอื่น ๆ"
     shareMoreBtn.addEventListener('click', () => {
       setMorePanelExpanded(shareMorePanel.hidden);
     });
@@ -3801,7 +3763,7 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(shareText).catch(() => {});
       }
-      showFeedback('เปิดหน้าโพสต์ Facebook แล้ว (คัดลอกแคปชันไว้ให้แล้ว กดวางในโพสต์ได้เลยครับ)');
+      showFeedback('เปิดหน้า Facebook แล้ว (คัดลอกแคปชันไว้ให้แล้ว กดวางในโพสต์ได้เลยครับ)');
     });
 
     // Messenger: คัดลอกข้อความ+ลิงก์เผื่อวางในแชท
@@ -3814,123 +3776,28 @@
       }
       showFeedback(
         env.isMobile
-          ? 'คัดลอกข้อความ+ลิงก์แล้ว กำลังเปิดแอป Messenger — กดวางในแชทเพื่อส่งได้เลยครับ'
+          ? 'คัดลอกข้อความ+ลิงก์แล้ว กำลังเปิดแอป Messenger — กดวางในแชทได้เลยครับ'
           : 'คัดลอกข้อความ+ลิงก์แล้ว เปิด Messenger เพื่อเลือกเพื่อนแล้วกดวาง (Ctrl+V) ส่งได้เลยครับ'
       );
-    });
-
-    // X
-    shareXLink.addEventListener('click', () => {
-      if (!currentAnimalKey) return;
-      showFeedback('เปิดหน้าโพสต์ X พร้อมแนบลิงก์แล้วครับ');
     });
 
     // Pinterest
     sharePinLink.addEventListener('click', () => {
       if (!currentAnimalKey) return;
-      showFeedback('เปิดหน้าสร้าง Pin บน Pinterest แล้ว (ใช้รูปตัวสัตว์ประจำผลลัพธ์ — หากอยากใช้รูปการ์ดเต็ม ๆ กด “บันทึกรูป” แล้วอัปโหลดใน Pinterest ได้ครับ)');
+      showFeedback('เปิดหน้าสร้าง Pin บน Pinterest แล้วครับ');
     });
 
-    // Instagram: มือถือส่งเฉพาะไฟล์รูปผ่าน OS Share Sheet เพื่อไม่ให้ iOS/Android ตัด IG ออก
-    let isDownloadingIg = false;
-    shareIgBtn.addEventListener('click', (event) => {
-      if (!currentAnimalKey || isDownloadingIg) return;
-      const env = getShareEnv();
-      const cacheKey = getCardCacheKey(currentAnimalKey);
+    // Instagram: เปิดหน้าส่งข้อความ (DM) ตามภาพแรก และคัดลอกข้อความ+ลิงก์ไว้ให้กดวาง
+    shareIgBtn.addEventListener('click', () => {
+      if (!currentAnimalKey) return;
       const textWithUrl = `${buildShareText(currentAnimalKey)}\n${buildShareUrl()}`;
-      const readyBlob = cachedCardKey === cacheKey && cachedCardBlob ? cachedCardBlob : null;
-
-      // ห้าม await ก่อน navigator.share เพื่อกัน iOS Safari ตัดสิทธิ์ user gesture
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(textWithUrl).catch(() => {});
       }
-
-      // 1) มือถือที่รองรับ OS Share Sheet (Chrome Android / Safari iOS)
-      // หมายเหตุ: IG ไม่มีลิงก์เปิดหน้าส่ง DM ตรงจากเว็บ จึงต้องเปิดผ่านเมนูแชร์ของเครื่องแล้วเลือก Instagram แชท/Direct
-      if (env.isMobile && navigator.share) {
-        if (navigator.canShare && readyBlob) {
-          const file = new File([readyBlob], `animal-inside-${currentAnimalKey}.png`, { type: 'image/png' });
-          if (navigator.canShare({ files: [file] })) {
-            event.preventDefault();
-            isDownloadingIg = true;
-            showFeedback('คัดลอกข้อความ+ลิงก์ไว้ให้แล้ว เลือก Instagram (แชท/Direct) เพื่อเข้าหน้าส่งให้เพื่อนได้เลยครับ');
-            navigator
-              .share({ files: [file] })
-              .catch((err) => {
-                if (err && err.name !== 'AbortError') {
-                  showFeedback('เปิดเมนูส่งรูปไม่สำเร็จ ลองกด “บันทึกรูป” ด้านข้างแทนนะครับ');
-                }
-              })
-              .finally(() => {
-                isDownloadingIg = false;
-              });
-            return;
-          }
-        }
-
-        if (!readyBlob && navigator.canShare) {
-          event.preventDefault();
-          isDownloadingIg = true;
-          showFeedback('กำลังสร้างรูปการ์ดผลลัพธ์ รอสักครู่แล้วแตะปุ่ม Instagram อีกครั้งนะครับ');
-          getOrCreateResultBlob(currentAnimalKey)
-            .then(() => {
-              showFeedback('เตรียมรูปเสร็จแล้ว แตะปุ่ม Instagram อีกครั้งเพื่อเปิดหน้าแชร์ได้เลยครับ');
-            })
-            .catch(() => {
-              showFeedback('สร้างรูปไม่สำเร็จ ลองกด “บันทึกรูป” ด้านข้างแทนนะครับ');
-            })
-            .finally(() => {
-              isDownloadingIg = false;
-            });
-          return;
-        }
-
-        // กรณีเบราว์เซอร์มือถือรองรับ navigator.share แต่ไม่รองรับการแนบไฟล์รูป ส่งข้อความ+ลิงก์แทน
-        event.preventDefault();
-        isDownloadingIg = true;
-        showFeedback('เลือก Instagram (แชท/Direct) เพื่อเปิดหน้าส่งข้อความ+ลิงก์ให้เพื่อนได้เลยครับ');
-        navigator
-          .share({ text: textWithUrl })
-          .catch((err) => {
-            if (err && err.name !== 'AbortError') {
-              showFeedback('เปิดเมนูแชร์ไม่สำเร็จ ลองกด “คัดลอกลิงก์” ด้านข้างแทนนะครับ');
-            }
-          })
-          .finally(() => {
-            isDownloadingIg = false;
-          });
-        return;
-      }
-
-      // 2) มือถือที่ไม่รองรับแชร์ไฟล์ (เช่น เบราว์เซอร์ในแอป LINE / IG / FB / TikTok)
-      if (env.isMobile) {
-        isDownloadingIg = true;
-        showFeedback('คัดลอกข้อความแล้ว หากเปิดผ่านเบราว์เซอร์ในแอป ให้กด ⋯ เลือก “เปิดใน Safari / Chrome” แล้วแตะ Instagram เพื่อส่งรูปได้ทันทีครับ');
-        setTimeout(() => {
-          isDownloadingIg = false;
-        }, 600);
-        return;
-      }
-
-      // 3) คอมพิวเตอร์ (IG Web ไม่มีลิงก์แนบไฟล์/ข้อความอัตโนมัติ)
-      isDownloadingIg = true;
-      if (readyBlob) {
-        downloadBlob(readyBlob, `animal-inside-${currentAnimalKey}.png`);
-        showFeedback('บันทึกรูปและคัดลอกข้อความแล้ว — ในหน้าแชท Instagram กดเลือกเพื่อน แล้วแนบรูปที่ดาวน์โหลด + กดวาง (Ctrl+V) ได้เลยครับ');
-        setTimeout(() => {
-          isDownloadingIg = false;
-        }, 600);
-      } else {
-        handleDownloadImage(
-          null,
-          'บันทึกรูปและคัดลอกข้อความแล้ว — ในหน้าแชท Instagram กดเลือกเพื่อน แล้วแนบรูป + กดวาง (Ctrl+V) ได้เลยครับ'
-        ).finally(() => {
-          isDownloadingIg = false;
-        });
-      }
+      showFeedback('คัดลอกข้อความ+ลิงก์แล้ว — กำลังเปิดหน้าแชท Instagram เพื่อเลือกเพื่อนและกดวางส่งได้เลยครับ');
     });
-    shareCopyTextBtn.addEventListener('click', handleCopyShareText);
 
+    shareCopyTextBtn.addEventListener('click', handleCopyShareText);
 
     function initResultPage() {
       const params = new URLSearchParams(window.location.search);
