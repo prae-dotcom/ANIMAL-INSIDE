@@ -825,53 +825,6 @@
       box-shadow: 0 10px 24px rgba(38, 59, 86, 0.12);
     }
 
-    /* ปุ่มหลักสำหรับแชร์เข้าแอปที่ล็อกอินอยู่ในเครื่องโดยตรง (แสดงเมื่อเบราว์เซอร์รองรับ) */
-    .share-native-primary-wrap {
-      margin-bottom: 14px;
-    }
-
-    .share-native-primary-btn {
-      width: 100%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 12px 18px;
-      border: 1px solid var(--deep-blue, #263B56);
-      border-radius: 10px;
-      background-color: var(--deep-blue, #263B56);
-      color: #F5F3ED;
-      font-family: var(--font-body, 'GiGi Font TH', 'Noto Sans Thai', sans-serif);
-      font-size: 0.95rem;
-      font-weight: 500;
-      line-height: 1.3;
-      cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.16s ease;
-    }
-
-    .share-native-primary-btn:hover {
-      background-color: #365072;
-      transform: translateY(-1px);
-    }
-
-    .share-native-primary-btn:active {
-      transform: translateY(0);
-    }
-
-    .share-native-primary-btn svg {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-    }
-
-    .share-native-primary-hint {
-      margin: 6px 2px 0;
-      text-align: center;
-      font-size: 0.8rem;
-      line-height: 1.45;
-      color: var(--muted-navy, #526D8B);
-    }
-
     .share-inapp-note {
       margin-bottom: 12px;
       padding: 10px 12px;
@@ -1625,24 +1578,6 @@
         <strong>เปิดผ่านเบราว์เซอร์ในแอปอยู่:</strong> หากกดแชร์แล้วระบบให้ล็อกอินใหม่ แนะนำกดเมนู ⋯ หรือ ⋮ มุมบน แล้วเลือก “เปิดใน Safari / Chrome” เพื่อให้เด้งเข้าแอปที่ล็อกอินไว้ในเครื่องได้ทันทีครับ
       </div>
 
-      <!-- ปุ่มหลัก: เมนูแชร์ของเครื่อง (แสดงเมื่อเบราว์เซอร์รองรับ — ใช้แอปที่ล็อกอินไว้แล้วโดยไม่ต้องล็อกอินใหม่) -->
-      <div class="share-native-primary-wrap" id="share-os-wrap" hidden>
-        <button
-          type="button"
-          class="share-native-primary-btn"
-          id="share-os-btn"
-          title="เปิดเมนูแชร์ของเครื่อง เพื่อเลือกส่งเข้าแอปที่ล็อกอินไว้แล้ว เช่น Instagram, LINE, Messenger, Discord, X"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3v12"></path>
-            <polyline points="7.5 7.5 12 3 16.5 7.5"></polyline>
-            <path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path>
-          </svg>
-          <span id="share-os-btn-label">แชร์เข้าแอปในเครื่อง (ไม่ต้องล็อกอินใหม่)</span>
-        </button>
-        <p class="share-native-primary-hint">แนบรูปและลิงก์เข้าแอปที่ล็อกอินไว้อยู่แล้วได้โดยตรง (IG, LINE, Messenger, Discord, Threads, X)</p>
-      </div>
-
       <!-- แถบไอคอนเลือกช่องทางแชร์และบันทึกรูป -->
       <div class="share-strip-shell">
         <button type="button" class="share-scroll-btn" id="share-scroll-prev" aria-label="เลื่อนไปทางซ้าย">
@@ -1675,14 +1610,14 @@
             <span>บันทึกรูป</span>
           </button>
 
-          <!-- Facebook (โพสต์อย่างเดียว) -->
+          <!-- Facebook -->
           <a
             class="share-item"
             id="share-fb-link"
             target="_blank"
             rel="noopener noreferrer"
-            title="โพสต์ลงหน้าฟีด Facebook"
-            aria-label="โพสต์ลง Facebook"
+            title="แชร์ลง Facebook"
+            aria-label="Facebook"
           >
             <span class="share-icon-box is-full-badge">
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1690,7 +1625,7 @@
                 <path d="M13.7 24v-8.8h3l.4-3.4h-3.4V9.6c0-1 .3-1.7 1.7-1.7h1.8V4.8c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v2.6H7.2v3.4h3V24h3.5z" fill="#FFFFFF"></path>
               </svg>
             </span>
-            <span>โพสต์ FB</span>
+            <span>Facebook</span>
           </a>
 
           <!-- Messenger (ส่งเข้าแชท) -->
@@ -2325,9 +2260,6 @@
     const shareMailLink = document.getElementById('share-mail-link');
     const shareSmsLink = document.getElementById('share-sms-link');
     const shareCopyTextBtn = document.getElementById('share-copy-text-btn');
-    const shareOsWrap = document.getElementById('share-os-wrap');
-    const shareOsBtn = document.getElementById('share-os-btn');
-    const shareOsBtnLabel = document.getElementById('share-os-btn-label');
     const shareInappNote = document.getElementById('share-inapp-note');
     const shareUrlInput = document.getElementById('share-url-input');
     const shareInlineCopyBtn = document.getElementById('share-inline-copy-btn');
@@ -2912,7 +2844,7 @@
       const lineUrl = env.isMobile
         ? `https://line.me/R/share?text=${encTextWithUrl}`
         : `https://social-plugins.line.me/lineit/share?url=${encUrl}&text=${encText}`;
-      const xWeb = `https://twitter.com/intent/tweet?text=${encText}&url=${encUrl}`;
+      const xWeb = `https://x.com/intent/tweet?text=${encText}&url=${encUrl}`;
       const tgWeb = `https://t.me/share/url?url=${encUrl}&text=${encText}`;
       const bskyWeb = `https://bsky.app/intent/compose?text=${encTextWithUrl}`;
       const redditWeb = `https://www.reddit.com/submit?url=${encUrl}&title=${encText}`;
@@ -2948,7 +2880,7 @@
       applyShareAnchor(
         shareXLink,
         xWeb,
-        `intent://post?message=${encTextWithUrl}#Intent;scheme=twitter;package=com.twitter.android;S.browser_fallback_url=${encodeURIComponent(xWeb)};end`,
+        `intent://x.com/intent/tweet?text=${encText}&url=${encUrl}#Intent;scheme=https;package=com.twitter.android;S.browser_fallback_url=${encodeURIComponent(xWeb)};end`,
         env
       );
 
@@ -2996,14 +2928,12 @@
         sharePreviewLoading.hidden = true;
         sharePreviewImg.src = cachedPreviewUrl;
         sharePreviewImg.hidden = false;
-        if (shareOsBtnLabel) shareOsBtnLabel.textContent = 'แชร์รูปเข้าแอปในเครื่อง (ไม่ต้องล็อกอินใหม่)';
         return;
       }
 
       sharePreviewImg.hidden = true;
       sharePreviewLoading.hidden = false;
       sharePreviewLoading.textContent = 'กำลังสร้างภาพผลลัพธ์...';
-      if (shareOsBtnLabel) shareOsBtnLabel.textContent = 'แชร์ลิงก์เข้าแอปในเครื่อง (ไม่ต้องล็อกอินใหม่)';
 
       try {
         await getOrCreateResultBlob(key);
@@ -3012,7 +2942,6 @@
           sharePreviewImg.src = cachedPreviewUrl;
           sharePreviewImg.hidden = false;
           sharePreviewLoading.hidden = true;
-          if (shareOsBtnLabel) shareOsBtnLabel.textContent = 'แชร์รูปเข้าแอปในเครื่อง (ไม่ต้องล็อกอินใหม่)';
         }
       } catch (err) {
         if (currentAnimalKey !== key) return;
@@ -3814,48 +3743,6 @@
       }
     }
 
-    async function handleNativeShare() {
-      if (!currentAnimalKey || !navigator.share) return;
-      const data = animalProfiles[currentAnimalKey];
-      const shareUrl = buildShareUrl();
-      const shareText = buildShareText(currentAnimalKey);
-      const cacheKey = getCardCacheKey(currentAnimalKey);
-      const readyBlob = cachedCardKey === cacheKey && cachedCardBlob ? cachedCardBlob : null;
-
-      try {
-        let sharedWithFile = false;
-        if (navigator.canShare && readyBlob) {
-          try {
-            const file = new File([readyBlob], `animal-inside-${currentAnimalKey}.png`, { type: 'image/png' });
-            if (navigator.canShare({ files: [file] })) {
-              await navigator.share({
-                title: `${data.nameTh} (${data.nameEn}) — ANIMAL INSIDE`,
-                text: shareText,
-                url: shareUrl,
-                files: [file]
-              });
-              sharedWithFile = true;
-            }
-          } catch (fileErr) {
-            if (fileErr && fileErr.name === 'AbortError') return;
-            sharedWithFile = false;
-          }
-        }
-
-        if (!sharedWithFile) {
-          await navigator.share({
-            title: `${data.nameTh} (${data.nameEn}) — ANIMAL INSIDE`,
-            text: shareText,
-            url: shareUrl
-          });
-        }
-      } catch (err) {
-        if (err && err.name !== 'AbortError') {
-          showFeedback('เปิดเมนูแชร์ของเครื่องไม่สำเร็จ ลองเลือกแอปจากรายการแทนนะครับ');
-        }
-      }
-    }
-
     async function handleDownloadImage(triggerBtn, successMessage = 'บันทึกรูปผลลัพธ์เรียบร้อยแล้วครับ') {
       if (!currentAnimalKey) return;
       if (triggerBtn) triggerBtn.disabled = true;
@@ -3927,15 +3814,21 @@
       }
       showFeedback(
         env.isMobile
-          ? 'คัดลอกข้อความ+ลิงก์แล้ว กำลังเปิดแอป Messenger — หากต้องการส่งพร้อมรูป กดปุ่ม “แชร์รูปเข้าแอปในเครื่อง” ด้านบนครับ'
+          ? 'คัดลอกข้อความ+ลิงก์แล้ว กำลังเปิดแอป Messenger — กดวางในแชทเพื่อส่งได้เลยครับ'
           : 'คัดลอกข้อความ+ลิงก์แล้ว เปิด Messenger เพื่อเลือกเพื่อนแล้วกดวาง (Ctrl+V) ส่งได้เลยครับ'
       );
+    });
+
+    // X
+    shareXLink.addEventListener('click', () => {
+      if (!currentAnimalKey) return;
+      showFeedback('เปิดหน้าโพสต์ X พร้อมแนบลิงก์แล้วครับ');
     });
 
     // Pinterest
     sharePinLink.addEventListener('click', () => {
       if (!currentAnimalKey) return;
-      showFeedback('เปิดหน้าสร้าง Pin บน Pinterest แล้ว (ใช้รูปตัวสัตว์ประจำผลลัพธ์ — หากอยากปักหมุดการ์ดเต็ม ๆ บนมือถือ กด “แชร์รูปเข้าแอปในเครื่อง” ด้านบนแล้วเลือก Pinterest ครับ)');
+      showFeedback('เปิดหน้าสร้าง Pin บน Pinterest แล้ว (ใช้รูปตัวสัตว์ประจำผลลัพธ์ — หากอยากใช้รูปการ์ดเต็ม ๆ กด “บันทึกรูป” แล้วอัปโหลดใน Pinterest ได้ครับ)');
     });
 
     // Instagram: มือถือส่งเฉพาะไฟล์รูปผ่าน OS Share Sheet เพื่อไม่ให้ iOS/Android ตัด IG ออก
@@ -3952,19 +3845,20 @@
         navigator.clipboard.writeText(textWithUrl).catch(() => {});
       }
 
-      // 1) มือถือที่รองรับแชร์ไฟล์รูป (Chrome Android / Safari iOS)
-      if (env.isMobile && navigator.share && navigator.canShare) {
-        if (readyBlob) {
+      // 1) มือถือที่รองรับ OS Share Sheet (Chrome Android / Safari iOS)
+      // หมายเหตุ: IG ไม่มีลิงก์เปิดหน้าส่ง DM ตรงจากเว็บ จึงต้องเปิดผ่านเมนูแชร์ของเครื่องแล้วเลือก Instagram แชท/Direct
+      if (env.isMobile && navigator.share) {
+        if (navigator.canShare && readyBlob) {
           const file = new File([readyBlob], `animal-inside-${currentAnimalKey}.png`, { type: 'image/png' });
           if (navigator.canShare({ files: [file] })) {
             event.preventDefault();
             isDownloadingIg = true;
-            showFeedback('คัดลอกข้อความไว้ให้แล้ว เลือก Instagram (แชท / สตอรี่ / โพสต์) เพื่อส่งรูปได้เลยครับ');
+            showFeedback('คัดลอกข้อความ+ลิงก์ไว้ให้แล้ว เลือก Instagram (แชท/Direct) เพื่อเข้าหน้าส่งให้เพื่อนได้เลยครับ');
             navigator
               .share({ files: [file] })
               .catch((err) => {
                 if (err && err.name !== 'AbortError') {
-                  showFeedback('เปิดเมนูส่งรูปไม่สำเร็จ ลองกดปุ่ม “แชร์รูปเข้าแอปในเครื่อง” ด้านบนแทนนะครับ');
+                  showFeedback('เปิดเมนูส่งรูปไม่สำเร็จ ลองกด “บันทึกรูป” ด้านข้างแทนนะครับ');
                 }
               })
               .finally(() => {
@@ -3972,13 +3866,15 @@
               });
             return;
           }
-        } else {
+        }
+
+        if (!readyBlob && navigator.canShare) {
           event.preventDefault();
           isDownloadingIg = true;
           showFeedback('กำลังสร้างรูปการ์ดผลลัพธ์ รอสักครู่แล้วแตะปุ่ม Instagram อีกครั้งนะครับ');
           getOrCreateResultBlob(currentAnimalKey)
             .then(() => {
-              showFeedback('เตรียมรูปเสร็จแล้ว แตะปุ่ม Instagram อีกครั้งเพื่อส่งรูปได้เลยครับ');
+              showFeedback('เตรียมรูปเสร็จแล้ว แตะปุ่ม Instagram อีกครั้งเพื่อเปิดหน้าแชร์ได้เลยครับ');
             })
             .catch(() => {
               showFeedback('สร้างรูปไม่สำเร็จ ลองกด “บันทึกรูป” ด้านข้างแทนนะครับ');
@@ -3988,6 +3884,22 @@
             });
           return;
         }
+
+        // กรณีเบราว์เซอร์มือถือรองรับ navigator.share แต่ไม่รองรับการแนบไฟล์รูป ส่งข้อความ+ลิงก์แทน
+        event.preventDefault();
+        isDownloadingIg = true;
+        showFeedback('เลือก Instagram (แชท/Direct) เพื่อเปิดหน้าส่งข้อความ+ลิงก์ให้เพื่อนได้เลยครับ');
+        navigator
+          .share({ text: textWithUrl })
+          .catch((err) => {
+            if (err && err.name !== 'AbortError') {
+              showFeedback('เปิดเมนูแชร์ไม่สำเร็จ ลองกด “คัดลอกลิงก์” ด้านข้างแทนนะครับ');
+            }
+          })
+          .finally(() => {
+            isDownloadingIg = false;
+          });
+        return;
       }
 
       // 2) มือถือที่ไม่รองรับแชร์ไฟล์ (เช่น เบราว์เซอร์ในแอป LINE / IG / FB / TikTok)
@@ -4019,9 +3931,6 @@
     });
     shareCopyTextBtn.addEventListener('click', handleCopyShareText);
 
-    const hasNativeShare = typeof navigator.share === 'function';
-    if (shareOsWrap) shareOsWrap.hidden = !hasNativeShare;
-    shareOsBtn.addEventListener('click', handleNativeShare);
 
     function initResultPage() {
       const params = new URLSearchParams(window.location.search);
