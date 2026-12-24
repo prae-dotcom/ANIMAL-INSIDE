@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เกี่ยวกับเรา — ANIMAL INSIDE</title>
+
+  <!-- Google Fonts ชุดเดียวกับ index.html, quiz.html และ result.html -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Noto+Sans+Thai:wght@300;400;500;600&family=Noto+Serif+Thai:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- ใช้สไตล์หลักและฟอนต์จาก css/style.css -->
+  <link rel="stylesheet" href="css/style.css?v=3" />
+
+  <!-- สไตล์เฉพาะหน้า about.html -->
+  <style>
+    [hidden] {
+      display: none !important;
+    }
+
+    body.about-page {
+      background-color: var(--bg-ivory, #F5F3ED);
+      color: var(--deep-blue, #263B56);
+      font-family: var(--font-body, 'GiGi Font TH', 'Noto Sans Thai', sans-serif);
+      position: relative;
+      min-height: 100vh;
+      overflow-x: hidden;
+      overflow-x: clip;
+    }
+
+    /* แถบหัวด้านบนให้ชิดขอบและคมชัดเหมือน index.html */
+    body.about-page .site-header {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 16px 28px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-sizing: border-box;
+      position: relative;
+      z-index: 10;
+      border-bottom: 1px solid rgba(46, 70, 99, 0.4);
+    }
+
+    body.about-page .site-header .brand-logo {
+      color: #1A2F4B;
+    }
+
+    body.about-page .site-header .brand-logo span {
+      color: #3F5D80;
+    }
+
+    body.about-page .site-header .site-nav a {
+      color: #2E4B6D;
+    }
+
+    body.about-page .site-header .site-nav a:hover,
+    body.about-page .site-header .site-nav a.active {
+      color: #1A2F4B;
+      border-bottom-color: #1A2F4B;
+    }
+
+    body.about-page .site-header .site-nav a.active::after {
+      background-color: #1A2F4B;
+    }
+
+    body.about-page .container,
+    body.about-page .site-footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ของตกแต่งพื้นหลังแบบโปร่งสบาย */
+    .about-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ab-blob {
+      position: absolute;
+    }
+
+    .ab-blob-top {
+      top: 0;
+      left: 0;
+      width: 240px;
+    }
+
+    .ab-blob-bottom {
+      bottom: 0;
+      right: 0;
+      width: 260px;
+    }
+
+    .ab-sparkle {
+      position: fixed;
+      height: auto;
+      pointer-events: none;
+      opacity: var(--ab-op, 0.5);
+      animation: abSoftPulse 6s ease-in-out infinite;
+    }
+
+    .ab-sp-1 { top: 15%; left: 6%;  width: 14px; color: #93A68A; --ab-op: 0.55; animation-delay: 0.2s; }
+    .ab-sp-2 { top: 22%; right: 7%; width: 18px; color: #8EA4BC; --ab-op: 0.50; animation-delay: 1.4s; }
+    .ab-sp-3 { top: 54%; left: 4%;  width: 13px; color: #8EA4BC; --ab-op: 0.40; animation-delay: 2.3s; }
+    .ab-sp-4 { top: 72%; right: 5%; width: 15px; color: #B8C5B1; --ab-op: 0.62; animation-delay: 0.8s; }
+    .ab-sp-5 { top: 88%; left: 9%;  width: 12px; color: #93A68A; --ab-op: 0.45; animation-delay: 1.9s; }
+
+    @keyframes abSoftPulse {
+      0%, 100% { opacity: var(--ab-op, 0.5); }
+      50% { opacity: calc(var(--ab-op, 0.5) * 0.48); }
+    }
+
+    @keyframes abFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* โครงสร้างหลักหน้า About */
+    .about-container {
+      max-width: 920px;
+      padding-top: 44px;
+      padding-bottom: 84px;
+    }
+
+    .about-hero {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 38px;
+      animation: abFadeIn 0.45s ease;
+    }
+
+    .about-title {
+      font-family: var(--font-display, 'DM Twilight', 'Cormorant Garamond', 'Noto Serif Thai', serif);
+      font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+      font-weight: 400;
+      color: var(--deep-blue, #263B56);
+      line-height: 1.35;
+      margin: 6px 0 14px;
+    }
+
+    .about-lead {
+      font-size: 1.05rem;
+      color: var(--muted-navy, #526D8B);
+      line-height: 1.9;
+      margin: 0;
+    }
+
+    /* การ์ดเนื้อหาหลัก */
+    .about-card {
+      background-color: var(--white, #FFFFFF);
+      border: 1px solid rgba(155, 175, 196, 0.42);
+      border-radius: 4px;
+      padding: 36px 38px;
+      box-shadow: 0 14px 36px rgba(38, 59, 86, 0.06);
+      margin-bottom: 30px;
+      animation: abFadeIn 0.5s ease;
+    }
+
+    .ab-eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.96rem;
+      letter-spacing: 0.1em;
+      color: var(--muted-navy, #526D8B);
+      margin-bottom: 6px;
+    }
+
+    .ab-section-title {
+      font-family: var(--font-display, 'DM Twilight', 'Cormorant Garamond', 'Noto Serif Thai', serif);
+      font-size: clamp(1.38rem, 2.4vw, 1.72rem);
+      font-weight: 400;
+      color: var(--deep-blue, #263B56);
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
+
+    .ab-prose {
+      font-size: 1.02rem;
+      color: var(--deep-blue, #263B56);
+      line-height: 1.95;
+      margin: 0 0 14px;
+    }
+
+    .ab-prose:last-child {
+      margin-bottom: 0;
+    }
+
+    /* กล่อง 3 จุดเด่น */
+    .ab-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .ab-pillar {
+      background-color: #FAF9F6;
+      border: 1px solid rgba(155, 175, 196, 0.4);
+      border-radius: 6px;
+      padding: 18px 18px 16px;
+    }
+
+    .ab-pillar-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--muted-navy, #526D8B);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .ab-pillar-title {
+      font-family: var(--font-display, 'DM Twilight', 'Cormorant Garamond', 'Noto Serif Thai', serif);
+      font-size: 1.12rem;
+      font-weight: 400;
+      color: var(--deep-blue, #263B56);
+      margin-bottom: 6px;
+    }
+
+    .ab-pillar-desc {
+      font-size: 0.92rem;
+      color: var(--muted-navy, #526D8B);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* ขั้นตอน 3 ข้อ */
+    .ab-divider {
+      border: none;
+      border-top: 1px solid rgba(155, 175, 196, 0.34);
+      margin: 30px 0 26px;
+    }
+
+    .ab-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .ab-step {
+      position: relative;
+      padding: 18px 18px 16px;
+      border-radius: 6px;
+      background-color: rgba(213, 223, 233, 0.24);
+      border: 1px solid rgba(155, 175, 196, 0.38);
+    }
+
+    .ab-step-badge {
+      display: inline-block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+      color: var(--deep-blue, #263B56);
+      background-color: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(155, 175, 196, 0.45);
+      border-radius: 999px;
+      padding: 2px 12px;
+      margin-bottom: 10px;
+    }
+
+    .ab-step-title {
+      font-family: var(--font-display, 'DM Twilight', 'Cormorant Garamond', 'Noto Serif Thai', serif);
+      font-size: 1.08rem;
+      font-weight: 400;
+      color: var(--deep-blue, #263B56);
+      margin-bottom: 6px;
+    }
+
+    .ab-step-desc {
+      font-size: 0.92rem;
+      color: var(--muted-navy, #526D8B);
+      line-height: 1.72;
+      margin: 0;
+    }
+
+    /* ส่วนแนะนำสัตว์ทั้ง 8 ตัว */
+    .creatures-section {
+      margin-top: 40px;
+      margin-bottom: 32px;
+    }
+
+    .creatures-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .creatures-subtitle {
+      font-size: 0.96rem;
+      color: var(--muted-navy, #526D8B);
+      margin: 4px 0 0;
+      line-height: 1.7;
+    }
+
+    .creatures-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .creature-card {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 18px;
+      align-items: center;
+      background-color: var(--white, #FFFFFF);
+      border: 1px solid rgba(155, 175, 196, 0.42);
+      border-radius: 6px;
+      padding: 18px 20px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 8px 24px rgba(38, 59, 86, 0.045);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .creature-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(82, 109, 139, 0.65);
+      box-shadow: 0 14px 30px rgba(38, 59, 86, 0.09);
+    }
+
+    .creature-frame {
+      background-color: #FFFEFC;
+      padding: 6px;
+      border: 1px solid rgba(155, 175, 196, 0.4);
+      border-radius: 2px;
+      box-shadow: 0 6px 14px rgba(38, 59, 86, 0.05);
+    }
+
+    .creature-emblem {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      box-sizing: border-box;
+      border: 1px solid rgba(155, 175, 196, 0.3);
+    }
+
+    .creature-emblem svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .creature-body {
+      min-width: 0;
+    }
+
+    .creature-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 2px;
+    }
+
+    .creature-no {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.12em;
+      color: var(--muted-navy, #526D8B);
+    }
+
+    .creature-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--muted-navy, #526D8B);
+    }
+
+    .creature-name {
+      font-family: var(--font-display, 'DM Twilight', 'Cormorant Garamond', 'Noto Serif Thai', serif);
+      font-size: 1.38rem;
+      font-weight: 400;
+      color: var(--deep-blue, #263B56);
+      line-height: 1.25;
+      margin: 2px 0 6px;
+    }
+
+    .creature-tagline {
+      font-size: 0.9rem;
+      color: var(--muted-navy, #526D8B);
+      line-height: 1.65;
+      margin: 0 0 10px;
+    }
+
+    .creature-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .creature-tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      color: var(--deep-blue, #263B56);
+      background-color: rgba(213, 223, 233, 0.45);
+      border: 1px solid rgba(155, 175, 196, 0.48);
+    }
+
+    .creature-link-hint {
+      font-size: 0.83rem;
+      color: var(--muted-navy, #526D8B);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .creature-card:hover .creature-link-hint {
+      color: var(--deep-blue, #263B56);
+      transform: translateX(3px);
+    }
+
+    /* กล่องหมายเหตุเล็ก ๆ และความเป็นส่วนตัว */
+    .about-note-box {
+      background-color: #EEF2EC;
+      border: 1px solid #D0D9CC;
+      border-radius: 6px;
+      padding: 24px 28px;
+      margin-bottom: 34px;
+    }
+
+    .about-note-box .ab-section-title {
+      font-size: 1.24rem;
+      margin-bottom: 10px;
+    }
+
+    .about-note-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .about-note-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 0.96rem;
+      color: var(--deep-blue, #263B56);
+      line-height: 1.78;
+    }
+
+    .about-note-list li::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      top: 1px;
+      font-size: 0.72rem;
+      color: #7C9281;
+    }
+
+    /* ส่วนปุ่มท้ายหน้า */
+    .about-cta-section {
+      text-align: center;
+      padding-top: 8px;
+    }
+
+    .about-cta-title {
+      font-family: var(--font-display, 'DM Twilight', 'Cormorant Garamond', 'Noto Serif Thai', serif);
+      font-size: 1.48rem;
+      font-weight: 400;
+      color: var(--deep-blue, #263B56);
+      margin-bottom: 18px;
+    }
+
+    .about-cta-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .about-home-row {
+      margin-top: 16px;
+    }
+
+    .about-home-link {
+      display: inline-block;
+      font-family: var(--font-body, 'GiGi Font TH', 'Noto Sans Thai', sans-serif);
+      font-size: 0.96rem;
+      color: var(--muted-navy, #526D8B);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      padding: 4px 8px;
+      transition: color 0.2s ease;
+    }
+
+    .about-home-link:hover {
+      color: var(--deep-blue, #263B56);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ab-sparkle,
+      .about-hero,
+      .about-card {
+        animation: none;
+      }
+
+      .creature-card,
+      .creature-link-hint {
+        transition: none;
+      }
+    }
+
+    /* Responsive หน้า About */
+    @media (max-width: 820px) {
+      .ab-pillars,
+      .ab-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .creatures-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-card {
+        padding: 28px 24px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body.about-page .site-header {
+        padding: 14px 18px 12px;
+      }
+
+      .about-container {
+        padding-top: 32px;
+        padding-bottom: 64px;
+      }
+
+      .ab-blob-top,
+      .ab-blob-bottom {
+        width: 150px;
+      }
+
+      .about-card {
+        padding: 24px 18px;
+      }
+
+      .creature-card {
+        grid-template-columns: 80px 1fr;
+        gap: 14px;
+        padding: 15px 16px;
+      }
+
+      .about-note-box {
+        padding: 20px 18px;
+      }
+
+      .about-cta-actions .btn-quiz {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body class="about-page">
+  <!-- ของตกแต่งพื้นหลัง -->
+  <div class="about-decor" aria-hidden="true">
+    <svg class="ab-blob ab-blob-top" viewBox="0 0 280 240" fill="none">
+      <path d="M-20 -10 H190 C170 46 136 68 122 118 C108 168 48 192 -20 180 Z" fill="rgba(195, 211, 227, 0.42)" />
+    </svg>
+    <svg class="ab-blob ab-blob-bottom" viewBox="0 0 280 240" fill="none">
+      <path d="M300 250 H78 C118 192 154 146 212 126 C252 112 276 92 300 60 Z" fill="rgba(184, 197, 177, 0.28)" />
+    </svg>
+
+    <svg class="ab-sparkle ab-sp-1" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1C13.1 7.8 16.2 10.9 23 12C16.2 13.1 13.1 16.2 12 23C10.9 16.2 7.8 13.1 1 12C7.8 10.9 10.9 7.8 12 1Z" /></svg>
+    <svg class="ab-sparkle ab-sp-2" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1C13.1 7.8 16.2 10.9 23 12C16.2 13.1 13.1 16.2 12 23C10.9 16.2 7.8 13.1 1 12C7.8 10.9 10.9 7.8 12 1Z" /></svg>
+    <svg class="ab-sparkle ab-sp-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1C13.1 7.8 16.2 10.9 23 12C16.2 13.1 13.1 16.2 12 23C10.9 16.2 7.8 13.1 1 12C7.8 10.9 10.9 7.8 12 1Z" /></svg>
+    <svg class="ab-sparkle ab-sp-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1C13.1 7.8 16.2 10.9 23 12C16.2 13.1 13.1 16.2 12 23C10.9 16.2 7.8 13.1 1 12C7.8 10.9 10.9 7.8 12 1Z" /></svg>
+    <svg class="ab-sparkle ab-sp-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1C13.1 7.8 16.2 10.9 23 12C16.2 13.1 13.1 16.2 12 23C10.9 16.2 7.8 13.1 1 12C7.8 10.9 10.9 7.8 12 1Z" /></svg>
+  </div>
+
+  <!-- แถบนำทางด้านบน -->
+  <header class="site-header">
+    <a href="index.html" class="brand-logo">ANIMAL <span>INSIDE</span></a>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html" class="active">About</a>
+      <a href="quiz.html">Quiz</a>
+    </nav>
+  </header>
+
+  <main class="container about-container">
+    <!-- ส่วนหัวหน้า About -->
+    <section class="about-hero">
+      <p class="hero-eyebrow">About This Journal · Issue No. 01</p>
+      <h1 class="about-title">เกี่ยวกับ ANIMAL INSIDE</h1>
+      <p class="about-lead">
+        พื้นที่เล็ก ๆ ในโทนสีน้ำเงินนุ่มตา ที่ชวนคุณหยุดพักจากความเร่งรีบสักครู่
+        แล้วออกเดินเล่นสำรวจตัวตนของตัวเองผ่านเรื่องราวธรรมดา ๆ และสัญชาตญาณที่ซ่อนอยู่ภายในใจ
+      </p>
+    </section>
+
+    <!-- การ์ดหลัก: แนวคิด + วิธีทำงาน -->
+    <article class="about-card">
+      <p class="ab-eyebrow">The Concept</p>
+      <h2 class="ab-section-title">ทำไมต้องเป็น “สัตว์” ในเมืองสีน้ำเงิน?</h2>
+      <p class="ab-prose">
+        ในชีวิตประจำวัน เรามักตัดสินใจเล็ก ๆ น้อย ๆ โดยแทบไม่รู้ตัว เช่น เลือกเดินซอยที่คุ้นเคยหรือเลี้ยวเข้าตรอกใหม่
+        เลือกนั่งเงียบ ๆ ริมหน้าต่างหรือชวนคนข้าง ๆ คุย <strong>ANIMAL INSIDE</strong> หยิบจังหวะเล็ก ๆ เหล่านั้นมาร้อยเรียงเป็นเรื่องเล่า 12 ข้อ
+        เพื่อให้คุณได้ลองสังเกตมุมมองของตัวเองอย่างอ่อนโยน โดยไม่ต้องกดดันว่าคำตอบไหนดีกว่ากัน
+      </p>
+      <p class="ab-prose">
+        เราใช้สัตว์ทั้ง 8 ชนิดเป็นเหมือนภาพสะท้อนนิสัย จังหวะความคิด และวิธีรับมือกับโลกในแบบที่แตกต่างกัน
+        ทุกคนไม่ได้เป็นเพียงสัตว์ตัวเดียวแบบตายตัว แต่อาจมีด้านหลักที่เด่นชัด และมีร่องรอยของสัตว์อีกหลายตัวผสมอยู่ด้วยเสมอ
+      </p>
+
+      <div class="ab-pillars">
+        <div class="ab-pillar">
+          <p class="ab-pillar-num">12</p>
+          <h3 class="ab-pillar-title">เรื่องราวสั้น ๆ</h3>
+          <p class="ab-pillar-desc">สถานการณ์ชวนจินตนาการในเมืองสีน้ำเงิน อ่านเพลิน ใช้เวลาไม่นาน</p>
+        </div>
+        <div class="ab-pillar">
+          <p class="ab-pillar-num">08</p>
+          <h3 class="ab-pillar-title">บุคลิกสัตว์</h3>
+          <p class="ab-pillar-desc">ครอบคลุมตั้งแต่ไหวพริบ การสังเกต ภาพรวม ความอบอุ่น ไปจนถึงความอ่อนโยน</p>
+        </div>
+        <div class="ab-pillar">
+          <p class="ab-pillar-num">100%</p>
+          <h3 class="ab-pillar-title">สัดส่วนในตัวคุณ</h3>
+          <p class="ab-pillar-desc">แสดงกราฟเปอร์เซ็นต์รวมทั้ง 8 สัตว์ พร้อมอีกด้านหนึ่งที่แอบซ่อนอยู่ในตัว</p>
+        </div>
+      </div>
+
+      <hr class="ab-divider" />
+
+      <p class="ab-eyebrow">How It Works</p>
+      <h2 class="ab-section-title">ขั้นตอนการค้นหาหน้าตัวตนของคุณ</h2>
+
+      <div class="ab-steps">
+        <div class="ab-step">
+          <span class="ab-step-badge">STEP 01</span>
+          <h3 class="ab-step-title">ตอบตามความรู้สึกแรก</h3>
+          <p class="ab-step-desc">เดินผ่านเรื่องราวทั้ง 12 ข้อ แล้วเลือกคำตอบที่รู้สึกใกล้เคียงกับตัวคุณที่สุด</p>
+        </div>
+        <div class="ab-step">
+          <span class="ab-step-badge">STEP 02</span>
+          <h3 class="ab-step-title">ประมวลร่องรอยคำตอบ</h3>
+          <p class="ab-step-desc">ระบบจะคำนวณสัดส่วนของสัตว์ทั้ง 8 ชนิดออกมาเป็นเปอร์เซ็นต์รวม 100%</p>
+        </div>
+        <div class="ab-step">
+          <span class="ab-step-badge">STEP 03</span>
+          <h3 class="ab-step-title">เปิดอ่านและเก็บไว้แชร์</h3>
+          <p class="ab-step-desc">รับการ์ดสะท้อนตัวตน จุดแข็ง เพื่อนเดินเมือง และบันทึกเป็นรูปภาพหรือแชร์ลิงก์ให้เพื่อนได้ทันที</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- แนะนำสัตว์ทั้ง 8 ชนิด (กดเพื่อเปิดอ่านแฟ้มใน result.html แบบซองจดหมาย) -->
+    <section class="creatures-section">
+      <div class="creatures-header">
+        <p class="ab-eyebrow">Meet the Eight</p>
+        <h2 class="ab-section-title">สัตว์ทั้ง 8 ชนิดในเมืองสีน้ำเงิน</h2>
+        <p class="creatures-subtitle">กดที่การ์ดแต่ละใบเพื่อแอบเปิดอ่านแฟ้มตัวตนแบบเต็มได้ครับ</p>
+      </div>
+
+      <div class="creatures-grid">
+        <!-- 01 Fox -->
+        <a href="result.html?animal=fox&from=about" class="creature-card">
+          <div class="creature-frame">
+            <div class="creature-emblem" style="background-color: #E6EEF5; color: #4F6987;" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="60" cy="60" r="46" stroke-dasharray="3 4" opacity="0.45" />
+                <path d="M32 34 L46 52 L60 49 L74 52 L88 34 L82 68 L60 90 L38 68 Z" />
+                <path d="M39 43 L44 50" opacity="0.6" />
+                <path d="M81 43 L76 50" opacity="0.6" />
+                <path d="M38 68 Q50 64 60 72 Q70 64 82 68" opacity="0.55" />
+                <circle cx="60" cy="83" r="2.2" fill="currentColor" stroke="none" />
+                <path d="M60 18 C61 23 63 25 68 26 C63 27 61 29 60 34 C59 29 57 27 52 26 C57 25 59 23 60 18 Z" fill="#B8C5B1" stroke="none" />
+              </svg>
+            </div>
+          </div>
+          <div class="creature-body">
+            <div class="creature-meta">
+              <span class="creature-no">NO. 01</span>
+              <span class="creature-en">The Quiet Fox</span>
+            </div>
+            <h3 class="creature-name">สุนัขจิ้งจอก</h3>
+            <p class="creature-tagline">ผู้มองเห็นทางลัดเล็ก ๆ และทางเลือกที่คนส่วนใหญ่มักเดินผ่านเลยไป</p>
+            <div class="creature-tags">
+              <span class="creature-tag">ไหวพริบดี</span>
+              <span class="creature-tag">ช่างสังเกต</span>
+              <span class="creature-tag">ยืดหยุ่น</span>
+            </div>
+            <span class="creature-link-hint">เปิดอ่านแฟ้ม →</span>
+          </div>
+        </a>
+
+        <!-- 02 Owl -->
+        <a href="result.html?animal=owl&from=about" class="creature-card">
+          <div class="creature-frame">
+            <div class="creature-emblem" style="background-color: #E5ECF3; color: #3F5774;" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="60" cy="60" r="46" stroke-dasharray="3 4" opacity="0.45" />
+                <path d="M41 35 L49 42 Q60 39 71 42 L79 35 C80 42 80 49 77 56 C82 66 79 80 70 86 Q60 89 50 86 C41 80 38 66 43 56 C40 49 40 42 41 35 Z" />
+                <path d="M43 48 Q51 44 60 52 Q69 44 77 48" opacity="0.65" />
+                <path d="M44 60 C41 68 43 78 50 84" opacity="0.5" />
+                <path d="M76 60 C79 68 77 78 70 84" opacity="0.5" />
+                <circle cx="51" cy="56" r="2.2" fill="currentColor" stroke="none" />
+                <circle cx="69" cy="56" r="2.2" fill="currentColor" stroke="none" />
+                <path d="M57 59 L60 65 L63 59 Z" fill="currentColor" stroke="none" />
+                <path d="M53 72 Q56 74.5 59 72 M61 72 Q64 74.5 67 72 M57 78 Q60 80.5 63 78" opacity="0.45" />
+                <path d="M46 89 H74" opacity="0.45" />
+                <path d="M52 87 V91 M56 87 V91 M64 87 V91 M68 87 V91" opacity="0.7" />
+                <path d="M60 18 C60.9 22.4 62.3 23.8 66.7 24.7 C62.3 25.6 60.9 27 60 31.4 C59.1 27 57.7 25.6 53.3 24.7 C57.7 23.8 59.1 22.4 60 18 Z" fill="#B8C5B1" stroke="none" />
+              </svg>
+            </div>
+          </div>
+          <div class="creature-body">
+            <div class="creature-meta">
+              <span class="creature-no">NO. 02</span>
+              <span class="creature-en">The Quiet Owl</span>
+            </div>
+            <h3 class="creature-name">นกฮูก</h3>
+            <p class="creature-tagline">ผู้เก็บรายละเอียดเล็ก ๆ ภายใต้แสงไฟเงียบสงบยามเย็น</p>
+            <div class="creature-tags">
+              <span class="creature-tag">มองลึก</span>
+              <span class="creature-tag">รักความสงบ</span>
+              <span class="creature-tag">ใส่ใจรายละเอียด</span>
+            </div>
+            <span class="creature-link-hint">เปิดอ่านแฟ้ม →</span>
+          </div>
+        </a>
+
+        <!-- 03 Wolf -->
+        <a href="result.html?animal=wolf&from=about" class="creature-card">
+          <div class="creature-frame">
+            <div class="creature-emblem" style="background-color: #E2EAF2; color: #2F4663;" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="60" cy="60" r="46" stroke-dasharray="3 4" opacity="0.45" />
+                <path d="M41 33 L50 45 Q60 42 70 45 L79 33 L83 55 L89 63 L83 67 L85 73 L74 81 L66 88 Q60 90 54 88 L46 81 L35 73 L37 67 L31 63 L37 55 Z" />
+                <path d="M43 41 L47 47" opacity="0.6" />
+                <path d="M77 41 L73 47" opacity="0.6" />
+                <path d="M45 55 L52 58 L54 72" opacity="0.55" />
+                <path d="M75 55 L68 58 L66 72" opacity="0.55" />
+                <path d="M37 67 Q46 65 54 72" opacity="0.45" />
+                <path d="M83 67 Q74 65 66 72" opacity="0.45" />
+                <path d="M55.5 74.5 H64.5 L60 80 Z" fill="currentColor" stroke="none" />
+                <path d="M60 80 V83.5 M55 83.5 Q60 86 65 83.5" opacity="0.6" />
+                <path d="M60 18 C61 23 63 25 68 26 C63 27 61 29 60 34 C59 29 57 27 52 26 C57 25 59 23 60 18 Z" fill="#B8C5B1" stroke="none" />
+              </svg>
+            </div>
+          </div>
+          <div class="creature-body">
+            <div class="creature-meta">
+              <span class="creature-no">NO. 03</span>
+              <span class="creature-en">The Quiet Wolf</span>
+            </div>
+            <h3 class="creature-name">หมาป่า</h3>
+            <p class="creature-tagline">ผู้มองเห็นสายใยที่เชื่อมทั้งเมืองเข้าไว้ด้วยกันอย่างมั่นคง</p>
+            <div class="creature-tags">
+              <span class="creature-tag">มองภาพใหญ่</span>
+              <span class="creature-tag">เป็นระบบ</span>
+              <span class="creature-tag">มั่นคง</span>
+            </div>
+            <span class="creature-link-hint">เปิดอ่านแฟ้ม →</span>
+          </div>
+        </a>
+
+        <!-- 04 Dolphin -->
+        <a href="result.html?animal=dolphin&from=about" class="creature-card">
+          <div class="creature-frame">
+            <div class="creature-emblem" style="background-color: #E5F0F5; color: #4B7191;" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="60" cy="60" r="46" stroke-dasharray="3 4" opacity="0.45" />
+                <path d="M88 55 C85 52 82 51 79 50 C77 41 68 37 57 38 C53 33 48 31 44 33 C47 36 48 39 48 41 C37 48 32 58 31 69 C26 67 22 69 21 72 C25 72 28 73 30 75 C29 79 31 83 35 84 C34 79 34 75 36 71 C41 59 50 52 61 51 C57 56 54 61 53 65 C59 62 64 58 68 53 C73 53 79 55 82 56 C85 56 87 56 88 55 Z" />
+                <path d="M40 65 C46 54 57 47 70 46" opacity="0.38" />
+                <circle cx="74" cy="48" r="1.7" fill="currentColor" stroke="none" />
+                <path d="M44 82 Q57 76 70 82 T90 80" opacity="0.55" />
+                <path d="M77 24 C77.8 27.6 79 28.8 82.6 29.6 C79 30.4 77.8 31.6 77 35.2 C76.2 31.6 75 30.4 71.4 29.6 C75 28.8 76.2 27.6 77 24 Z" fill="#B8C5B1" stroke="none" />
+              </svg>
+            </div>
+          </div>
+          <div class="creature-body">
+            <div class="creature-meta">
+              <span class="creature-no">NO. 04</span>
+              <span class="creature-en">The Quiet Dolphin</span>
+            </div>
+            <h3 class="creature-name">โลมา</h3>
+            <p class="creature-tagline">ผู้เติมความอบอุ่นให้วันธรรมดาผ่านบทสนทนาและเรื่องเล่า</p>
+            <div class="creature-tags">
+              <span class="creature-tag">เปิดใจ</span>
+              <span class="creature-tag">อบอุ่น</span>
+              <span class="creature-tag">เชื่อมผู้คน</span>
+            </div>
+            <span class="creature-link-hint">เปิดอ่านแฟ้ม →</span>
+          </div>
+        </a>
+
+        <!-- 05 Elephant -->
+        <a href="result.html?animal=elephant&from=about" class="creature-card">
+          <div class="creature-frame">
+            <div class="creature-emblem" style="background-color: #E9EDF0; color: #596B7D;" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="60" cy="60" r="46" stroke-dasharray="3 4" opacity="0.45" />
+                <path d="M44 46 C34 42 25 47 25 57 C25 66 32 72 41 72 C42 72 43 71 45 70" />
+                <path d="M76 46 C86 42 95 47 95 57 C95 66 88 72 79 72 C78 72 77 71 75 70" />
+                <path d="M45 48 C45 37 52 33 60 33 C68 33 75 37 75 48 C76 56 74 64 69 68 C67 69 65 68 65 64 V79 C65 83 67 84 69 83 C70 82 70 80 71 79 C73 79 74 82 72 85 C69 89 63 90 59 87 C56 85 55 81 55 76 V64 C55 68 53 69 51 68 C46 64 44 56 45 48 Z" />
+                <path d="M53 68 C49 71 46 74 44 77" opacity="0.7" />
+                <path d="M67 68 C71 71 74 74 76 77" opacity="0.7" />
+                <path d="M57.5 68 H62.5 M57.5 73 H62.5" opacity="0.45" />
+                <circle cx="51.5" cy="54" r="1.8" fill="currentColor" stroke="none" />
+                <circle cx="68.5" cy="54" r="1.8" fill="currentColor" stroke="none" />
+                <path d="M60 18 C60.9 22 62.2 23.3 66.2 24.2 C62.2 25.1 60.9 26.4 60 30.4 C59.1 26.4 57.8 25.1 53.8 24.2 C57.8 23.3 59.1 22 60 18 Z" fill="#B8C5B1" stroke="none" />
+              </svg>
+            </div>
+          </div>
+          <div class="creature-body">
+            <div class="creature-meta">
+              <span class="creature-no">NO. 05</span>
+              <span class="creature-en">The Quiet Elephant</span>
+            </div>
+            <h3 class="creature-name">ช้าง</h3>
+            <p class="creature-tagline">ผู้เก็บรักษาความทรงจำและนำบทเรียนเก่ามาต่อยอดอย่างอ่อนโยน</p>
+            <div class="creature-tags">
+              <span class="creature-tag">จดจำลึกซึ้ง</span>
+              <span class="creature-tag">มีหลักยึด</span>
+              <span class="creature-tag">รอบคอบ</span>
+            </div>
+            <span class="creature-link-hint">เปิดอ่านแฟ้ม →</span>
+          </div>
+        </a>
+
+        <!-- 06 Cat -->
+        <a href="result.html?animal=cat&from=about" class="creature-card">
+          <div class="creature-frame">
+            <div class="creature-emblem" style="background-color: #E9EEF4; color: #4A627B;" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="60" cy="60" r="46" stroke-dasharray="3 4" opacity="0.45" />
+                <path d="M39 48 C37 41 36 35 38 32 C42 33 47 37 51 42 Q60 40 69 42 C73 37 78 33 82 32 C84 35 83 41 81 48 C86 55 87 65 82 73 C76 81 68 84 60 84 C52 84 44 81 38 73 C33 65 34 55 39 48 Z" />
+                <path d="M41 44 C40 40 40 37 41 36 C44 37 46 39 48 42" opacity="0.5" />
+                <path d="M79 44 C80 40 80 37 79 36 C76 37 74 39 72 42" opacity="0.5" />
+                <path d="M44 58 Q48 62 52 58" />
+                <path d="M68 58 Q72 62 76 58" />
+                <path d="M57.5 64.5 H62.5 L60 68 Z" fill="currentColor" stroke="none" />
+                <path d="M60 68 V70.5 M54.5 71 Q57.2 73.5 60 70.5 Q62.8 73.5 65.5 71" opacity="0.7" />
+                <path d="M38 63 L27 60 M37 68 L26 68 M39 73 L29 76" opacity="0.55" />
+                <path d="M82 63 L93 60 M83 68 L94 68 M81 73 L91 76" opacity="0.55" />
+                <path d="M60 19 C60.9 23.2 62.3 24.6 66.5 25.5 C62.3 26.4 60.9 27.8 60 32 C59.1 27.8 57.7 26.4 53.5 25.5 C57.7 24.6 59.1 23.2 60 19 Z" fill="#B8C5B1" stroke="none" />
+              </svg>
+            </div>
+          </div>
+          <div class="creature-body">
+            <div class="creature-meta">
+              <span class="creature-no">NO. 06</span>
+              <span class="creature-en">The Quiet Cat</span>
+            </div>
+            <h3 class="creature-name">แมว</h3>
+            <p class="creature-tagline">ผู้เลือกเดินตามจังหวะของตัวเองอย่างอิสระและละมุนตา</p>
+            <div class="creature-tags">
+              <span class="creature-tag">เป็นตัวเอง</span>
+              <span class="creature-tag">สงบ</span>
+              <span class="creature-tag">สัญชาตญาณชัด</span>
+            </div>
+            <span class="creature-link-hint">เปิดอ่านแฟ้ม →</span>
+          </div>
+        </a>
+
+        <!-- 07 Raven -->
+        <a href="result.html?animal=raven&from=about" class="creature-card">
+          <div class="creature-frame">
+            <div class="creature-emblem" style="background-color: #E5E9F0; color: #394B63;" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="60" cy="60" r="46" stroke-dasharray="3 4" opacity="0.45" />
+                <path d="M92 43 C86 38 80 36 76 36 C71 31 62 31 58 37 C54 43 51 47 46 53 C40 60 34 72 28 84 L36 82 C42 73 48 69 54 68 C61 68 68 63 72 56 C74 52 75 48 76 45 C81 44 87 43 92 43 Z" />
+                <path d="M70 46 C64 55 56 61 46 65" opacity="0.55" />
+                <path d="M63 52 C59 56 54 59 49 61" opacity="0.45" />
+                <circle cx="70" cy="38.8" r="1.7" fill="currentColor" stroke="none" />
+                <path d="M58 68 L56 76 M64 67 L64 75" opacity="0.7" />
+                <path d="M46 78 L78 73" opacity="0.5" />
+                <path d="M48 24 C48.8 27.6 50 28.8 53.6 29.6 C50 30.4 48.8 31.6 48 35.2 C47.2 31.6 46 30.4 42.4 29.6 C46 28.8 47.2 27.6 48 24 Z" fill="#B8C5B1" stroke="none" />
+              </svg>
+            </div>
+          </div>
+          <div class="creature-body">
+            <div class="creature-meta">
+              <span class="creature-no">NO. 07</span>
+              <span class="creature-en">The Quiet Raven</span>
+            </div>
+            <h3 class="creature-name">อีกา</h3>
+            <p class="creature-tagline">นักสำรวจมุมมองใหม่ที่กล้าเปลี่ยนเส้นทางเดิมให้กลายเป็นเรื่องน่าค้นหา</p>
+            <div class="creature-tags">
+              <span class="creature-tag">ขี้สงสัย</span>
+              <span class="creature-tag">สร้างสรรค์</span>
+              <span class="creature-tag">กล้าลอง</span>
+            </div>
+            <span class="creature-link-hint">เปิดอ่านแฟ้ม →</span>
+          </div>
+        </a>
+
+        <!-- 08 Deer -->
+        <a href="result.html?animal=deer&from=about" class="creature-card">
+          <div class="creature-frame">
+            <div class="creature-emblem" style="background-color: #E9EFE8; color: #5E7565;" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="60" cy="60" r="46" stroke-dasharray="3 4" opacity="0.45" />
+                <path d="M54 57 C47 48 39 40 37 28" />
+                <path d="M45 45 C39 43 34 40 31 35" />
+                <path d="M41 37 C45 34 47 30 47 26" opacity="0.85" />
+                <path d="M66 57 C73 48 81 40 83 28" />
+                <path d="M75 45 C81 43 86 40 89 35" />
+                <path d="M79 37 C75 34 73 30 73 26" opacity="0.85" />
+                <path d="M50 58 Q60 54 70 58 C72 68 68 82 60 90 C52 82 48 68 50 58 Z" />
+                <path d="M49 62 C41 60 35 61 31 65 C35 69 42 70 49 67" />
+                <path d="M71 62 C79 60 85 61 89 65 C85 69 78 70 71 67" />
+                <path d="M36 65 C40 65 44 65 47 65" opacity="0.5" />
+                <path d="M84 65 C80 65 76 65 73 65" opacity="0.5" />
+                <circle cx="54" cy="69" r="1.7" fill="currentColor" stroke="none" />
+                <circle cx="66" cy="69" r="1.7" fill="currentColor" stroke="none" />
+                <path d="M57 82.5 Q60 81.2 63 82.5 L60 86.5 Z" fill="currentColor" stroke="none" />
+                <path d="M60 28 C60.9 32 62.2 33.3 66.2 34.2 C62.2 35.1 60.9 36.4 60 40.4 C59.1 36.4 57.8 35.1 53.8 34.2 C57.8 33.3 59.1 32 60 28 Z" fill="#B8C5B1" stroke="none" />
+              </svg>
+            </div>
+          </div>
+          <div class="creature-body">
+            <div class="creature-meta">
+              <span class="creature-no">NO. 08</span>
+              <span class="creature-en">The Quiet Deer</span>
+            </div>
+            <h3 class="creature-name">กวาง</h3>
+            <p class="creature-tagline">ผู้รับรู้บรรยากาศและใส่ใจความรู้สึกของคนรอบข้างอย่างอ่อนโยน</p>
+            <div class="creature-tags">
+              <span class="creature-tag">อ่อนโยน</span>
+              <span class="creature-tag">รอบคอบ</span>
+              <span class="creature-tag">เคารพระยะห่าง</span>
+            </div>
+            <span class="creature-link-hint">เปิดอ่านแฟ้ม →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- หมายเหตุเล็ก ๆ และความเป็นส่วนตัว -->
+    <section class="about-note-box">
+      <p class="ab-eyebrow">A Gentle Note</p>
+      <h2 class="ab-section-title">ข้อความเล็ก ๆ ก่อนออกเดินทาง</h2>
+      <ul class="about-note-list">
+        <li>
+          แบบทดสอบนี้ออกแบบมาเพื่อความเพลิดเพลินและการสะท้อนตัวเองเบา ๆ
+          ไม่ใช่แบบประเมินหรือการวินิจฉัยทางจิตวิทยา
+        </li>
+        <li>
+          ไม่ต้องสมัครสมาชิก คำตอบและผลลัพธ์จะถูกบันทึกไว้เฉพาะในเบราว์เซอร์ของคุณเท่านั้น
+          (<code>localStorage</code>) และจะถูกแนบไปกับลิงก์เฉพาะตอนที่คุณเลือกกดแชร์เอง
+        </li>
+        <li>
+          ผลลัพธ์สามารถเปลี่ยนไปตามช่วงเวลาและอารมณ์ได้เสมอ แวะกลับมาเล่นใหม่ในวันฝนตกถัดไปได้เลยครับ
+        </li>
+      </ul>
+    </section>
+
+    <!-- ปุ่มชวนไปเริ่มทำแบบทดสอบ -->
+    <section class="about-cta-section">
+      <h2 class="about-cta-title">พร้อมเดินเข้าสู่เมืองสีน้ำเงินแล้วหรือยัง?</h2>
+      <div class="about-cta-actions">
+        <a href="quiz.html" class="btn-quiz btn-next">เริ่มทำแบบทดสอบ</a>
+      </div>
+      <div class="about-home-row">
+        <a href="index.html" class="about-home-link">กลับหน้าแรก</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 ANIMAL INSIDE · Vintage Soft Blue Edition</p>
+  </footer>
+
+  <!-- เชื่อมกับไฟล์ JS หลัก -->
+  <script src="js/main.js"></script>
+</body>
+</html>

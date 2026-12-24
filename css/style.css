@@ -1,0 +1,1266 @@
+/* =========================================
+0. โหลดฟอนต์ส่วนตัว (วางไฟล์ไว้ในโฟลเดอร์ fonts/)
+   ========================================= */
+@font-face {
+  font-family: 'DM Twilight';
+  src: url('../fonts/DMTwilight.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GiGi Font TH';
+  src: url('../fonts/GiGiFontTH.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* =========================================
+1. ตั้งค่าสีและฟอนต์ (Editorial Soft Blue)
+   ========================================= */
+:root {
+  --bg-ivory: #F5F3ED;      /* Warm Ivory พื้นหลังหลัก */
+  --dusty-blue: #D5DFE9;    /* Dusty Blue การ์ด/พื้นรอง */
+  --denim-blue: #9BAFC4;    /* Denim Blue เส้นขอบ/รายละเอียด */
+  --muted-navy: #526D8B;    /* Muted Navy ข้อความรอง */
+  --deep-blue: #263B56;     /* Deep Blue หัวข้อและปุ่มหลัก */
+  --sage-green: #B8C5B1;    /* Sage Green แต้มสีละมุนๆ */
+  --white: #FFFFFF;
+
+  --font-display: 'DM Twilight', 'Cormorant Garamond', 'Noto Serif Thai', serif;
+  --font-body: 'GiGi Font TH', 'Noto Sans Thai', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-ivory);
+  color: var(--deep-blue);
+  font-family: var(--font-body);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* =========================================
+2. แถบนำทางด้านบน (Minimal Editorial)
+   ========================================= */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 32px;
+  border-bottom: 1px solid rgba(155, 175, 196, 0.35);
+}
+
+.brand-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--deep-blue);
+}
+
+.brand-logo span {
+  font-weight: 500;
+  font-style: italic;
+  color: var(--muted-navy);
+}
+
+.site-nav {
+  display: flex;
+  gap: 32px;
+}
+
+.site-nav a {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-navy);
+  position: relative;
+  padding-bottom: 4px;
+  transition: color 0.2s ease;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+  color: var(--deep-blue);
+}
+
+.site-nav a.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--deep-blue);
+}
+
+/* =========================================
+3. โครงสร้างหลัก (Container)
+   ========================================= */
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+
+/* =========================================
+4. HERO SECTION (Editorial Postcard)
+   ========================================= */
+.hero-section {
+  text-align: center;
+}
+
+.hero-eyebrow {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--muted-navy);
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.4vw, 2.4rem);
+  font-weight: 400;
+  color: var(--deep-blue);
+  letter-spacing: 0.03em;
+  margin-bottom: 36px;
+  line-height: 1.4;
+}
+
+/* กรอบรูปขาวขอบมนเล็กน้อย สไตล์นิตยสาร/โปสการ์ด */
+.hero-frame {
+  display: inline-block;
+  background-color: var(--white);
+  padding: 14px 14px 20px;
+  border-radius: 2px;
+  border: 1px solid rgba(155, 175, 196, 0.35);
+  box-shadow: 0 12px 32px rgba(38, 59, 86, 0.06);
+  max-width: 580px;
+  width: 100%;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-frame:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 38px rgba(38, 59, 86, 0.09);
+}
+
+.hero-collage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1px;
+  background-color: var(--dusty-blue);
+}
+
+.hero-main-img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  object-position: center 75%;
+}
+
+.hero-sticker {
+  position: absolute;
+  width: 64px;
+  pointer-events: none;
+}
+
+.sticker-top-left {
+  top: 12px;
+  left: 12px;
+}
+
+.sticker-bottom-right {
+  bottom: 12px;
+  right: 12px;
+}
+
+.frame-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--muted-navy);
+  margin-top: 14px;
+  padding: 0 4px;
+  letter-spacing: 0.04em;
+}
+
+.hero-cta {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.hero-subnote {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.92rem;
+  color: var(--muted-navy);
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+/* ข้อความแนะนำสั้นๆ ด้านล่าง */
+.hero-intro {
+  max-width: 540px;
+  margin: 48px auto 0;
+  padding-top: 32px;
+  border-top: 1px solid rgba(155, 175, 196, 0.35);
+  font-size: 1rem;
+  color: var(--muted-navy);
+  line-height: 1.95;
+}
+
+.hero-intro strong {
+  color: var(--deep-blue);
+  font-weight: 500;
+}
+
+/* =========================================
+5. ส่วนท้าย (Footer)
+   ========================================= */
+.site-footer {
+  text-align: center;
+  padding: 32px 20px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--muted-navy);
+  border-top: 1px solid rgba(155, 175, 196, 0.35);
+}
+
+/* =========================================
+6. Responsive (แท็บเล็ต & มือถือ)
+   ========================================= */
+@media (max-width: 600px) {
+  .site-header {
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .hero-main-img {
+    height: 280px;
+  }
+
+  .frame-caption {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+/* =========================================
+7. หน้าแบบทดสอบ (quiz.html)
+   ========================================= */
+.quiz-container {
+  max-width: 720px;
+  padding-top: 40px;
+  padding-bottom: 84px;
+}
+
+.quiz-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.quiz-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3vw, 1.95rem);
+  font-weight: 400;
+  color: var(--deep-blue);
+  line-height: 1.45;
+  margin-top: 4px;
+}
+
+/* แถบความคืบหน้า */
+.quiz-progress-wrap {
+  margin-bottom: 24px;
+}
+
+.quiz-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.98rem;
+  color: var(--muted-navy);
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+
+.quiz-progress-track {
+  width: 100%;
+  height: 4px;
+  background-color: rgba(155, 175, 196, 0.35);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.quiz-progress-bar {
+  height: 100%;
+  width: 8%;
+  background-color: var(--deep-blue);
+  border-radius: 999px;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* การ์ดคำถามสไตล์หน้ากระดาษ/โปสการ์ด */
+.quiz-card {
+  background-color: var(--white);
+  border: 1px solid rgba(155, 175, 196, 0.4);
+  border-radius: 4px;
+  padding: 40px 36px 34px;
+  box-shadow: 0 12px 32px rgba(38, 59, 86, 0.06);
+}
+
+.quiz-card.fade-in {
+  animation: pageTurn 0.35s ease;
+}
+
+@keyframes pageTurn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.question-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  color: var(--muted-navy);
+  margin-bottom: 8px;
+}
+
+.question-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+  font-weight: 400;
+  color: var(--deep-blue);
+  line-height: 1.55;
+  margin-bottom: 28px;
+}
+
+/* ตัวเลือกคำตอบ (ข้อความล้วน ไม่มีตัวอักษร A/B/C/D) */
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.option-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  background-color: #FAF9F6;
+  color: var(--deep-blue);
+  border: 1px solid rgba(155, 175, 196, 0.55);
+  border-radius: 6px;
+  padding: 15px 20px;
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  line-height: 1.6;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.option-item:hover {
+  background-color: var(--dusty-blue);
+  border-color: var(--muted-navy);
+  transform: translateX(3px);
+}
+
+/* เอาเส้นกรอบดำตอนคลิกออก แต่ยังเหลือกรอบฟ้าอ่อนสำหรับคนกด Tab */
+.option-item:focus {
+  outline: none;
+}
+
+.option-item:focus-visible {
+  outline: 2px solid var(--denim-blue);
+  outline-offset: 2px;
+}
+
+/* ตัวเลือกที่ถูกเลือก (#364D6B): อ่อนกว่าปุ่มคำถามต่อไป (#263B56) นิดเดียว */
+.option-item.selected {
+  background-color: #364D6B;
+  border-color: #364D6B;
+  color: var(--bg-ivory);
+  box-shadow: 0 6px 16px rgba(54, 77, 107, 0.18);
+}
+
+.option-item.selected:hover {
+  background-color: #2F4562;
+  border-color: #2F4562;
+}
+
+/* ปุ่มนำทางด้านล่างการ์ด */
+.quiz-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(155, 175, 196, 0.35);
+}
+
+.btn-quiz {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  letter-spacing: 0.04em;
+  padding: 11px 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-prev {
+  background-color: transparent;
+  color: var(--muted-navy);
+  border: 1px solid var(--denim-blue);
+}
+
+.btn-prev:hover:not(:disabled) {
+  background-color: rgba(213, 223, 233, 0.4);
+  color: var(--deep-blue);
+  border-color: var(--muted-navy);
+}
+
+.btn-next {
+  background-color: var(--deep-blue);
+  color: var(--bg-ivory);
+  border: 1px solid var(--deep-blue);
+  box-shadow: 0 5px 14px rgba(38, 59, 86, 0.14);
+}
+
+.btn-next:hover:not(:disabled) {
+  background-color: var(--muted-navy);
+  border-color: var(--muted-navy);
+  transform: translateY(-2px);
+}
+
+.btn-quiz:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.quiz-note {
+  text-align: center;
+  margin-top: 22px;
+  font-size: 0.9rem;
+  color: var(--muted-navy);
+}
+
+/* Responsive หน้า Quiz สำหรับมือถือ */
+@media (max-width: 600px) {
+  .quiz-container {
+    padding-top: 28px;
+    padding-bottom: 64px;
+  }
+
+  .quiz-card {
+    padding: 28px 20px 24px;
+  }
+
+  .option-item {
+    padding: 13px 16px;
+    font-size: 0.98rem;
+  }
+
+  .btn-quiz {
+    padding: 10px 20px;
+    font-size: 0.95rem;
+  }
+}
+
+/* =========================================
+8. ของตกแต่งพื้นหลังหน้าแรก (ล็อกติดหน้าจอทั้งหมด ยกเว้นของตกแต่งตรงปุ่มเริ่ม)
+   ========================================= */
+body.home-page {
+  background-color: #FAF8F3;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body.home-page .site-header,
+body.home-page .container,
+body.home-page .site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ล็อกทั้งคลื่น อุ้งเท้า และดาวประกาย 13 ดวงให้อยู่ติดหน้าจอตลอดเวลา */
+.page-decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.decor-blob {
+  position: absolute;
+}
+
+.decor-top-left {
+  top: 0;
+  left: 0;
+  width: 240px;
+}
+
+.decor-bottom-right {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 290px;
+}
+
+.decor-paw-corner {
+  position: absolute;
+  top: 64px;
+  right: 42px;
+  width: 58px;
+  transform: rotate(16deg);
+}
+
+/* ดาวประกาย 4 แฉก + ชุดสีคุมมูดโทน (ความเข้มอ่อนแยกกำหนดรายดวง) */
+.decor-star {
+  position: absolute;
+  height: auto;
+  transform-origin: center;
+  opacity: var(--star-op, 0.65);
+}
+
+.star-deep {
+  color: var(--deep-blue);
+}
+
+.star-navy {
+  color: var(--muted-navy);
+}
+
+.star-denim {
+  color: #8EA4BC;
+}
+
+.star-dusty {
+  color: #BACCE0;
+}
+
+.star-mist {
+  color: #C7D5E2;
+}
+
+.star-sage {
+  color: var(--sage-green);
+}
+
+.star-sage-deep {
+  color: #93A68A;
+}
+
+/* กระพริบเบา ๆ ละมุนตา (แปรผันตามความเข้มอ่อนเฉพาะของแต่ละดวง) */
+@keyframes softTwinkle {
+  0%, 100% {
+    opacity: var(--star-op, 0.65);
+    transform: scale(1);
+  }
+  50% {
+    opacity: calc(var(--star-op, 0.65) * 0.55);
+    transform: scale(0.92);
+  }
+}
+
+.twinkle-slow {
+  animation: softTwinkle 6.2s ease-in-out infinite;
+}
+
+.twinkle-mid {
+  animation: softTwinkle 4.9s ease-in-out 1.4s infinite;
+}
+
+.twinkle-fast {
+  animation: softTwinkle 3.9s ease-in-out 0.6s infinite;
+}
+
+/* ตำแหน่ง ขนาด และระดับความเข้ม-อ่อน (--star-op) เฉพาะแต่ละดวง (อิงตามความสูงหน้าจอ) */
+/* โซนบนและรอบหัวข้อ */
+.sparkle-s01 { top: 3.5%;  left: 33%; width: 12px; --star-op: 0.34; }
+.sparkle-s02 { top: 5.5%;  left: 65%; width: 19px; --star-op: 0.88; }
+.sparkle-s03 { top: 15.5%; left: 16%; width: 24px; --star-op: 0.26; }
+.sparkle-s04 { top: 14.5%; left: 74%; width: 13px; --star-op: 0.78; }
+
+/* โซนกลาง (รอบกรอบรูป) */
+.sparkle-s05 { top: 27%;   left: 19%; width: 17px; --star-op: 0.62; }
+.sparkle-s06 { top: 29%;   left: 87%; width: 22px; --star-op: 0.92; }
+.sparkle-s07 { top: 45%;   left: 9%;  width: 14px; --star-op: 0.42; }
+.sparkle-s08 { top: 48.5%; left: 81%; width: 25px; --star-op: 0.30; }
+
+/* โซนล่าง */
+.sparkle-s09 { top: 61%;   left: 22%; width: 20px; --star-op: 0.72; }
+.sparkle-s10 { top: 65.5%; left: 83%; width: 12px; --star-op: 0.86; }
+.sparkle-s11 { top: 75.5%; left: 18%; width: 15px; --star-op: 0.54; }
+.sparkle-s12 { top: 79.5%; left: 76%; width: 23px; --star-op: 0.24; }
+.sparkle-s13 { top: 89%;   left: 39%; width: 13px; --star-op: 0.68; }
+
+.home-container {
+  padding-top: 26px;
+  padding-bottom: 64px;
+}
+
+body.home-page .hero-eyebrow {
+  margin-bottom: 6px;
+}
+
+body.home-page .hero-title {
+  font-size: clamp(1.9rem, 3.8vw, 2.7rem);
+  margin-bottom: 4px;
+  color: #364D6B;
+}
+
+.title-paw {
+  display: inline-flex;
+  justify-content: center;
+  margin-bottom: 12px;
+  color: #3E5674;
+}
+
+.title-paw svg {
+  width: 22px;
+  height: 22px;
+  transform: rotate(-8deg);
+}
+
+body.home-page .hero-frame {
+  max-width: 600px;
+  padding: 16px 16px 20px;
+  border-radius: 3px;
+  border: 1px solid rgba(155, 175, 196, 0.35);
+  box-shadow: 0 16px 38px rgba(38, 59, 86, 0.08);
+}
+
+body.home-page .hero-main-img {
+  height: 360px;
+}
+
+body.home-page .frame-caption {
+  font-size: 1rem;
+  color: #5C7390;
+  margin-top: 14px;
+}
+
+body.home-page .hero-intro {
+  margin-top: 38px;
+  padding-top: 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .twinkle-slow,
+  .twinkle-mid,
+  .twinkle-fast {
+    animation: none;
+  }
+}
+
+/* =========================================
+9. ปุ่มเริ่มทำแบบทดสอบแบบ Soft Matte (ไม่มีวงขอบสีขาว) + วงโคจร (เลื่อนตามปุ่ม)
+   ========================================= */
+.cta-orbit-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 64px;
+}
+
+.cta-orbit-svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 450px;
+  max-width: 96vw;
+  height: auto;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ตัวหุ้มลิงก์ (ตัดวงขอบขาวและพื้นหลังออกทั้งหมด) */
+.btn-start-exact {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  padding: 0;
+  border-radius: 999px;
+  background: none;
+  border: none;
+  box-shadow: none;
+  transition: transform 0.25s ease;
+}
+
+.btn-start-exact:hover {
+  transform: translateY(-2px);
+}
+
+.btn-start-exact:active {
+  transform: translateY(0);
+}
+
+/* ตัวปุ่มสีน้ำเงินหม่นไล่เฉดนุ่ม ๆ แบบเนื้อด้าน มีมิติพอดี */
+.pill-inner-body {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 58px;
+  min-width: 272px;
+  padding: 0 14px 0 30px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #536D8B 0%, #3F5774 52%, #344A64 100%);
+  border: 1px solid rgba(28, 44, 65, 0.24);
+  box-shadow:
+    0 8px 18px rgba(38, 59, 86, 0.14),
+    0 2px 5px rgba(38, 59, 86, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -2px 4px rgba(20, 34, 52, 0.2);
+  transition: filter 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-start-exact:hover .pill-inner-body {
+  filter: brightness(1.05);
+  box-shadow:
+    0 12px 24px rgba(38, 59, 86, 0.18),
+    0 4px 8px rgba(38, 59, 86, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -2px 4px rgba(20, 34, 52, 0.2);
+}
+
+.btn-start-exact:active .pill-inner-body {
+  filter: brightness(0.97);
+  box-shadow:
+    0 3px 8px rgba(38, 59, 86, 0.12),
+    inset 0 2px 4px rgba(20, 34, 52, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.pill-paw {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FAF8F3;
+  margin-right: 14px;
+  transition: transform 0.25s ease;
+}
+
+.pill-paw svg {
+  width: 24px;
+  height: 24px;
+}
+
+.btn-start-exact:hover .pill-paw {
+  transform: scale(1.05);
+}
+
+.pill-divider {
+  width: 1px;
+  height: 28px;
+  background-color: rgba(250, 248, 243, 0.42);
+  margin-right: 22px;
+  flex-shrink: 0;
+}
+
+.pill-text {
+  font-family: var(--font-body);
+  font-size: 1.48rem;
+  font-weight: 400;
+  color: #FAF8F3;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  margin-right: 24px;
+  text-shadow: 0 1px 1px rgba(20, 34, 52, 0.16);
+}
+
+/* วงกลมลูกศรด้านขวาแบบบุ๋มลงเล็กน้อยพอมีมิติ */
+.pill-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-left: auto;
+  border-radius: 50%;
+  background-color: rgba(20, 34, 52, 0.15);
+  border: 1px solid rgba(20, 34, 52, 0.24);
+  box-shadow:
+    inset 0 1px 2px rgba(15, 26, 40, 0.14),
+    0 1px 0 rgba(255, 255, 255, 0.12);
+  color: #FAF8F3;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.pill-arrow svg {
+  width: 16px;
+  height: 16px;
+}
+
+.btn-start-exact:hover .pill-arrow {
+  transform: translateX(2px);
+  background-color: rgba(20, 34, 52, 0.24);
+}
+
+/* Responsive แท็บเล็ต */
+@media (max-width: 900px) {
+  .sparkle-hide-tablet {
+    display: none;
+  }
+}
+
+/* Responsive มือถือสำหรับหน้าแรกและปุ่ม */
+@media (max-width: 600px) {
+  .decor-top-left {
+    width: 150px;
+  }
+
+  .decor-bottom-right {
+    width: 175px;
+  }
+
+  .decor-paw-corner {
+    width: 38px;
+    top: 88px;
+    right: 16px;
+  }
+
+  .sparkle-hide-mobile {
+    display: none;
+  }
+
+  .sparkle-s01 { top: 4%;   left: 12%; width: 11px; }
+  .sparkle-s02 { top: 5.5%; left: 84%; width: 15px; }
+  .sparkle-s03 { top: 16%;  left: 6%;  width: 18px; }
+  .sparkle-s06 { top: 28%;  left: 88%; width: 16px; }
+  .sparkle-s08 { top: 50%;  left: 89%; width: 18px; }
+  .sparkle-s09 { top: 63%;  left: 7%;  width: 15px; }
+  .sparkle-s10 { top: 67%;  left: 86%; width: 11px; }
+  .sparkle-s13 { top: 89%;  left: 26%; width: 12px; }
+
+  body.home-page .hero-main-img {
+    height: 260px;
+  }
+
+  .cta-orbit-wrap {
+    padding: 16px 28px;
+  }
+
+  .cta-orbit-svg {
+    width: 330px;
+  }
+
+  .pill-inner-body {
+    height: 52px;
+    min-width: 236px;
+    padding: 0 10px 0 24px;
+  }
+
+  .pill-paw {
+    margin-right: 11px;
+  }
+
+  .pill-paw svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .pill-divider {
+    height: 26px;
+    margin-right: 16px;
+  }
+
+  .pill-text {
+    font-size: 1.28rem;
+    margin-right: 18px;
+  }
+
+  .pill-arrow {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* =========================================
+10. ของตกแต่งหน้า quiz.html ฟีลแสตมป์และตราประทับกระจัดกระจายอย่างสบายตา
+   ========================================= */
+body.quiz-page {
+  background-color: var(--bg-ivory);
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body.quiz-page .site-header,
+body.quiz-page .container,
+body.quiz-page .site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.quiz-letter-decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* กรอบกระดาษเส้นบางมาก ๆ คงฟีลการ์ดโดยไม่ดูอึดอัด */
+.ql-paper-frame {
+  position: fixed;
+  inset: 18px;
+  border: 1px solid rgba(155, 175, 196, 0.22);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.ql-frame-dot {
+  position: absolute;
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  background-color: rgba(155, 175, 196, 0.42);
+}
+
+.ql-fd-tl { top: 6px; left: 6px; }
+.ql-fd-tr { top: 6px; right: 6px; }
+.ql-fd-bl { bottom: 6px; left: 6px; }
+.ql-fd-br { bottom: 6px; right: 6px; }
+
+/* ชิ้นแสตมป์และตราประทับทั้งหมด (คละตำแหน่งแบบซิกแซ็ก ไม่ติดมุม) */
+.ql-item {
+  position: fixed;
+  pointer-events: none;
+}
+
+/* --- ฝั่งซ้าย (ซิกแซ็ก: ใน → นอก → ใน → นอก → ใน) --- */
+
+/* 1. แสตมป์ขอบปรุสีฟ้าอ่อนรูปอุ้งเท้า (NO. 01 · LETTER) */
+.ql-stamp-paw {
+  top: max(124px, 16.5%);
+  left: 9%;
+  width: 142px;
+  height: 98px;
+}
+
+.ql-stamp-paw-svg {
+  width: 112px;
+  height: 87px;
+  filter: drop-shadow(0 6px 14px rgba(38, 59, 86, 0.055));
+  transform: rotate(-9deg);
+}
+
+.ql-stamp-paw .ql-waves-1 {
+  position: absolute;
+  top: 52px;
+  left: 72px;
+  width: 68px;
+  height: 32px;
+  opacity: 0.36;
+  transform: rotate(-8deg);
+}
+
+/* 2. ตราประทับวงกลมจิ๋ว (BLUE POST) */
+.ql-mini-round {
+  top: 37%;
+  left: 2.2%;
+  width: 72px;
+  height: 72px;
+  opacity: 0.48;
+}
+
+.ql-mini-round-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(15deg);
+}
+
+/* 3. ตราประทับวงรีเส้นคู่ (QUIET MAIL · Chapter 01) */
+.ql-oval-mail {
+  top: 54%;
+  left: 11%;
+  width: 148px;
+  height: 90px;
+  opacity: 0.62;
+}
+
+.ql-oval-mail-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-11deg);
+}
+
+/* 4. ป้ายตราปั๊มเส้นประ (BLUE CITY · AIR MAIL) */
+.ql-tag-airmail {
+  top: 76%;
+  left: 3.5%;
+  width: 108px;
+  height: 46px;
+  opacity: 0.50;
+}
+
+.ql-tag-airmail-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(8deg);
+}
+
+/* 5. แถบตราปั๊มวันที่/ฉบับจิ๋ว (ISSUE 01 · 2026) */
+.ql-date-ink {
+  top: 86%;
+  left: 15.5%;
+  width: 96px;
+  height: 30px;
+  opacity: 0.42;
+}
+
+.ql-date-ink-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-5deg);
+}
+
+/* --- ฝั่งขวา (ซิกแซ็กเหลื่อมระดับ ไม่สมมาตรกับซ้าย) --- */
+
+/* 6. แสตมป์สี่เหลี่ยมจิ๋วลายดอกไม้ (03 · NO. 03) */
+.ql-mini-sq {
+  top: max(118px, 16%);
+  right: 15.5%;
+  width: 66px;
+  height: 76px;
+}
+
+.ql-mini-sq-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 5px 12px rgba(38, 59, 86, 0.05));
+  transform: rotate(-8deg);
+}
+
+/* 7. ตราประทับวงกลมใหญ่ (ANIMAL INSIDE · DAY 01) */
+.ql-seal-circle {
+  top: 26%;
+  right: 3.5%;
+  width: 100px;
+  height: 100px;
+  opacity: 0.68;
+}
+
+.ql-seal-circle-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(13deg);
+}
+
+/* 8. ตราประทับข้าวหลามตัดสีเซจจิ๋ว (№ 12) */
+.ql-diamond-stamp {
+  top: 48%;
+  right: 13.5%;
+  width: 68px;
+  height: 68px;
+  opacity: 0.52;
+}
+
+.ql-diamond-stamp-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(12deg);
+}
+
+/* 9. แสตมป์แนวตั้งโทนเซจ-ฟ้าอ่อน (02 · SOFT BLUE) */
+.ql-vstamp-sage {
+  top: 63%;
+  right: 4%;
+  width: 112px;
+  height: 120px;
+}
+
+.ql-vstamp-sage-svg {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 90px;
+  height: 112px;
+  filter: drop-shadow(0 6px 14px rgba(38, 59, 86, 0.055));
+  transform: rotate(9deg);
+}
+
+.ql-vstamp-sage .ql-waves-br {
+  position: absolute;
+  top: 10px;
+  left: -10px;
+  width: 60px;
+  height: 30px;
+  opacity: 0.36;
+  transform: rotate(-12deg);
+}
+
+/* 10. ตราประทับทรงแคปซูลจาง ๆ (SLOW MAIL · 01) */
+.ql-pill-ink {
+  top: 83%;
+  right: 13.5%;
+  width: 118px;
+  height: 36px;
+  opacity: 0.44;
+}
+
+.ql-pill-ink-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-7deg);
+}
+
+/* --- ของตกแต่งจิ๋วเสริม (อุ้งเท้า, คลื่นลอย, ดอกจัน, ดาวประกาย, จุดหมึก) --- */
+.ql-tiny {
+  position: fixed;
+  pointer-events: none;
+  height: auto;
+  opacity: var(--ql-op, 0.45);
+}
+
+/* รอยเท้าจิ๋วแบบตราปั๊ม */
+.ql-paw-1 { top: 29%; left: 19%;    width: 14px; color: #B8C5B1; --ql-op: 0.48; transform: rotate(22deg); }
+.ql-paw-2 { top: 67%; left: 16%;    width: 12px; color: #8EA4BC; --ql-op: 0.36; transform: rotate(-18deg); }
+.ql-paw-3 { top: 39%; right: 17.5%; width: 15px; color: #526D8B; --ql-op: 0.32; transform: rotate(14deg); }
+
+/* เส้นคลื่นตราประทับลอยอิสระจาง ๆ */
+.ql-free-wave-1 { top: 72%; left: 18%;   width: 54px; color: #9BAFC4; --ql-op: 0.28; transform: rotate(-14deg); }
+.ql-free-wave-2 { top: 21%; right: 6.5%; width: 58px; color: #8EA4BC; --ql-op: 0.28; transform: rotate(10deg); }
+
+/* ดอกจันเส้นบางจิ๋ว */
+.ql-ast-1 { top: 14%; left: 4%;    width: 10px; color: #8EA4BC; --ql-op: 0.42; transform: rotate(12deg); }
+.ql-ast-2 { top: 50%; left: 5.5%;  width: 11px; color: #93A68A; --ql-op: 0.44; transform: rotate(-16deg); }
+.ql-ast-3 { top: 78%; right: 7.5%; width: 10px; color: #526D8B; --ql-op: 0.34; transform: rotate(20deg); }
+
+/* ดาวประกาย 4 แฉก 8 ดวง (กระพริบช้า ๆ ละมุนตา) */
+.ql-sparkle {
+  position: fixed;
+  height: auto;
+  pointer-events: none;
+  opacity: var(--ql-op, 0.5);
+  animation: qlSoftPulse 6s ease-in-out infinite;
+}
+
+.ql-sp-1 { top: 12.5%; left: 4.5%;   width: 11px; color: #B8C5B1; --ql-op: 0.56; animation-delay: 0.2s; }
+.ql-sp-2 { top: 18%;   left: 20.5%;  width: 10px; color: #8EA4BC; --ql-op: 0.48; animation-delay: 1.4s; }
+.ql-sp-3 { top: 44%;   left: 17.5%;  width: 13px; color: #9BAFC4; --ql-op: 0.38; animation-delay: 2.3s; }
+.ql-sp-4 { top: 84%;   left: 6.5%;   width: 11px; color: #93A68A; --ql-op: 0.52; animation-delay: 0.9s; }
+.ql-sp-5 { top: 12%;   right: 4.5%;  width: 12px; color: #8EA4BC; --ql-op: 0.50; animation-delay: 1.8s; }
+.ql-sp-6 { top: 34%;   right: 11%;   width: 10px; color: #B8C5B1; --ql-op: 0.62; animation-delay: 0.5s; }
+.ql-sp-7 { top: 57%;   right: 19%;   width: 13px; color: #526D8B; --ql-op: 0.32; animation-delay: 2.6s; }
+.ql-sp-8 { top: 90%;   right: 6%;    width: 11px; color: #BACCE0; --ql-op: 0.58; animation-delay: 1.1s; }
+
+/* จุดละอองหมึกจิ๋ว 7 จุด */
+.ql-dot {
+  position: fixed;
+  border-radius: 50%;
+  background-color: currentColor;
+  pointer-events: none;
+  opacity: var(--ql-op, 0.4);
+}
+
+.ql-dot-1 { top: 24%; left: 13%;   width: 4px; height: 4px; color: #93A68A; --ql-op: 0.42; }
+.ql-dot-2 { top: 49%; left: 10%;   width: 3px; height: 3px; color: #526D8B; --ql-op: 0.32; }
+.ql-dot-3 { top: 65%; left: 4%;    width: 5px; height: 5px; color: #BACCE0; --ql-op: 0.48; }
+.ql-dot-4 { top: 90%; left: 14%;   width: 3px; height: 3px; color: #8EA4BC; --ql-op: 0.38; }
+.ql-dot-5 { top: 19%; right: 20%;  width: 4px; height: 4px; color: #B8C5B1; --ql-op: 0.46; }
+.ql-dot-6 { top: 54%; right: 5%;   width: 5px; height: 5px; color: #9BAFC4; --ql-op: 0.34; }
+.ql-dot-7 { top: 76%; right: 18%;  width: 3.5px; height: 3.5px; color: #526D8B; --ql-op: 0.36; }
+
+@keyframes qlSoftPulse {
+  0%, 100% { opacity: var(--ql-op, 0.5); }
+  50% { opacity: calc(var(--ql-op, 0.5) * 0.48); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ql-sparkle {
+    animation: none;
+  }
+}
+
+/* ย่อและขยับหลบเล็กน้อยบนโน้ตบุ๊กขนาดกลาง (1180–1360px) */
+@media (max-width: 1360px) {
+  .ql-stamp-paw     { left: 5%;  transform: scale(0.86); transform-origin: top left; }
+  .ql-oval-mail     { left: 6%;  transform: scale(0.84); transform-origin: center left; }
+  .ql-date-ink      { left: 11%; transform: scale(0.86); transform-origin: center left; }
+  .ql-mini-sq       { right: 11%; transform: scale(0.86); transform-origin: top right; }
+  .ql-diamond-stamp { right: 9%;  transform: scale(0.86); transform-origin: center right; }
+  .ql-pill-ink      { right: 9%;  transform: scale(0.84); transform-origin: center right; }
+  .ql-vstamp-sage   { right: 2.5%; transform: scale(0.86); transform-origin: bottom right; }
+  .ql-seal-circle   { right: 2.5%; transform: scale(0.86); transform-origin: top right; }
+}
+
+/* จอแคบลงอีกนิด (1041–1179px): เหลือวงนอกเป็นหลักกันแน่นเกินไป */
+@media (max-width: 1179px) {
+  .ql-hide-mid {
+    display: none;
+  }
+}
+
+/* แท็บเล็ตและมือถือ: ซ่อนชิ้นตราประทับ เหลือกรอบเส้นบางกับดาวจิ๋ว 2 ดวงให้โปร่งสะอาด */
+@media (max-width: 1040px) {
+  .ql-item,
+  .ql-tiny,
+  .ql-dot,
+  .ql-sparkle {
+    display: none;
+  }
+
+  .ql-sp-1,
+  .ql-sp-8 {
+    display: block;
+  }
+}
+
+@media (max-width: 600px) {
+  .ql-paper-frame {
+    inset: 10px;
+    border-radius: 4px;
+  }
+}

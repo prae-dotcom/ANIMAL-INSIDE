@@ -1,0 +1,3698 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>หน้าตัวตนของคุณ — ANIMAL INSIDE</title>
+
+  <!-- Google Fonts ชุดเดียวกับ index.html และ quiz.html -->
+  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)" />
+  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
+  <link
+    href="[https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Noto+Sans+Thai:wght@300;400;500;600&family=Noto+Serif+Thai:wght@300;400;500;600&display=swap](https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Noto+Sans+Thai:wght@300;400;500;600&family=Noto+Serif+Thai:wght@300;400;500;600&display=swap)"
+    rel="stylesheet"
+  />
+
+  <!-- ใช้สไตล์หลักและฟอนต์จาก css/style.css -->
+  <link rel="stylesheet" href="css/style.css?v=3" />
+
+  <!-- สไตล์เฉพาะหน้า result.html (รวมไว้ในไฟล์เดียวเพื่อให้แก้และดูแลง่าย) -->
+  <style>
+    [hidden] {
+      display: none !important;
+    }
+
+    body.result-page {
+      background-color: var(--bg-ivory, #F5F3ED);
+      color: var(--deep-blue, #263B56);
+      font-family: var(--font-body, 'GiGi Font TH', 'Noto Sans Thai', sans-serif);
+      position: relative;
+      min-height: 100vh;
+      overflow-x: hidden;
+      overflow-x: clip;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    body.result-page .site-header,
+    body.result-page .container,
+    body.result-page .site-footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ของตกแต่งพื้นหลังแบบโปร่งสบาย ล็อกติดหน้าจอ */
+    .result-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .res-paper-frame {
+      position: fixed;
+      inset: 18px;
+      border: 1px solid rgba(155, 175, 196, 0.22);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .res-frame-dot {
+      position: absolute;
+      width: 3.5px;
+      height: 3.5px;
+      border-radius: 50%;
+      background-color: rgba(155, 175, 196, 0.42);
+    }
+
+    .res-fd-tl { top: 6px; left: 6px; }
+    .res-fd-tr { top: 6px; right: 6px; }
+    .res-fd-bl { bottom: 6px; left: 6px; }
+    .res-fd-br { bottom: 6px; right: 6px; }
+
+    .res-blob {
+      position: absolute;
+    }
+
+    .res-blob-top {
+      top: 0;
+      left: 0;
+      width: 240px;
+    }
+
+    .res-blob-bottom {
+      bottom: 0;
+      right: 0;
+      width: 250px;
+    }
+
+    .res-sparkle {
+      position: fixed;
+      height: auto;
+      pointer-events: none;
+      opacity: var(--res-op, 0.5);
+      animation: resSoftPulse 6s ease-in-out infinite;
+    }
+
+    .res-sp-1 { top: 14%; left: 7%;  width: 14px; color: #93A68A; --res-op: 0.56; animation-delay: 0.3s; }
+    .res-sp-2 { top: 24%; right: 8%; width: 18px; color: #8EA4BC; --res-op: 0.50; animation-delay: 1.5s; }
+    .res-sp-3 { top: 66%; left: 6%;  width: 16px; color: #8EA4BC; --res-op: 0.42; animation-delay: 2.2s; }
+    .res-sp-4 { top: 82%; right: 7%; width: 13px; color: #B8C5B1; --res-op: 0.60; animation-delay: 0.9s; }
+
+    @keyframes resSoftPulse {
+      0%, 100% { opacity: var(--res-op, 0.5); }
+      50% { opacity: calc(var(--res-op, 0.5) * 0.48); }
+    }
+
+    @keyframes resPageTurn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes resModalIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* โครงสร้างหลักของหน้าผลลัพธ์ */
+    .result-container {
+      max-width: 820px;
+      padding-top: 38px;
+      padding-bottom: 84px;
+    }
+
+    .result-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .result-page-title {
+      font-family: var(--font-display, 'DM Twilight', 'Cormorant Garamond', 'Noto Serif Thai', serif);
+      font-size: clamp(1.55rem, 3vw, 2.1rem);
+      font-weight: 400;
+      color: var(--deep-blue, #263B56);
+      line-height: 1.45;
+      margin-top: 4px;
+    }
+
+    /* แถบแจ้งเตือนเวลาแอบเปิดดูสัตว์ตัวอื่นหรือผลลัพธ์จากลิงก์ที่แชร์ */
+    .res-view-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background-color: rgba(213, 223, 233, 0.48);
+      border: 1px solid rgba(155, 175, 196, 0.5);
+      border-radius: 6px;
+      padding: 12px 18px;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+      color: var(--deep-blue, #263B56);
+    }
+
+    .res-text-link {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: var(--font-body, 'GiGi Font TH', 'Noto Sans Thai', sans-serif);
+      font-size: 0.94rem;
+      color: var(--muted-navy, #526D8B);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .res-text-link:hover {
+      color: var(--deep-blue, #263B56);
+    }
+
+    .res-text-link:disabled {
+      opacity: 0.58;
+      cursor: wait;
+    }
+
+    /* กรณีเปิดหน้า result.html ตรง ๆ โดยยังไม่เคยทำแบบทดสอบ */
+    .result-empty-card {
+      background-color: var(--white, #FFFFFF);
+      border: 1px solid rgba(155, 175, 196, 0.4);
+      border-radius: 4px;
+      padding: 44px 32px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(38, 59, 86, 0.06);
+      margin-bottom: 36px;
+    }
+
+    .res-empty-title {
+      font-family: var(--font-display, 'DM Twilight', 'Cormorant Garamond', 'Noto Serif Thai', serif);
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--deep-blue, #263B56);
+      margin-bottom: 10px;
+    }
+
+    .res-empty-desc {
+      color: var(--muted-navy, #526D8B);
+      max-width: 480px;
+      margin: 0 auto 24px;
+      line-height: 1.8;
+    }
+
+    /* การ์ดผลลัพธ์หลัก */
+    .result-card {
+      background-color: var(--white, #FFFFFF);
+      border: 1px solid rgba(155, 175, 196, 0.42);
+      border-radius: 4px;
+      padding: 40px 38px 34px;
+      box-shadow: 0 14px 36px rgba(38, 59, 86, 0.07);
+    }
+
+    .result-card.fade-in {
+      animation: resPageTurn 0.42s ease;
+    }
+
+    /* ส่วนหัวการ์ด: กรอบโปสการ์ด + ชื่อสัตว์ */
+    .res-hero {
+      display: grid;
+      grid-template-columns: 232px 1fr;
+      gap: 34px;
+      align-items: center;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(155, 175, 196, 0.35);
+    }
+
+    .res-postcard-frame {
+      background-color: #FFFEFC;
+      padding: 12px 12px 14px;
+      border-radius: 2px;
+      border: 1px solid rgba(155, 175, 196, 0.42);
+      box-shadow: 0 10px 24px rgba(38, 59, 86, 0.065);
+      transform: rotate(-1.5deg);
+    }
+
+    .res-art-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background-color: #E6EEF5;
+      border: 1px solid rgba(155, 175, 196, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .res-animal-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .res-emblem-wrap {
+      width: 80%;
+      height: 80%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .res-emblem-wrap svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .res-frame-caption {
+      margin-top: 10px;
+      font-size: 0.85rem;
+    }
+
+    .res-issue-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.14em;
+      color: var(--muted-navy, #526D8B);
+      margin-bottom: 8px;
+    }
+
+    .res-name-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.32rem;
+      color: var(--muted-navy, #526D8B);
+      line-height: 1.2;
+    }
+
+    .res-name-th {
+      font-family: var(--font-display, 'DM Twilight', 'Cormorant Garamond', 'Noto Serif Thai', serif);
+      font-size: clamp(2.1rem, 4vw, 2.7rem);
+      font-weight: 400;
+      color: var(--deep-blue, #263B56);
+      line-height: 1.25;
+      margin: 4px 0 12px;
+    }
+
+    .res-tagline {
+      font-size: 1.05rem;
+      color: var(--deep-blue, #263B56);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+
+    .res-keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .res-keyword-tag {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background-color: rgba(213, 223, 233, 0.55);
+      border: 1px solid rgba(155, 175, 196, 0.55);
+      font-size: 0.9rem;
+      color: var(--deep-blue, #263B56);
+    }
+
+    /* บันทึกสะท้อนตัวตน */
+    .res-story-section {
+      padding: 28px 0;
+      border-bottom: 1px solid rgba(155, 175, 196, 0.35);
+    }
+
+    .res-section-eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.96rem;
+      letter-spacing: 0.1em;
+      color: var(--muted-navy, #526D8B);
+      margin-bottom: 6px;
+    }
+
+    .res-story-text {
+      font-size: 1.06rem;
+      color: var(--deep-blue, #263B56);
+      line-height: 1.95;
+    }
+
+    /* กล่องคู่: จุดแข็ง + ข้อความพักใจ & มุมโปรด */
+    .res-duo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 26px;
+    }
+
+    .res-mini-panel {
+      background-color: #FAF9F6;
+      border: 1px solid rgba(155, 175, 196, 0.42);
+      border-radius: 6px;
+      padding: 22px 22px 20px;
+    }
+
+    .res-mini-panel-sage {
+      background-color: rgba(184, 197, 177, 0.16);
+      border-color: rgba(147, 166, 138, 0.42);
+    }
+
+    .res-panel-title {
+      font-family: var(--font-display, 'DM Twilight', 'Cormorant Garamond', 'Noto Serif Thai', serif);
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--deep-blue, #263B56);
+      margin-bottom: 12px;
+    }
+
+    .res-strengths-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 0;
+      margin: 0;
+    }
+
+    .res-strengths-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: var(--deep-blue, #263B56);
+    }
+
+    .res-strengths-list li::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      top: 1px;
+      font-size: 0.72rem;
+      color: var(--muted-navy, #526D8B);
+    }
+
+    .res-note-text {
+      font-size: 0.98rem;
+      line-height: 1.8;
+      color: var(--deep-blue, #263B56);
+      margin-bottom: 14px;
+    }
+
+    .res-corner-label {
+      font-size: 0.85rem;
+      color: var(--muted-navy, #526D8B);
+      letter-spacing: 0.04em;
+      border-top: 1px dashed rgba(147, 166, 138, 0.55);
+      padding-top: 10px;
+      margin-bottom: 2px;
+    }
+
+    .res-corner-text {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--deep-blue, #263B56);
+    }
+
+    /* การ์ดย่อยแบบกดกางอ่านเพิ่มเติม: เพื่อนร่วมทาง + อีกด้านที่ซ่อนอยู่ */
+    .res-subcard {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      margin-top: 20px;
+      padding: 22px 26px 20px;
+      border-radius: 6px;
+      background-color: rgba(213, 223, 233, 0.28);
+      border: 1px solid rgba(155, 175, 196, 0.42);
+    }
+
+    .res-runner-card {
+      background-color: #FAF9F6;
+    }
+
+    .res-subcard-body {
+      width: 100%;
+    }
+
+    .res-subcard-title {
+      font-family: var(--font-display, 'DM Twilight', 'Cormorant Garamond', 'Noto Serif Thai', serif);
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--deep-blue, #263B56);
+      line-height: 1.45;
+      margin-bottom: 6px;
+    }
+
+    .res-subcard-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--muted-navy, #526D8B);
+    }
+
+    .res-subcard-desc {
+      font-size: 0.96rem;
+      color: var(--muted-navy, #526D8B);
+      line-height: 1.75;
+    }
+
+    /* กล่องข้อความที่กางออกเมื่อกด "อ่านเพิ่มเติม" */
+    .res-expand-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      visibility: hidden;
+      width: 100%;
+      transition:
+        grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.28s ease,
+        visibility 0s linear 0.35s;
+    }
+
+    .res-subcard.is-open .res-expand-panel {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      visibility: visible;
+      transition:
+        grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.28s ease,
+        visibility 0s;
+    }
+
+    .res-expand-inner {
+      overflow: hidden;
+      min-height: 0;
+      width: 100%;
+    }
+
+    .res-expand-content {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(155, 175, 196, 0.5);
+    }
+
+    .res-expand-text {
+      font-size: 0.96rem;
+      color: var(--deep-blue, #263B56);
+      line-height: 1.85;
+      margin-bottom: 10px;
+    }
+
+    .res-expand-meta {
+      font-size: 0.92rem;
+      color: var(--muted-navy, #526D8B);
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    .res-expand-meta strong {
+      font-weight: 500;
+      color: var(--deep-blue, #263B56);
+    }
+
+    .res-expand-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .res-expand-tag {
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: var(--deep-blue, #263B56);
+      background-color: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(155, 175, 196, 0.45);
+    }
+
+    /* ปุ่มลิงก์ "อ่านเพิ่มเติม" ด้านล่างข้อความ */
+    .res-expand-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 12px;
+      padding: 2px 0;
+      background: none;
+      border: none;
+      border-bottom: 1px solid rgba(82, 109, 139, 0.35);
+      font-family: var(--font-body, 'GiGi Font TH', 'Noto Sans Thai', sans-serif);
+      font-size: 0.9rem;
+      color: var(--muted-navy, #526D8B);
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .res-expand-toggle:hover {
+      color: var(--deep-blue, #263B56);
+      border-bottom-color: var(--deep-blue, #263B56);
+    }
+
+    .res-toggle-icon {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.28s ease;
+    }
+
+    .res-subcard.is-open .res-toggle-icon {
+      transform: rotate(180deg);
+    }
+
+    /* กราฟสัดส่วนเปอร์เซ็นต์ทั้ง 8 สัตว์ */
+    .res-chart-wrap {
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(155, 175, 196, 0.35);
+    }
+
+    .res-chart-head {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 18px;
+    }
+
+    .res-chart-head .res-panel-title {
+      margin-bottom: 0;
+    }
+
+    .res-chart-subtitle {
+      font-size: 0.92rem;
+      color: var(--muted-navy, #526D8B);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .res-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .res-bar-row {
+      display: grid;
+      grid-template-columns: 98px 1fr 48px;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.95rem;
+    }
+
+    .res-bar-label {
+      color: var(--muted-navy, #526D8B);
+    }
+
+    .res-bar-track {
+      height: 9px;
+      background-color: rgba(155, 175, 196, 0.24);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .res-bar-fill {
+      height: 100%;
+      width: 0;
+      background-color: var(--denim-blue, #9BAFC4);
+      border-radius: 999px;
+      transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .res-bar-val {
+      text-align: right;
+      font-family: 'Cormorant Garamond', serif;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-size: 1.02rem;
+      color: var(--muted-navy, #526D8B);
+    }
+
+    .res-bar-row.is-winner .res-bar-label,
+    .res-bar-row.is-winner .res-bar-val {
+      color: var(--deep-blue, #263B56);
+      font-weight: 600;
+    }
+
+    .res-bar-row.is-winner .res-bar-fill {
+      background-color: var(--deep-blue, #263B56);
+    }
+
+    /* ปุ่มจัดการด้านล่างการ์ด */
+    .res-actions-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .res-card-footer {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(155, 175, 196, 0.35);
+    }
+
+    .btn-share-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-share-trigger svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .res-home-row {
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .res-home-link {
+      display: inline-block;
+      font-family: var(--font-body, 'GiGi Font TH', 'Noto Sans Thai', sans-serif);
+      font-size: 0.96rem;
+      color: var(--muted-navy, #526D8B);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      padding: 4px 8px;
+      transition: color 0.2s ease;
+    }
+
+    .res-home-link:hover {
+      color: var(--deep-blue, #263B56);
+    }
+
+    .res-copy-feedback {
+      text-align: center;
+      min-height: 1.4em;
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: #5E7565;
+    }
+
+    /* หน้าต่างป๊อปอัปแชร์ผลลัพธ์ (Share Modal) */
+    .share-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background-color: rgba(26, 40, 58, 0.44);
+      backdrop-filter: blur(4px);
+    }
+
+    .share-modal-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background-color: #FFFFFF;
+      border: 1px solid rgba(155, 175, 196, 0.48);
+      border-radius: 14px;
+      padding: 24px 24px 22px;
+      box-shadow: 0 24px 54px rgba(26, 40, 58, 0.2);
+      animation: resModalIn 0.24s ease;
+      scrollbar-width: thin;
+      scrollbar-color: #9BAFC4 #F3F5F8;
+    }
+
+    .share-modal-dialog::-webkit-scrollbar {
+      width: 7px;
+    }
+
+    .share-modal-dialog::-webkit-scrollbar-track {
+      background-color: #F3F5F8;
+      border-radius: 999px;
+    }
+
+    .share-modal-dialog::-webkit-scrollbar-thumb {
+      background-color: #9BAFC4;
+      border-radius: 999px;
+    }
+
+    .share-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(155, 175, 196, 0.4);
+      background-color: #FAF9F6;
+      color: var(--muted-navy, #526D8B);
+      font-size: 1.25rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .share-modal-close:hover {
+      background-color: var(--dusty-blue, #D5DFE9);
+      color: var(--deep-blue, #263B56);
+    }
+
+    .share-modal-eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      color: var(--muted-navy, #526D8B);
+      margin-bottom: 2px;
+    }
+
+    .share-modal-title {
+      font-family: var(--font-display, 'DM Twilight', 'Cormorant Garamond', 'Noto Serif Thai', serif);
+      font-size: 1.45rem;
+      font-weight: 400;
+      color: var(--deep-blue, #263B56);
+      line-height: 1.3;
+      padding-right: 36px;
+    }
+
+    .share-modal-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted-navy, #526D8B);
+      margin-top: 2px;
+      margin-bottom: 14px;
+    }
+
+    /* พรีวิวภาพการ์ดผลลัพธ์ที่เด้งขึ้นมาทันทีเมื่อกดแชร์ */
+    .share-preview-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #F5F3ED;
+      border: 1px solid rgba(155, 175, 196, 0.36);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 16px;
+      min-height: 240px;
+    }
+
+    .share-preview-loading {
+      font-size: 0.92rem;
+      color: var(--muted-navy, #526D8B);
+      text-align: center;
+      margin: 0;
+    }
+
+    .share-preview-img {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      max-height: 50vh;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid rgba(155, 175, 196, 0.42);
+      box-shadow: 0 10px 24px rgba(38, 59, 86, 0.12);
+    }
+
+    /* แถบไอคอนแชร์แนวนอนเลื่อนได้ */
+    .share-strip-shell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .share-scroll-btn {
+      flex: 0 0 28px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(155, 175, 196, 0.5);
+      background-color: #FAF9F6;
+      color: var(--deep-blue, #263B56);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.2s ease;
+    }
+
+    .share-scroll-btn:hover {
+      background-color: var(--dusty-blue, #D5DFE9);
+    }
+
+    .share-scroll-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .share-strip {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 6px 4px 12px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: #9BAFC4 #EEF2F5;
+    }
+
+    .share-strip::-webkit-scrollbar {
+      height: 7px;
+    }
+
+    .share-strip::-webkit-scrollbar-track {
+      background-color: #EEF2F5;
+      border-radius: 999px;
+    }
+
+    .share-strip::-webkit-scrollbar-thumb {
+      background-color: #9BAFC4;
+      border-radius: 999px;
+    }
+
+    .share-strip::-webkit-scrollbar-thumb:hover {
+      background-color: #526D8B;
+    }
+
+    .share-item {
+      flex: 0 0 74px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      background: none;
+      border: none;
+      padding: 4px 2px;
+      text-decoration: none;
+      color: var(--deep-blue, #263B56);
+      font-family: var(--font-body, 'GiGi Font TH', 'Noto Sans Thai', sans-serif);
+      font-size: 0.82rem;
+      line-height: 1.25;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .share-item:hover {
+      transform: translateY(-2px);
+    }
+
+    .share-item:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+
+    .share-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(38, 59, 86, 0.08);
+    }
+
+    .share-icon-box svg {
+      width: 28px;
+      height: 28px;
+      display: block;
+    }
+
+    .share-icon-box.is-utility {
+      background-color: #F5F3ED;
+      border: 1px solid rgba(155, 175, 196, 0.45);
+      color: #1F2D3D;
+      box-shadow: none;
+    }
+
+    .share-icon-box.is-utility svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .share-icon-box.is-full-badge svg {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+    }
+
+    .share-item.is-active .share-icon-box.is-utility {
+      background-color: var(--deep-blue, #263B56);
+      border-color: var(--deep-blue, #263B56);
+      color: #FFFFFF;
+    }
+
+    /* แผงรวมแอปอื่น ๆ เมื่อกดปุ่ม "แอปอื่น ๆ" */
+    .share-more-panel {
+      margin-top: 12px;
+      padding: 14px 14px 12px;
+      border-radius: 10px;
+      background-color: #FAF9F6;
+      border: 1px solid rgba(155, 175, 196, 0.45);
+    }
+
+    .share-more-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed rgba(155, 175, 196, 0.48);
+    }
+
+    .share-more-title {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--deep-blue, #263B56);
+      margin: 0;
+    }
+
+    .share-more-close {
+      background: none;
+      border: none;
+      padding: 2px 4px;
+      font-family: var(--font-body, 'GiGi Font TH', 'Noto Sans Thai', sans-serif);
+      font-size: 0.84rem;
+      color: var(--muted-navy, #526D8B);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .share-more-close:hover {
+      color: var(--deep-blue, #263B56);
+    }
+
+    .share-more-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px 6px;
+    }
+
+    .share-more-grid .share-item {
+      flex: none;
+      width: 100%;
+    }
+
+    /* กล่องลิงก์แบบคัดลอกเองได้ */
+    .share-url-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 6px 6px 6px 12px;
+      border-radius: 8px;
+      background-color: #FAF9F6;
+      border: 1px solid rgba(155, 175, 196, 0.5);
+    }
+
+    .share-url-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--deep-blue, #263B56);
+      font-family: var(--font-body, 'GiGi Font TH', 'Noto Sans Thai', sans-serif);
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    .share-inline-copy {
+      flex: 0 0 auto;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      background-color: var(--deep-blue, #263B56);
+      color: #F5F3ED;
+      font-family: var(--font-body, 'GiGi Font TH', 'Noto Sans Thai', sans-serif);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .share-inline-copy:hover {
+      background-color: #365072;
+    }
+
+    .share-modal-feedback {
+      min-height: 1.35em;
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: #5E7565;
+    }
+
+    /* =========================================
+       โหมดเปิดแฟ้มสัตว์จากหน้า About (ฟีลซองจดหมาย)
+       ========================================= */
+    @keyframes resEnvelopeOpen {
+      from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    body.is-archive-mode .site-header,
+    body.is-archive-mode .result-header,
+    body.is-archive-mode .res-view-banner,
+    body.is-archive-mode .res-score-section,
+    body.is-archive-mode .res-card-footer,
+    body.is-archive-mode .site-footer {
+      display: none !important;
+    }
+
+    body.is-archive-mode .result-container {
+      padding-top: 44px;
+      padding-bottom: 56px;
+    }
+
+    body.is-archive-mode .result-card {
+      position: relative;
+      overflow: hidden;
+      padding-top: 90px;
+      padding-bottom: 30px;
+      box-shadow: 0 20px 52px rgba(38, 59, 86, 0.12);
+    }
+
+    body.is-archive-mode .result-card.fade-in {
+      animation: resEnvelopeOpen 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.is-archive-mode .result-card.is-closing {
+      opacity: 0;
+      transform: translateY(20px) scale(0.985);
+      transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.4, 0, 1, 1);
+      pointer-events: none;
+    }
+
+    .res-archive-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 68px;
+      pointer-events: none;
+    }
+
+    .res-archive-flap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 68px;
+      display: block;
+    }
+
+    .res-archive-seal {
+      position: absolute;
+      top: 60px;
+      left: 50%;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background-color: #B8C5B1;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(38, 59, 86, 0.14);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .res-archive-label {
+      position: absolute;
+      top: 17px;
+      left: 24px;
+      right: 24px;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.94rem;
+      letter-spacing: 0.1em;
+      color: var(--muted-navy, #526D8B);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+    }
+
+    .res-archive-footer {
+      display: flex;
+      justify-content: center;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(155, 175, 196, 0.35);
+    }
+
+    .res-archive-close {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(155, 175, 196, 0.5);
+      background-color: #FAF9F6;
+      color: var(--muted-navy, #526D8B);
+      font-size: 1.48rem;
+      line-height: 1;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .res-archive-close:hover {
+      background-color: var(--dusty-blue, #D5DFE9);
+      color: var(--deep-blue, #263B56);
+      transform: rotate(90deg);
+    }
+
+    .res-archive-close:focus {
+      outline: none;
+    }
+
+    .res-archive-close:focus-visible {
+      outline: 2px solid var(--denim-blue, #9BAFC4);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .res-sparkle,
+      .result-card.fade-in,
+      body.is-archive-mode .result-card.fade-in,
+      .share-modal-dialog {
+        animation: none;
+      }
+
+      .res-expand-panel,
+      .res-toggle-icon,
+      body.is-archive-mode .result-card.is-closing,
+      .res-archive-close {
+        transition: none;
+      }
+    }
+
+    /* Responsive หน้า result.html */
+    @media (max-width: 760px) {
+      .result-card {
+        padding: 28px 22px 24px;
+      }
+
+      body.is-archive-mode .result-container {
+        padding-top: 22px;
+        padding-bottom: 36px;
+      }
+
+      body.is-archive-mode .result-card {
+        padding-top: 80px;
+        padding-bottom: 24px;
+      }
+
+      .res-archive-footer {
+        margin-top: 24px;
+        padding-top: 20px;
+      }
+
+      .res-archive-close {
+        width: 42px;
+        height: 42px;
+        font-size: 1.4rem;
+      }
+
+      .res-archive-label {
+        top: 16px;
+        left: 16px;
+        right: 16px;
+        font-size: 0.84rem;
+      }
+
+      .res-hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 24px;
+      }
+
+      .res-postcard-frame {
+        max-width: 220px;
+        margin: 0 auto;
+      }
+
+      .res-keywords {
+        justify-content: center;
+      }
+
+      .res-duo-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .res-paper-frame {
+        inset: 10px;
+        border-radius: 4px;
+      }
+
+      .res-blob-top,
+      .res-blob-bottom {
+        width: 150px;
+      }
+
+      .res-subcard {
+        padding: 20px 18px 18px;
+      }
+
+      .res-bar-row {
+        grid-template-columns: 82px 1fr 44px;
+        gap: 10px;
+        font-size: 0.9rem;
+      }
+
+      .res-card-footer .btn-quiz {
+        width: 100%;
+        text-align: center;
+      }
+
+      .share-modal-dialog {
+        padding: 20px 16px 18px;
+      }
+
+      .share-scroll-btn {
+        display: none;
+      }
+
+      .share-more-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body class="result-page">
+  <!-- ของตกแต่งพื้นหลัง -->
+  <div class="result-decor" aria-hidden="true">
+    <div class="res-paper-frame">
+      <span class="res-frame-dot res-fd-tl"></span>
+      <span class="res-frame-dot res-fd-tr"></span>
+      <span class="res-frame-dot res-fd-bl"></span>
+      <span class="res-frame-dot res-fd-br"></span>
+    </div>
+
+    <svg class="res-blob res-blob-top" viewBox="0 0 280 240" fill="none">
+      <path d="M-20 -10 H190 C170 46 136 68 122 118 C108 168 48 192 -20 180 Z" fill="rgba(195, 211, 227, 0.42)" />
+    </svg>
+    <svg class="res-blob res-blob-bottom" viewBox="0 0 280 240" fill="none">
+      <path d="M300 250 H78 C118 192 154 146 212 126 C252 112 276 92 300 60 Z" fill="rgba(184, 197, 177, 0.28)" />
+    </svg>
+
+    <svg class="res-sparkle res-sp-1" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1C13.1 7.8 16.2 10.9 23 12C16.2 13.1 13.1 16.2 12 23C10.9 16.2 7.8 13.1 1 12C7.8 10.9 10.9 7.8 12 1Z" /></svg>
+    <svg class="res-sparkle res-sp-2" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1C13.1 7.8 16.2 10.9 23 12C16.2 13.1 13.1 16.2 12 23C10.9 16.2 7.8 13.1 1 12C7.8 10.9 10.9 7.8 12 1Z" /></svg>
+    <svg class="res-sparkle res-sp-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1C13.1 7.8 16.2 10.9 23 12C16.2 13.1 13.1 16.2 12 23C10.9 16.2 7.8 13.1 1 12C7.8 10.9 10.9 7.8 12 1Z" /></svg>
+    <svg class="res-sparkle res-sp-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1C13.1 7.8 16.2 10.9 23 12C16.2 13.1 13.1 16.2 12 23C10.9 16.2 7.8 13.1 1 12C7.8 10.9 10.9 7.8 12 1Z" /></svg>
+  </div>
+
+  <!-- แถบนำทางด้านบน -->
+  <header class="site-header">
+    <a href="index.html" class="brand-logo">ANIMAL <span>INSIDE</span></a>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="quiz.html" class="active">Quiz</a>
+    </nav>
+  </header>
+
+  <main class="container result-container">
+    <section class="result-header">
+      <p class="hero-eyebrow">Your Quiet Reflection · Issue No. 01</p>
+      <h1 class="result-page-title">หน้าตัวตนของคุณในเมืองสีน้ำเงิน</h1>
+    </section>
+
+    <!-- กรณีเปิดหน้า result.html ตรง ๆ โดยยังไม่เคยทำแบบทดสอบ -->
+    <section class="result-empty-card" id="empty-state" hidden>
+      <p class="question-label">No Entry Yet</p>
+      <h2 class="res-empty-title">ยังไม่มีบันทึกผลลัพธ์ของคุณในวันนี้</h2>
+      <p class="res-empty-desc">
+        ลองเดินเล่นผ่านเรื่องราว 12 ข้อในเมืองสีน้ำเงินสักครู่ แล้วกลับมาเปิดหน้าตัวตนของคุณที่นี่ได้เลยครับ
+      </p>
+      <div class="res-actions-row">
+        <a href="quiz.html" class="btn-quiz btn-next">เริ่มทำแบบทดสอบ</a>
+      </div>
+      <div class="res-home-row">
+        <a href="index.html" class="res-home-link">กลับหน้าแรก</a>
+      </div>
+    </section>
+
+    <!-- แถบแจ้งเตือนเวลาแอบเปิดดูสัตว์ตัวอื่นหรือผลลัพธ์จากลิงก์ที่แชร์ -->
+    <div class="res-view-banner" id="result-view-banner" hidden>
+      <span id="result-view-banner-text">กำลังเปิดดูแฟ้มตัวตน</span>
+      <button type="button" class="res-text-link" id="btn-back-my-result" hidden>
+        กลับไปดูผลของฉัน
+      </button>
+    </div>
+
+    <!-- การ์ดหลักแสดงผลลัพธ์ -->
+    <article class="result-card" id="result-card" hidden>
+      <!-- ฝาซองจดหมาย (แสดงเฉพาะโหมดเปิดแฟ้มจากหน้า About) -->
+      <div class="res-archive-top" id="res-archive-top" hidden>
+        <svg class="res-archive-flap" viewBox="0 0 820 68" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 0 L410 60 L820 0 Z" fill="rgba(213, 223, 233, 0.24)" />
+          <path d="M0 0 L410 60 L820 0" fill="none" stroke="rgba(155, 175, 196, 0.42)" stroke-width="1.2" />
+        </svg>
+        <span class="res-archive-label" id="res-archive-label">Blue City Archive · Dossier No. 01</span>
+        <span class="res-archive-seal" aria-hidden="true"></span>
+      </div>
+
+      <div class="res-hero">
+        <div class="res-postcard-frame">
+          <div class="res-art-box" id="res-art-box">
+            <img id="res-image" class="res-animal-img" alt="" hidden />
+            <div id="res-emblem" class="res-emblem-wrap" aria-hidden="true"></div>
+          </div>
+          <p class="frame-caption res-frame-caption">
+            <span id="res-caption-left">No. 01</span>
+            <span id="res-caption-right">Quiet Archive</span>
+          </p>
+        </div>
+
+        <div class="res-heading-group">
+          <p class="res-issue-label" id="res-issue-label">NO. 01 · BLUE CITY ARCHIVE</p>
+          <p class="res-name-en" id="res-name-en"></p>
+          <h2 class="res-name-th" id="res-name-th"></h2>
+          <p class="res-tagline" id="res-tagline"></p>
+          <div class="res-keywords" id="res-keywords"></div>
+        </div>
+      </div>
+
+      <!-- ย่อหน้าสะท้อนตัวตน -->
+      <section class="res-story-section">
+        <p class="res-section-eyebrow">Reflection Note</p>
+        <p class="res-story-text" id="res-story"></p>
+      </section>
+
+      <!-- กล่องคู่: จุดแข็ง + ข้อความฝากไว้ให้ใจ & มุมโปรด -->
+      <div class="res-duo-grid">
+        <section class="res-mini-panel">
+          <h3 class="res-panel-title">จุดแข็งที่ค่อย ๆ เปล่งประกาย</h3>
+          <ul class="res-strengths-list" id="res-strengths"></ul>
+        </section>
+
+        <section class="res-mini-panel res-mini-panel-sage">
+          <h3 class="res-panel-title">ข้อความเล็ก ๆ ฝากไว้ให้ใจ</h3>
+          <p class="res-note-text" id="res-gentle-note"></p>
+          <p class="res-corner-label">มุมโปรดในเมืองสีน้ำเงิน</p>
+          <p class="res-corner-text" id="res-corner"></p>
+        </section>
+      </div>
+
+      <!-- เพื่อนเดินเมืองที่เข้าจังหวะกัน -->
+      <section class="res-subcard" id="res-match-card">
+        <div class="res-subcard-body">
+          <p class="res-section-eyebrow">Kindred Spirit</p>
+          <h3 class="res-subcard-title">
+            เพื่อนเดินเมืองที่เข้าจังหวะกัน: <span id="res-match-name"></span>
+          </h3>
+          <p class="res-subcard-desc" id="res-match-desc"></p>
+
+          <div class="res-expand-panel" id="res-match-extra">
+            <div class="res-expand-inner">
+              <div class="res-expand-content">
+                <p class="res-expand-text" id="res-match-story"></p>
+                <p class="res-expand-meta">
+                  <strong>มุมโปรดในเมือง:</strong> <span id="res-match-corner"></span>
+                </p>
+                <div class="res-expand-tags" id="res-match-tags"></div>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="res-expand-toggle"
+            id="res-match-toggle"
+            aria-expanded="false"
+            aria-controls="res-match-extra"
+          >
+            <span class="res-toggle-label">อ่านเพิ่มเติม</span>
+            <svg class="res-toggle-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="4 6 8 10 12 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- อีกด้านที่ซ่อนอยู่ & กราฟเปอร์เซ็นต์ (แสดงเมื่อดูผลจริงจากแบบทดสอบหรือลิงก์แชร์) -->
+      <section class="res-score-section" id="res-score-section" hidden>
+        <div class="res-subcard res-runner-card" id="res-runner-card">
+          <div class="res-subcard-body">
+            <p class="res-section-eyebrow">Another Quiet Side</p>
+            <h3 class="res-subcard-title">
+              อีกด้านที่แอบซ่อนอยู่ในตัวคุณ: <span id="res-runner-name"></span>
+            </h3>
+            <p class="res-subcard-desc" id="res-runner-desc"></p>
+
+            <div class="res-expand-panel" id="res-runner-extra">
+              <div class="res-expand-inner">
+                <div class="res-expand-content">
+                  <p class="res-expand-text" id="res-runner-story"></p>
+                  <p class="res-expand-meta">
+                    <strong>ข้อความถึงด้านนี้:</strong> <span id="res-runner-note"></span>
+                  </p>
+                  <div class="res-expand-tags" id="res-runner-tags"></div>
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="res-expand-toggle"
+              id="res-runner-toggle"
+              aria-expanded="false"
+              aria-controls="res-runner-extra"
+            >
+              <span class="res-toggle-label">อ่านเพิ่มเติม</span>
+              <svg class="res-toggle-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="4 6 8 10 12 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="res-chart-wrap">
+          <div class="res-chart-head">
+            <h3 class="res-panel-title">ร่องรอยคำตอบทั้ง 8 สัตว์</h3>
+            <p class="res-chart-subtitle">สำรวจเสน่ห์ของสัตว์แต่ละชนิดที่ซ่อนอยู่ในตัวคุณ</p>
+          </div>
+          <div class="res-bars" id="res-bars"></div>
+        </div>
+      </section>
+
+      <!-- ปุ่มจัดการด้านล่างการ์ด -->
+      <div class="res-card-footer">
+        <div class="res-actions-row">
+          <a href="quiz.html" class="btn-quiz btn-next">ทำแบบทดสอบใหม่อีกครั้ง</a>
+          <button type="button" class="btn-quiz btn-prev btn-share-trigger" id="btn-open-share">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.6" y1="13.5" x2="15.4" y2="17.5"></line>
+              <line x1="15.4" y1="6.5" x2="8.6" y2="10.5"></line>
+            </svg>
+            <span>แชร์ผลลัพธ์</span>
+          </button>
+        </div>
+
+        <div class="res-home-row">
+          <a href="index.html" class="res-home-link">กลับหน้าแรก</a>
+        </div>
+        <p class="res-copy-feedback" id="copy-feedback" aria-live="polite"></p>
+      </div>
+
+      <!-- ปุ่มกากบาทปิดแฟ้มด้านล่างสุดตรงกลาง (แสดงเฉพาะโหมดเปิดแฟ้มจากหน้า About) -->
+      <div class="res-archive-footer" id="res-archive-footer" hidden>
+        <a
+          href="about.html"
+          class="res-archive-close"
+          id="btn-archive-close"
+          aria-label="ปิดแฟ้มและกลับไปหน้าเกี่ยวกับ"
+          title="ปิดแฟ้ม"
+        >×</a>
+      </div>
+    </article>
+  </main>
+
+  <!-- หน้าต่างป๊อปอัปแชร์ผลลัพธ์ (เด้งขึ้นมาพร้อมภาพการ์ดผลลัพธ์ทันที) -->
+  <div
+    class="share-modal-backdrop"
+    id="share-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="share-modal-title"
+    hidden
+  >
+    <div class="share-modal-dialog">
+      <button type="button" class="share-modal-close" id="share-modal-close" aria-label="ปิดหน้าต่างแชร์">×</button>
+      <p class="share-modal-eyebrow">Share Your Reflection</p>
+      <h2 class="share-modal-title" id="share-modal-title">แชร์ผลลัพธ์ของคุณ</h2>
+      <p class="share-modal-subtitle" id="share-modal-subtitle"></p>
+
+      <!-- พรีวิวภาพการ์ดผลลัพธ์ -->
+      <div class="share-preview-box" id="share-preview-box">
+        <p class="share-preview-loading" id="share-preview-loading">กำลังสร้างภาพผลลัพธ์...</p>
+        <img id="share-preview-img" class="share-preview-img" alt="ภาพการ์ดผลลัพธ์ ANIMAL INSIDE" hidden />
+      </div>
+
+      <!-- แถบไอคอนเลือกช่องทางแชร์และบันทึกรูป -->
+      <div class="share-strip-shell">
+        <button type="button" class="share-scroll-btn" id="share-scroll-prev" aria-label="เลื่อนไปทางซ้าย">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="10 3.5 5.5 8 10 12.5"></polyline></svg>
+        </button>
+
+        <div class="share-strip" id="share-strip">
+          <!-- คัดลอกลิงก์ -->
+          <button type="button" class="share-item" id="share-copy-link-btn">
+            <span class="share-icon-box is-utility">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <path d="M8.5 10.6L15.5 6.4M8.5 13.4L15.5 17.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+              </svg>
+            </span>
+            <span>คัดลอกลิงก์</span>
+          </button>
+
+          <!-- บันทึกรูปผลลัพธ์ -->
+          <button type="button" class="share-item" id="share-download-img-btn">
+            <span class="share-icon-box is-utility">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 4v11"></path>
+                <polyline points="7.5 11 12 15.5 16.5 11"></polyline>
+                <path d="M5 19h14"></path>
+              </svg>
+            </span>
+            <span>บันทึกรูป</span>
+          </button>
+
+          <!-- Facebook -->
+          <a class="share-item" id="share-fb-link" target="_blank" rel="noopener noreferrer">
+            <span class="share-icon-box is-full-badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="24" height="24" rx="5.5" fill="#1877F2"></rect>
+                <path d="M13.7 24v-8.8h3l.4-3.4h-3.4V9.6c0-1 .3-1.7 1.7-1.7h1.8V4.8c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v2.6H7.2v3.4h3V24h3.5z" fill="#FFFFFF"></path>
+              </svg>
+            </span>
+            <span>Facebook</span>
+          </a>
+
+          <!-- Threads -->
+          <a class="share-item" id="share-threads-link" target="_blank" rel="noopener noreferrer">
+            <span class="share-icon-box is-full-badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="24" height="24" rx="5.5" fill="#000000"></rect>
+                <path
+                  d="M17.2 8.2C16.2 5.2 13.8 3.5 11.5 3.5C6.8 3.5 4.2 7.2 4.2 12C4.2 16.9 7.1 20.5 12.1 20.5C16.2 20.5 18.8 18.2 18.8 15.1C18.8 12.4 16.6 10.9 13.6 10.8C10.5 10.7 8.4 12.1 8.4 14C8.4 15.6 9.8 16.6 11.5 16.6C13.6 16.6 14.9 15.3 15 12.6C15.1 9.6 14 7.7 11.8 7.7C10.3 7.7 9.2 8.4 8.6 9.5"
+                  fill="none"
+                  stroke="#FFFFFF"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </svg>
+            </span>
+            <span>Threads</span>
+          </a>
+
+          <!-- WhatsApp -->
+          <a class="share-item" id="share-wa-link" target="_blank" rel="noopener noreferrer">
+            <span class="share-icon-box is-full-badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="24" height="24" rx="5.5" fill="#25D366"></rect>
+                <path
+                  d="M12 4.5a7.3 7.3 0 0 0-6.3 11l-1 3.7 3.8-1A7.3 7.3 0 1 0 12 4.5z"
+                  fill="none"
+                  stroke="#FFFFFF"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                ></path>
+                <g transform="translate(0.4, -0.5)">
+                  <path
+                    d="M9.7 8.7L10.6 10.5C10.7 10.7 10.7 11 10.5 11.2L9.8 11.9C10.3 12.9 11.1 13.7 12.1 14.2L12.8 13.5C13 13.3 13.3 13.3 13.5 13.4L15.3 14.3C15.6 14.4 15.7 14.8 15.5 15.1L15 15.9C14.6 16.4 13.9 16.6 13.3 16.4C10.6 15.5 8.5 13.4 7.6 10.7C7.4 10.1 7.6 9.4 8.1 9L8.9 8.5C9.2 8.3 9.6 8.4 9.7 8.7Z"
+                    fill="#FFFFFF"
+                  ></path>
+                </g>
+              </svg>
+            </span>
+            <span>WhatsApp</span>
+          </a>
+
+          <!-- LINE -->
+          <a class="share-item" id="share-line-link" target="_blank" rel="noopener noreferrer">
+            <span class="share-icon-box is-full-badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="24" height="24" rx="5.5" fill="#06C755"></rect>
+                <path d="M12 5.2c-4.1 0-7.4 2.7-7.4 6 0 3 2.6 5.5 6.2 5.9l-.3 1.9c-.1.4.3.6.6.4l3.5-2.6c2.8-.9 4.8-3 4.8-5.6 0-3.3-3.3-6-7.4-6z" fill="#FFFFFF"></path>
+                <text x="12" y="12.7" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="4.6" fill="#06C755">LINE</text>
+              </svg>
+            </span>
+            <span>LINE</span>
+          </a>
+
+          <!-- X -->
+          <a class="share-item" id="share-x-link" target="_blank" rel="noopener noreferrer">
+            <span class="share-icon-box is-full-badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="24" height="24" rx="5.5" fill="#0F1419"></rect>
+                <path d="M17.4 6h2.2l-4.8 5.5L20.4 18h-4.4l-3.4-4.5L8.7 18H6.5l5.1-5.9L6.2 6h4.5l3.1 4.1L17.4 6zm-.8 10.7h1.2L10 7.2H8.7l7.9 9.5z" fill="#FFFFFF"></path>
+              </svg>
+            </span>
+            <span>X</span>
+          </a>
+
+          <!-- แอปอื่น ๆ (กดเพื่อเปิดดูรายการแอปเพิ่ม) -->
+          <button
+            type="button"
+            class="share-item"
+            id="share-more-btn"
+            aria-expanded="false"
+            aria-controls="share-more-panel"
+          >
+            <span class="share-icon-box is-utility">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <circle cx="5.5" cy="12" r="2"></circle>
+                <circle cx="12" cy="12" r="2"></circle>
+                <circle cx="18.5" cy="12" r="2"></circle>
+              </svg>
+            </span>
+            <span>แอปอื่น ๆ</span>
+          </button>
+        </div>
+
+        <button type="button" class="share-scroll-btn" id="share-scroll-next" aria-label="เลื่อนไปทางขวา">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 3.5 10.5 8 6 12.5"></polyline></svg>
+        </button>
+      </div>
+
+      <!-- แผงรวมแอปอื่น ๆ ที่กางออกเมื่อกดปุ่ม "แอปอื่น ๆ" -->
+      <div class="share-more-panel" id="share-more-panel" hidden>
+        <div class="share-more-header">
+          <p class="share-more-title">เลือกแอปอื่น ๆ ที่ต้องการแชร์</p>
+          <button type="button" class="share-more-close" id="share-more-close">ซ่อน</button>
+        </div>
+
+        <div class="share-more-grid">
+          <!-- Telegram -->
+          <a class="share-item" id="share-tg-link" target="_blank" rel="noopener noreferrer">
+            <span class="share-icon-box is-full-badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="24" height="24" rx="5.5" fill="#26A5E4"></rect>
+                <path d="M17.8 6.8L5.6 11.5c-.8.3-.8 1.4 0 1.7l3 1 1.2 3.8c.2.6 1 .8 1.5.3l1.7-1.6 3.2 2.4c.6.4 1.4.1 1.6-.6l2.1-10.3c.2-.9-.7-1.7-1.6-1.4zM9.8 13.7l5.8-3.6-4.6 4.7-.2 2.2-1-3.3z" fill="#FFFFFF"></path>
+              </svg>
+            </span>
+            <span>Telegram</span>
+          </a>
+
+          <!-- Bluesky -->
+          <a class="share-item" id="share-bsky-link" target="_blank" rel="noopener noreferrer">
+            <span class="share-icon-box is-full-badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="24" height="24" rx="5.5" fill="#1185FE"></rect>
+                <path d="M12 11.5c-1.1-2.2-4-5.7-6-6.9-.8-.5-1.5-.2-1.5.8 0 .9.4 4.9.8 5.9.9 2.3 3.3 2.7 5.2 2.4-3 .5-5.6 1.8-3.2 5.4 2.5 3.6 4.1 1.1 4.7-.6.6 1.7 2.2 4.2 4.7.6 2.4-3.6-.2-4.9-3.2-5.4 1.9.3 4.3-.1 5.2-2.4.4-1 .8-5 .8-5.9 0-1-.7-1.3-1.5-.8-2 1.2-4.9 4.7-6 6.9z" fill="#FFFFFF"></path>
+              </svg>
+            </span>
+            <span>Bluesky</span>
+          </a>
+
+          <!-- Reddit -->
+          <a class="share-item" id="share-reddit-link" target="_blank" rel="noopener noreferrer">
+            <span class="share-icon-box is-full-badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="24" height="24" rx="5.5" fill="#FF4500"></rect>
+                <circle cx="12" cy="13.2" r="5" fill="#FFFFFF"></circle>
+                <circle cx="7.3" cy="11.3" r="1.4" fill="#FFFFFF"></circle>
+                <circle cx="16.7" cy="11.3" r="1.4" fill="#FFFFFF"></circle>
+                <path d="M12 8.2l1-3.1 2.7.6" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <circle cx="16.4" cy="5.8" r="1.1" fill="#FFFFFF"></circle>
+                <circle cx="10.2" cy="12.6" r="0.9" fill="#FF4500"></circle>
+                <circle cx="13.8" cy="12.6" r="0.9" fill="#FF4500"></circle>
+                <path d="M10.1 14.9c.6.6 3.2.6 3.8 0" fill="none" stroke="#FF4500" stroke-width="1.1" stroke-linecap="round"></path>
+              </svg>
+            </span>
+            <span>Reddit</span>
+          </a>
+
+          <!-- LinkedIn -->
+          <a class="share-item" id="share-li-link" target="_blank" rel="noopener noreferrer">
+            <span class="share-icon-box is-full-badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="24" height="24" rx="5.5" fill="#0A66C2"></rect>
+                <text x="12" y="16.4" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="11.5" fill="#FFFFFF">in</text>
+              </svg>
+            </span>
+            <span>LinkedIn</span>
+          </a>
+
+          <!-- Pinterest -->
+          <a class="share-item" id="share-pin-link" target="_blank" rel="noopener noreferrer">
+            <span class="share-icon-box is-full-badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="24" height="24" rx="5.5" fill="#E60023"></rect>
+                <text x="12" y="17.2" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="14.5" fill="#FFFFFF">P</text>
+              </svg>
+            </span>
+            <span>Pinterest</span>
+          </a>
+
+          <!-- Tumblr -->
+          <a class="share-item" id="share-tumblr-link" target="_blank" rel="noopener noreferrer">
+            <span class="share-icon-box is-full-badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="24" height="24" rx="5.5" fill="#35465C"></rect>
+                <text x="12" y="17.3" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="15.5" fill="#FFFFFF">t</text>
+              </svg>
+            </span>
+            <span>Tumblr</span>
+          </a>
+
+          <!-- Instagram (บันทึกรูปเพื่อไปลง Story / โพสต์) -->
+          <button type="button" class="share-item" id="share-ig-btn">
+            <span class="share-icon-box is-full-badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <defs>
+                  <linearGradient id="ig-share-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#F58529"></stop>
+                    <stop offset="48%" stop-color="#DD2A7B"></stop>
+                    <stop offset="100%" stop-color="#8134AF"></stop>
+                  </linearGradient>
+                </defs>
+                <rect width="24" height="24" rx="5.5" fill="url(#ig-share-grad)"></rect>
+                <rect x="5.4" y="5.4" width="13.2" height="13.2" rx="3.8" fill="none" stroke="#FFFFFF" stroke-width="1.8"></rect>
+                <circle cx="12" cy="12" r="3.1" fill="none" stroke="#FFFFFF" stroke-width="1.8"></circle>
+                <circle cx="15.6" cy="8.4" r="1" fill="#FFFFFF"></circle>
+              </svg>
+            </span>
+            <span>Instagram</span>
+          </button>
+
+          <!-- อีเมล -->
+          <a class="share-item" id="share-mail-link">
+            <span class="share-icon-box is-full-badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="24" height="24" rx="5.5" fill="#526D8B"></rect>
+                <rect x="5" y="7" width="14" height="10" rx="1.8" fill="none" stroke="#FFFFFF" stroke-width="1.7"></rect>
+                <path d="M5.6 8l6.4 4.8L18.4 8" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </span>
+            <span>อีเมล</span>
+          </a>
+
+          <!-- SMS / ข้อความ -->
+          <a class="share-item" id="share-sms-link">
+            <span class="share-icon-box is-full-badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="24" height="24" rx="5.5" fill="#34C759"></rect>
+                <path d="M12 5.4c-4 0-7 2.6-7 5.8 0 1.6.7 3.1 2 4.2l-.7 2.8 3-.9c.8.2 1.8.4 2.7.4 4 0 7-2.6 7-5.8s-3-6.5-7-6.5z" fill="#FFFFFF"></path>
+              </svg>
+            </span>
+            <span>ข้อความ SMS</span>
+          </a>
+
+          <!-- คัดลอกข้อความพร้อมลิงก์ (ใช้กับ Discord / Messenger ฯลฯ) -->
+          <button type="button" class="share-item" id="share-copy-text-btn">
+            <span class="share-icon-box is-utility">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </span>
+            <span>คัดลอกข้อความ</span>
+          </button>
+
+          <!-- เมนูแชร์ของเครื่อง (แสดงเมื่อเบราว์เซอร์รองรับ) -->
+          <button type="button" class="share-item" id="share-os-btn" hidden>
+            <span class="share-icon-box is-utility">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12"></path>
+                <polyline points="7.5 7.5 12 3 16.5 7.5"></polyline>
+                <path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path>
+              </svg>
+            </span>
+            <span>เมนูของเครื่อง</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ช่องลิงก์แบบคัดลอกด้วยตัวเองได้ -->
+      <div class="share-url-row">
+        <input type="text" class="share-url-input" id="share-url-input" readonly aria-label="ลิงก์ผลลัพธ์" />
+        <button type="button" class="share-inline-copy" id="share-inline-copy-btn">คัดลอกลิงก์</button>
+      </div>
+
+      <p class="share-modal-feedback" id="share-modal-feedback" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>© 2026 ANIMAL INSIDE · Vintage Soft Blue Edition</p>
+  </footer>
+  <script>
+    /* =========================================
+       ข้อมูลผลลัพธ์ ANIMAL INSIDE — 8 สัตว์
+       key ตรงกับ js/quiz.js:
+       'fox' | 'owl' | 'wolf' | 'dolphin' | 'elephant' | 'cat' | 'raven' | 'deer'
+       แสดงผลกราฟบนหน้าเว็บเป็นเปอร์เซ็นต์สัดส่วน (รวมเท่ากับ 100%)
+       ========================================= */
+    const animalProfiles = {
+      fox: {
+        number: '01',
+        nameTh: 'สุนัขจิ้งจอก',
+        nameEn: 'The Quiet Fox',
+        issueLabel: 'NO. 01 · HIDDEN ALLEY',
+        tagline: 'ผู้มองเห็นทางลัดเล็ก ๆ และทางเลือกที่คนส่วนใหญ่มักเดินผ่านเลยไป',
+        keywords: ['ไหวพริบดี', 'ช่างสังเกต', 'ยืดหยุ่น'],
+        accent: '#4F6987',
+        bgTint: '#E6EEF5',
+        image: 'images/animals/fox.jpg',
+        story:
+          'ท่ามกลางถนนสายหลักที่ใคร ๆ ต่างเลือกเดิน คุณกลับชอบสังเกตซอกซอยเล็ก ๆ และประเมินบรรยากาศรอบตัวอย่างใจเย็นก่อนเสมอ คุณไม่ได้รีบร้อนแข่งขันกับใคร แต่เก่งในการมองหาทางเลือกใหม่ที่เหมาะกับสถานการณ์ตรงหน้า เมื่อโลกเปลี่ยนทิศทาง คุณจึงปรับตัวได้อย่างเงียบ ๆ และนุ่มนวล',
+        strengths: [
+          'คิดหาทางออกสำรองได้ไวเวลาเจอเรื่องไม่คาดคิด',
+          'สังเกตจังหวะ ประตูข้าง และรายละเอียดที่คนอื่นอาจมองข้าม',
+          'รู้จักใช้ความยืดหยุ่นควบคู่กับการประเมินอย่างรอบคอบ'
+        ],
+        gentleNote:
+          'บางวันคุณอาจเผลอคิดเผื่อทางเลือกหลายชั้นจนเหนื่อย ลองอนุญาตให้ตัวเองเดินบนถนนสายธรรมดาแบบไม่ต้องวางแผนทุกก้าวดูบ้างนะครับ',
+        corner: 'ซอยอิฐแคบ ๆ หลังร้านหนังสือ ที่พาไปโผล่ลานเงียบริมคลองได้เร็วกว่าใคร',
+        bestMatch: 'owl',
+        matchDesc: 'ความช่างสังเกตเงียบ ๆ ของนกฮูก ช่วยต่อเติมไอเดียทางเลือกของคุณให้คมชัดและมั่นใจขึ้น',
+        emblemSvg: `
+          <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="60" cy="60" r="46" stroke-dasharray="3 4" opacity="0.45" />
+            <path d="M32 34 L46 52 L60 49 L74 52 L88 34 L82 68 L60 90 L38 68 Z" />
+            <path d="M39 43 L44 50" opacity="0.6" />
+            <path d="M81 43 L76 50" opacity="0.6" />
+            <path d="M38 68 Q50 64 60 72 Q70 64 82 68" opacity="0.55" />
+            <circle cx="60" cy="83" r="2.2" fill="currentColor" stroke="none" />
+            <path d="M60 18 C61 23 63 25 68 26 C63 27 61 29 60 34 C59 29 57 27 52 26 C57 25 59 23 60 18 Z" fill="#B8C5B1" stroke="none" />
+          </svg>`
+      },
+      owl: {
+        number: '02',
+        nameTh: 'นกฮูก',
+        nameEn: 'The Quiet Owl',
+        issueLabel: 'NO. 02 · WINDOW LAMP',
+        tagline: 'ผู้เก็บรายละเอียดเล็ก ๆ ภายใต้แสงไฟเงียบสงบยามเย็น',
+        keywords: ['มองลึก', 'รักความสงบ', 'ใส่ใจรายละเอียด'],
+        accent: '#3F5774',
+        bgTint: '#E5ECF3',
+        image: 'images/animals/owl.jpg',
+        story:
+          'คุณรับรู้โลกผ่านรายละเอียดเล็ก ๆ ที่ซ่อนอยู่ระหว่างบรรทัด ไม่ว่าจะเป็นสัญลักษณ์บนแผนที่ จังหวะหยดฝน หรือเสียงเครื่องดนตรีแผ่วเบาในร้านเก่า ช่วงเวลาที่ได้อยู่กับตัวเองอย่างสงบคือเวลาที่คุณจัดเรียงความคิดและเชื่อมโยงบทเรียนต่าง ๆ ได้ชัดเจนที่สุด',
+        strengths: [
+          'สังเกตสิ่งเล็กน้อยและเชื่อมโยงเป็นภาพรวมที่มีเหตุผลได้เก่ง',
+          'มีความสุขุม ไม่ตื่นตระหนกง่ายเมื่อสถานการณ์ดูสับสน',
+          'เก็บเกี่ยวบทเรียนจากทุกประสบการณ์มาจัดเรียงไว้ในใจเสมอ'
+        ],
+        gentleNote:
+          'ไม่ใช่ทุกรายละเอียดจะต้องถูกทำความเข้าใจให้หมดในคืนเดียว บางอย่างปล่อยให้เป็นความไม่แน่ใจเล็ก ๆ แล้วพักสายตาบ้างก็ได้ครับ',
+        corner: 'โต๊ะไม้ริมหน้าต่างชั้นสอง ที่มองเห็นแสงไฟสะท้อนผิวน้ำและเงาหยดฝนชัดเจน',
+        bestMatch: 'wolf',
+        matchDesc: 'มุมมองภาพใหญ่ของหมาป่า ช่วยให้รายละเอียดที่คุณเก็บสะสมไว้ประกอบกันเป็นแผนที่ที่สมบูรณ์ยิ่งขึ้น',
+        emblemSvg: `
+          <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="60" cy="60" r="46" stroke-dasharray="3 4" opacity="0.45" />
+            <path d="M36 44 Q46 38 60 44 Q74 38 84 44" />
+            <circle cx="45" cy="58" r="12" />
+            <circle cx="75" cy="58" r="12" />
+            <circle cx="45" cy="58" r="3" fill="currentColor" stroke="none" />
+            <circle cx="75" cy="58" r="3" fill="currentColor" stroke="none" />
+            <path d="M57 58 H63" />
+            <path d="M56 66 L60 73 L64 66 Z" fill="#B8C5B1" stroke="none" />
+            <path d="M40 82 Q60 94 80 82" opacity="0.6" />
+            <path d="M46 27 Q60 22 74 27" opacity="0.5" />
+          </svg>`
+      },
+      wolf: {
+        number: '03',
+        nameTh: 'หมาป่า',
+        nameEn: 'The Quiet Wolf',
+        issueLabel: 'NO. 03 · BRIDGE HORIZON',
+        tagline: 'ผู้มองเห็นสายใยที่เชื่อมทั้งเมืองเข้าไว้ด้วยกันอย่างมั่นคง',
+        keywords: ['มองภาพใหญ่', 'เป็นระบบ', 'มั่นคง'],
+        accent: '#2F4663',
+        bgTint: '#E2EAF2',
+        image: 'images/animals/wolf.jpg',
+        story:
+          'ก่อนจะเริ่มก้าวแรก คุณมักถอยออกมามองโครงสร้างทั้งหมดให้เห็นก่อนว่าแต่ละจุดเชื่อมโยงกันอย่างไร เหมือนการกางแผนที่ทั้งเมืองบนโต๊ะไม้ คุณให้คุณค่ากับทิศทางที่ชัดเจนและการตัดสินใจรอบด้าน ทำให้เวลาอยู่ใกล้คุณ คนรอบข้างมักรู้สึกอุ่นใจและเห็นทางข้างหน้าชัดขึ้นตามไปด้วย',
+        strengths: [
+          'มองเชื่อมโยงเรื่องราวและเหตุผลในภาพรวมได้ดีมาก',
+          'มีจุดยืนมั่นคงและรับมือกับความไม่แน่นอนได้อย่างใจเย็น',
+          'ช่วยเรียบเรียงเรื่องซับซ้อนให้เข้าใจง่ายและมีลำดับ'
+        ],
+        gentleNote:
+          'ถึงแผนที่จะหายไปตามลม คุณก็ยังมีเข็มทิศในใจอยู่แล้วครับ ลองสนุกกับการเดินหลงแบบไม่ต้องเห็นปลายทางบ้างสักครั้งก็ได้',
+        corner: 'ม้านั่งกลางสะพานหินที่มองเห็นเส้นถนนทั้งฝั่งเก่าและฝั่งใหม่บรรจบกัน',
+        bestMatch: 'deer',
+        matchDesc: 'ความใส่ใจในบรรยากาศและความรู้สึกของกวาง ช่วยเติมความละมุนให้มุมมองภาพใหญ่ของคุณอบอุ่นขึ้น',
+        emblemSvg: `
+          <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="60" cy="60" r="46" stroke-dasharray="3 4" opacity="0.45" />
+            <circle cx="60" cy="60" r="34" opacity="0.35" />
+            <path d="M24 78 L46 48 L62 70 L74 56 L96 78 Z" />
+            <path d="M46 48 L52 57" opacity="0.55" />
+            <line x1="20" y1="78" x2="100" y2="78" opacity="0.5" />
+            <path d="M60 22 C61.2 28.5 63.5 30.8 70 32 C63.5 33.2 61.2 35.5 60 42 C58.8 35.5 56.5 33.2 50 32 C56.5 30.8 58.8 28.5 60 22 Z" fill="#B8C5B1" stroke="none" />
+          </svg>`
+      },
+      dolphin: {
+        number: '04',
+        nameTh: 'โลมา',
+        nameEn: 'The Quiet Dolphin',
+        issueLabel: 'NO. 04 · CANAL SQUARE',
+        tagline: 'ผู้เติมความอบอุ่นให้วันธรรมดาผ่านบทสนทนาและเรื่องเล่า',
+        keywords: ['เปิดใจ', 'อบอุ่น', 'เชื่อมผู้คน'],
+        accent: '#4B7191',
+        bgTint: '#E5F0F5',
+        image: 'images/animals/dolphin.jpg',
+        story:
+          'สำหรับคุณ เมืองสีน้ำเงินไม่ได้มีแค่ตึกและถนน แต่มีชีวิตขึ้นมาเพราะผู้คนและเรื่องเล่าที่แลกเปลี่ยนกันระหว่างทาง คุณมักเปิดใจรับฟังมุมมองใหม่ ๆ และเชื่อมความรู้สึกของผู้คนรอบข้างเข้าหากันได้ง่าย บทสนทนาเล็ก ๆ สักประโยคอาจกลายเป็นจุดเริ่มต้นที่ดีที่สุดของทั้งวันก็ได้',
+        strengths: [
+          'สื่อสารและรับฟังเรื่องราวของคนอื่นได้อย่างจริงใจ',
+          'ช่วยสร้างบรรยากาศที่ผ่อนคลายและอบอุ่นให้คนรอบข้าง',
+          'เปิดรับมุมมองใหม่ ๆ เพื่อนำมาต่อยอดความคิดของตัวเองเสมอ'
+        ],
+        gentleNote:
+          'หลังมอบพลังบวกให้คนรอบตัวมาทั้งวัน อย่าลืมแวะกลับมานั่งถามไถ่ความรู้สึกของตัวเองเงียบ ๆ สักครู่ด้วยนะครับ',
+        corner: 'จัตุรัสริมคลองที่มีเก้าอี้ไม้เรียงกันและเสียงทักทายจากร้านกาแฟหัวมุม',
+        bestMatch: 'elephant',
+        matchDesc: 'ประสบการณ์และความทรงจำที่ลึกซึ้งของช้าง ทำให้บทสนทนาของคุณมีเรื่องราวให้อิ่มใจยิ่งขึ้น',
+        emblemSvg: `
+          <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="60" cy="60" r="46" stroke-dasharray="3 4" opacity="0.45" />
+            <path d="M36 58 A24 24 0 0 1 84 58" opacity="0.7" />
+            <path d="M26 66 Q43 56 60 66 T94 66" />
+            <path d="M30 78 Q45 70 60 78 T90 78" opacity="0.7" />
+            <path d="M38 89 Q49 83 60 89 T82 89" opacity="0.45" />
+            <path d="M60 27 C60.9 31.8 62.2 33.1 67 34 C62.2 34.9 60.9 36.2 60 41 C59.1 36.2 57.8 34.9 53 34 C57.8 33.1 59.1 31.8 60 27 Z" fill="#B8C5B1" stroke="none" />
+          </svg>`
+      },
+      elephant: {
+        number: '05',
+        nameTh: 'ช้าง',
+        nameEn: 'The Quiet Elephant',
+        issueLabel: 'NO. 05 · OLD STATIONERY',
+        tagline: 'ผู้เก็บรักษาความทรงจำและนำบทเรียนเก่ามาต่อยอดอย่างอ่อนโยน',
+        keywords: ['จดจำลึกซึ้ง', 'มีหลักยึด', 'รอบคอบ'],
+        accent: '#596B7D',
+        bgTint: '#E9EDF0',
+        image: 'images/animals/elephant.jpg',
+        story:
+          'คุณเดินไปข้างหน้าโดยไม่เคยลืมคุณค่าของสิ่งที่ผ่านมา เสียงดนตรี กลิ่นกระดาษเก่า หรือคำแนะนำจากคนที่เคยพบ มักถูกเก็บไว้เป็นหมุดหมายสำคัญในความทรงจำ คุณใช้ประสบการณ์จริงมาค่อย ๆ เทียบเคียงและต่อยอดเป็นก้าวต่อไปอย่างมั่นคง น่าเชื่อถือ และเปี่ยมไปด้วยความหมาย',
+        strengths: [
+          'นำบทเรียนจากประสบการณ์เก่ามาใช้กับสถานการณ์ใหม่ได้อย่างชาญฉลาด',
+          'ละเอียดอ่อนและให้ความสำคัญกับเรื่องราวที่มีคุณค่าทางใจ',
+          'เป็นคนหนักแน่นที่ใคร ๆ ก็ไว้ใจให้คำปรึกษาได้'
+        ],
+        gentleNote:
+          'บางความทรงจำมีไว้แค่ยิ้มรับแล้วเก็บวางไว้บนชั้นหนังสือ ไม่จำเป็นต้องแบกทุกเรื่องจากอดีตติดตัวไปในทุกวันครับ',
+        corner: 'ร้านเครื่องเขียนเก่ากลิ่นกระดาษอุ่น ๆ ที่มีสมุดบันทึกสันผ้าเรียงรายจนสุดผนัง',
+        bestMatch: 'raven',
+        matchDesc: 'ความขี้สงสัยชอบลองของใหม่ของอีกา ช่วยชวนให้คุณหยิบบทเรียนเดิมมาพลิกเป็นมุมสนุกที่ไม่เคยลอง',
+        emblemSvg: `
+          <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="60" cy="60" r="46" stroke-dasharray="3 4" opacity="0.45" />
+            <path d="M36 88 V52 A24 24 0 0 1 84 52 V88" />
+            <path d="M43 88 V54 A17 17 0 0 1 77 54 V88" opacity="0.5" />
+            <line x1="28" y1="88" x2="92" y2="88" />
+            <path d="M60 76 V52" opacity="0.65" />
+            <path d="M60 66 Q50 62 49 54 Q57 54 60 66 Z" fill="#B8C5B1" stroke="none" />
+            <path d="M60 58 Q70 54 71 46 Q63 46 60 58 Z" fill="#B8C5B1" stroke="none" />
+            <circle cx="60" cy="39" r="2.2" fill="currentColor" stroke="none" />
+          </svg>`
+      },
+      cat: {
+        number: '06',
+        nameTh: 'แมว',
+        nameEn: 'The Quiet Cat',
+        issueLabel: 'NO. 06 · RAINY MORNING',
+        tagline: 'ผู้เลือกเดินตามจังหวะของตัวเองอย่างอิสระและละมุนตา',
+        keywords: ['เป็นตัวเอง', 'สงบ', 'สัญชาตญาณชัด'],
+        accent: '#4A627B',
+        bgTint: '#E9EEF4',
+        image: 'images/animals/cat.jpg',
+        story:
+          'คุณมีจังหวะชีวิตเป็นของตัวเองและไม่ค่อยยอมให้ความเร่งรีบของโลกมาลากไปไหนง่าย ๆ คุณเชื่อในความรู้สึกสบายใจและสัญชาตญาณเล็ก ๆ ที่ผุดขึ้นมาเป็นครั้งแรก ไม่ว่าจะอยู่ในห้องที่ฝนพรำหรือกลางร้านเบเกอรี่ไฟอุ่น คุณก็มักเลือกวิธีที่ยังคงความเป็นตัวเองไว้อย่างพอดีและละมุนที่สุด',
+        strengths: [
+          'รู้จักขอบเขตและจังหวะที่พอดีกับใจของตัวเอง',
+          'มีสัญชาตญาณชัดเจนในการเลือกสิ่งที่ใช่โดยไม่ตามกระแส',
+          'ถ่ายทอดความรู้สึกผ่านถ้อยคำหรือมุมเล็ก ๆ ได้อย่างมีเสน่ห์'
+        ],
+        gentleNote:
+          'ความอิสระเป็นของขวัญที่งดงามมากครับ แต่อย่าลังเลที่จะเปิดประตูรับใครสักคนเข้ามาแชร์วันที่ฝนตกบ้างในวันที่คุณพร้อมนะครับ',
+        corner: 'มุมเก้าอี้นวมข้างหน้าต่างบานใหญ่ยามเช้า ที่แสงแดดอ่อนส่องถึงแค่พออุ่น',
+        bestMatch: 'raven',
+        matchDesc: 'ความเป็นตัวของตัวเองของคุณเข้ากันได้ดีกับจินตนาการและมุมมองใหม่ ๆ ที่ไม่ซ้ำใครของอีกา',
+        emblemSvg: `
+          <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="60" cy="60" r="46" stroke-dasharray="3 4" opacity="0.45" />
+            <path d="M72 30 A30 30 0 1 0 90 74 A25 25 0 0 1 72 30 Z" />
+            <g transform="translate(56, 56)" fill="#B8C5B1" stroke="none">
+              <ellipse cx="3" cy="8" rx="2.4" ry="3.2" transform="rotate(-18 3 8)" />
+              <ellipse cx="8" cy="3.5" rx="2.5" ry="3.3" transform="rotate(-6 8 3.5)" />
+              <ellipse cx="14" cy="3.5" rx="2.5" ry="3.3" transform="rotate(6 14 3.5)" />
+              <ellipse cx="19" cy="8" rx="2.4" ry="3.1" transform="rotate(18 19 8)" />
+              <path d="M11 9.5c-3.8 0-6.8 2.8-6.8 5.6 0 2.1 1.8 3.6 3.9 3.6 1 0 1.9-.5 2.9-.8 1 .3 1.9.8 2.9.8 2.1 0 3.9-1.5 3.9-3.6 0-2.8-3-5.6-6.8-5.6z" />
+            </g>
+            <path d="M78 34 C78.7 37.5 79.8 38.6 83.3 39.3 C79.8 40 78.7 41.1 78 44.6 C77.3 41.1 76.2 40 72.7 39.3 C76.2 38.6 77.3 37.5 78 34 Z" fill="currentColor" stroke="none" opacity="0.65" />
+          </svg>`
+      },
+      raven: {
+        number: '07',
+        nameTh: 'อีกา',
+        nameEn: 'The Quiet Raven',
+        issueLabel: 'NO. 07 · UNMARKED CROSSROAD',
+        tagline: 'นักสำรวจมุมมองใหม่ที่กล้าเปลี่ยนเส้นทางเดิมให้กลายเป็นเรื่องน่าค้นหา',
+        keywords: ['ขี้สงสัย', 'สร้างสรรค์', 'กล้าลอง'],
+        accent: '#394B63',
+        bgTint: '#E5E9F0',
+        image: 'images/animals/raven.jpg',
+        story:
+          'เมื่อเห็นประตูที่ดูแปลกตาหรือคำถามที่ไม่คุ้นเคย แววตาของคุณมักสว่างขึ้นก่อนใคร คุณไม่กลัวที่จะลองขยับกิจวัตรเดิมสักนิด หรือเลี้ยวไปยังทางแยกที่ไม่ได้วาดไว้บนแผนที่ สำหรับคุณ ชีวิตจะสนุกขึ้นทันทีที่เรายอมพลิกมุมมองแล้วตั้งคำถามว่า “ถ้าลองอีกแบบหนึ่งจะเป็นอย่างไรนะ?”',
+        strengths: [
+          'คิดนอกกรอบและหยิบมุมมองสดใหม่มาเล่าได้น่าสนใจ',
+          'มีความอยากรู้อยากเห็นที่พาไปเจอประสบการณ์แปลกใหม่อยู่เสมอ',
+          'กล้าลงมือลองทำต่างจากเดิมเพื่อค้นพบวิธีที่ดีกว่า'
+        ],
+        gentleNote:
+          'บางครั้งความคุ้นเคยเดิม ๆ ก็ซ่อนความอบอุ่นไว้อย่างไม่น่าเชื่อนะครับ แวะกลับมานั่งพักที่มุมโปรดเดิมบ้างก่อนออกบินครั้งถัดไป',
+        corner: 'ตรอกหินที่เสียงดนตรีแผ่วเบาไหลออกมาจากร้านแผ่นเสียงที่ไม่เคยเห็นป้ายชื่อ',
+        bestMatch: 'fox',
+        matchDesc: 'ความคล่องตัวและไหวพริบของสุนัขจิ้งจอก ช่วยให้การทดลองมุมใหม่ ๆ ของคุณสนุกและลงตัวขึ้นอีกเท่าตัว',
+        emblemSvg: `
+          <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="60" cy="60" r="46" stroke-dasharray="3 4" opacity="0.45" />
+            <path d="M35 88 C45 64 58 44 84 28 C82 52 68 68 48 76" />
+            <path d="M32 90 L76 37" opacity="0.85" />
+            <path d="M52 54 L61 52" opacity="0.5" />
+            <path d="M62 42 L72 41" opacity="0.5" />
+            <path d="M44 66 L54 66" opacity="0.5" />
+            <path d="M36 32 C37 36.8 38.5 38.3 43.3 39.3 C38.5 40.3 37 41.8 36 46.6 C35 41.8 33.5 40.3 28.7 39.3 C33.5 38.3 35 36.8 36 32 Z" fill="#B8C5B1" stroke="none" />
+          </svg>`
+      },
+      deer: {
+        number: '08',
+        nameTh: 'กวาง',
+        nameEn: 'The Quiet Deer',
+        issueLabel: 'NO. 08 · WOODEN EAVES',
+        tagline: 'ผู้รับรู้บรรยากาศและใส่ใจความรู้สึกของคนรอบข้างอย่างอ่อนโยน',
+        keywords: ['อ่อนโยน', 'รอบคอบ', 'เคารพระยะห่าง'],
+        accent: '#5E7565',
+        bgTint: '#E9EFE8',
+        image: 'images/animals/deer.jpg',
+        story:
+          'คุณมีเสารับสัญญาณความรู้สึกที่ละเอียดอ่อนมาก รู้ว่าเมื่อไหร่ควรชวนคุย เมื่อไหร่ควรถอยมายืนเงียบ ๆ เพื่อให้ทุกคนรู้สึกสบายใจ คุณค่อย ๆ ไตร่ตรองทั้งบรรยากาศรอบตัวและความตั้งใจของตัวเองก่อนตัดสินใจ ทำให้การอยู่ร่วมกับคุณเหมือนได้หลบฝนใต้ชายคาไม้ที่เงียบสงบและปลอดภัย',
+        strengths: [
+          'รับรู้อารมณ์และบรรยากาศรอบข้างได้อย่างละเมียดละไม',
+          'รอบคอบและเลือกคำพูดหรือระยะห่างที่เหมาะสมกับผู้อื่นเสมอ',
+          'ช่วยให้พื้นที่รอบตัวดูสงบและน่าไว้วางใจขึ้นทันที'
+        ],
+        gentleNote:
+          'ในวันที่คุณคอยใส่ใจความสบายใจของคนอื่นมากเป็นพิเศษ อย่าลืมหันมาเช็กดูด้วยนะครับว่าใจของคุณเองกำลังต้องการอะไรอยู่',
+        corner: 'ชายคาไม้หน้าร้านเบเกอรี่ในเย็นวันฝนโปรย ที่มีกลิ่นขนมปังอุ่น ๆ ลอยมาตามลม',
+        bestMatch: 'dolphin',
+        matchDesc: 'ความอบอุ่นและเปิดเผยของโลมา ช่วยให้คุณค่อย ๆ พูดความรู้สึกในใจออกมาได้อย่างสบายใจขึ้น',
+        emblemSvg: `
+          <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="60" cy="60" r="46" stroke-dasharray="3 4" opacity="0.45" />
+            <path d="M60 88 V66" />
+            <path d="M60 72 C46 66 36 52 34 34" />
+            <path d="M47 58 C42 52 40 44 43 38" />
+            <path d="M39 46 C33 44 29 41 26 36" opacity="0.7" />
+            <path d="M60 72 C74 66 84 52 86 34" />
+            <path d="M73 58 C78 52 80 44 77 38" />
+            <path d="M81 46 C87 44 91 41 94 36" opacity="0.7" />
+            <path d="M60 44 C61 49.5 62.8 51.3 68.3 52.3 C62.8 53.3 61 55.1 60 60.6 C59 55.1 57.2 53.3 51.7 52.3 C57.2 51.3 59 49.5 60 44 Z" fill="#B8C5B1" stroke="none" />
+          </svg>`
+      }
+    };
+    if (window.AnimalInside && window.AnimalInside.getAnimalImage) {
+      Object.keys(animalProfiles).forEach((key) => {
+        const sharedImg = window.AnimalInside.getAnimalImage(key);
+        if (sharedImg) animalProfiles[key].image = sharedImg;
+      });
+    }
+
+    const animalOrder = ['fox', 'owl', 'wolf', 'dolphin', 'elephant', 'cat', 'raven', 'deer'];
+
+    const emptyState = document.getElementById('empty-state');
+    const resultCard = document.getElementById('result-card');
+    const viewBanner = document.getElementById('result-view-banner');
+    const viewBannerText = document.getElementById('result-view-banner-text');
+    const btnBackMyResult = document.getElementById('btn-back-my-result');
+
+    const resArchiveTop = document.getElementById('res-archive-top');
+    const resArchiveLabel = document.getElementById('res-archive-label');
+    const resArchiveFooter = document.getElementById('res-archive-footer');
+    const btnArchiveClose = document.getElementById('btn-archive-close');
+
+    const resArtBox = document.getElementById('res-art-box');
+    const resImage = document.getElementById('res-image');
+    const resEmblem = document.getElementById('res-emblem');
+    const resCaptionLeft = document.getElementById('res-caption-left');
+    const resCaptionRight = document.getElementById('res-caption-right');
+    const resIssueLabel = document.getElementById('res-issue-label');
+    const resNameEn = document.getElementById('res-name-en');
+    const resNameTh = document.getElementById('res-name-th');
+    const resTagline = document.getElementById('res-tagline');
+    const resKeywords = document.getElementById('res-keywords');
+    const resStory = document.getElementById('res-story');
+    const resStrengths = document.getElementById('res-strengths');
+    const resGentleNote = document.getElementById('res-gentle-note');
+    const resCorner = document.getElementById('res-corner');
+
+    const resMatchCard = document.getElementById('res-match-card');
+    const resMatchName = document.getElementById('res-match-name');
+    const resMatchDesc = document.getElementById('res-match-desc');
+    const resMatchToggle = document.getElementById('res-match-toggle');
+    const resMatchStory = document.getElementById('res-match-story');
+    const resMatchCorner = document.getElementById('res-match-corner');
+    const resMatchTags = document.getElementById('res-match-tags');
+
+    const resScoreSection = document.getElementById('res-score-section');
+    const resRunnerCard = document.getElementById('res-runner-card');
+    const resRunnerName = document.getElementById('res-runner-name');
+    const resRunnerDesc = document.getElementById('res-runner-desc');
+    const resRunnerToggle = document.getElementById('res-runner-toggle');
+    const resRunnerStory = document.getElementById('res-runner-story');
+    const resRunnerNote = document.getElementById('res-runner-note');
+    const resRunnerTags = document.getElementById('res-runner-tags');
+    const resBars = document.getElementById('res-bars');
+
+    const btnOpenShare = document.getElementById('btn-open-share');
+    const copyFeedback = document.getElementById('copy-feedback');
+
+    // อ้างอิง Element ในหน้าต่างป๊อปอัปแชร์
+    const shareModal = document.getElementById('share-modal');
+    const shareModalClose = document.getElementById('share-modal-close');
+    const shareModalSubtitle = document.getElementById('share-modal-subtitle');
+    const sharePreviewLoading = document.getElementById('share-preview-loading');
+    const sharePreviewImg = document.getElementById('share-preview-img');
+    const shareStrip = document.getElementById('share-strip');
+    const shareScrollPrev = document.getElementById('share-scroll-prev');
+    const shareScrollNext = document.getElementById('share-scroll-next');
+    const shareCopyLinkBtn = document.getElementById('share-copy-link-btn');
+    const shareDownloadImgBtn = document.getElementById('share-download-img-btn');
+    const shareFbLink = document.getElementById('share-fb-link');
+    const shareThreadsLink = document.getElementById('share-threads-link');
+    const shareWaLink = document.getElementById('share-wa-link');
+    const shareLineLink = document.getElementById('share-line-link');
+    const shareXLink = document.getElementById('share-x-link');
+    const shareMoreBtn = document.getElementById('share-more-btn');
+    const shareMorePanel = document.getElementById('share-more-panel');
+    const shareMoreClose = document.getElementById('share-more-close');
+    const shareTgLink = document.getElementById('share-tg-link');
+    const shareBskyLink = document.getElementById('share-bsky-link');
+    const shareRedditLink = document.getElementById('share-reddit-link');
+    const shareLiLink = document.getElementById('share-li-link');
+    const sharePinLink = document.getElementById('share-pin-link');
+    const shareTumblrLink = document.getElementById('share-tumblr-link');
+    const shareIgBtn = document.getElementById('share-ig-btn');
+    const shareMailLink = document.getElementById('share-mail-link');
+    const shareSmsLink = document.getElementById('share-sms-link');
+    const shareCopyTextBtn = document.getElementById('share-copy-text-btn');
+    const shareOsBtn = document.getElementById('share-os-btn');
+    const shareUrlInput = document.getElementById('share-url-input');
+    const shareInlineCopyBtn = document.getElementById('share-inline-copy-btn');
+    const shareModalFeedback = document.getElementById('share-modal-feedback');
+
+    let currentAnimalKey = null;
+    let sharedAnimalFromUrl = null;
+    let sharedScoresFromUrl = null;
+    let isArchiveMode = false;
+    let isClosingArchive = false;
+    let copyTimer = null;
+    let modalFeedbackTimer = null;
+
+    // แคชไฟล์รูปผลลัพธ์ PNG เพื่อเปิดพรีวิวและบันทึกซ้ำได้ทันที
+    let cachedCardKey = null;
+    let cachedCardBlob = null;
+    let cachedPreviewUrl = null;
+    let pendingBlobPromise = null;
+    let pendingBlobKey = null;
+
+    function readSavedResult() {
+      try {
+        const raw = localStorage.getItem('animalInsideResult');
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !animalProfiles[parsed.animal]) return null;
+        return parsed;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function parseSharedScores(paramStr) {
+      if (!paramStr) return null;
+      const parts = paramStr.split(',');
+      if (parts.length !== animalOrder.length) return null;
+
+      const scores = {};
+      let sum = 0;
+      for (let i = 0; i < animalOrder.length; i += 1) {
+        const num = Number(parts[i]);
+        if (!Number.isFinite(num) || num < 0) return null;
+        scores[animalOrder[i]] = num;
+        sum += num;
+      }
+      if (sum <= 0) return null;
+      return scores;
+    }
+
+    const savedResult = readSavedResult();
+
+    function detectArchiveMode(params, urlAnimal, urlScores) {
+      if (!urlAnimal || !animalProfiles[urlAnimal]) return false;
+      if (urlScores) return false; // มีคะแนนแนบมา = ลิงก์ผลลัพธ์ที่แชร์
+
+      const fromParam = params.get('from');
+      if (fromParam === 'about' || params.get('view') === 'archive') return true;
+
+      // รองรับกรณีคลิกมาจาก about.html แม้ยังไม่ได้เติม ?from=about
+      try {
+        if (document.referrer) {
+          const refUrl = new URL(document.referrer);
+          if (/(?:^|\/)about(?:\.html)?\/?$/i.test(refUrl.pathname)) return true;
+        }
+      } catch (err) {
+        // ข้ามกรณี referrer อ่านค่าไม่ได้
+      }
+
+      // กรณีเปิด ?animal=... ตรง ๆ โดยไม่ตรงกับผลแบบทดสอบของตัวเอง
+      if (!savedResult || savedResult.animal !== urlAnimal) return true;
+      return false;
+    }
+
+    function setArchiveMode(active) {
+      isArchiveMode = Boolean(active);
+      document.body.classList.toggle('is-archive-mode', isArchiveMode);
+      if (resArchiveTop) resArchiveTop.hidden = !isArchiveMode;
+      if (resArchiveFooter) resArchiveFooter.hidden = !isArchiveMode;
+    }
+
+    function closeArchiveToAbout(event) {
+      if (event) event.preventDefault();
+      if (isClosingArchive) return;
+      isClosingArchive = true;
+
+      resultCard.classList.remove('fade-in');
+      resultCard.classList.add('is-closing');
+
+      const goBack = () => {
+        try {
+          if (document.referrer && window.history.length > 1) {
+            const refUrl = new URL(document.referrer);
+            if (
+              refUrl.origin === window.location.origin &&
+              /(?:^|\/)about(?:\.html)?\/?$/i.test(refUrl.pathname)
+            ) {
+              window.history.back();
+              return;
+            }
+          }
+        } catch (err) {
+          // fallback กลับไป about.html โดยตรง
+        }
+        window.location.href = 'about.html';
+      };
+
+      const prefersReduced =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) {
+        goBack();
+      } else {
+        setTimeout(goBack, 240);
+      }
+    }
+
+    if (btnArchiveClose) {
+      btnArchiveClose.addEventListener('click', closeArchiveToAbout);
+    }
+
+    window.addEventListener('pageshow', () => {
+      isClosingArchive = false;
+      resultCard.classList.remove('is-closing');
+    });
+
+    function getScoresContext(activeKey) {
+      if (sharedScoresFromUrl && sharedAnimalFromUrl === activeKey) {
+        return { scores: sharedScoresFromUrl, isShared: true };
+      }
+      if (savedResult && savedResult.animal === activeKey && savedResult.scores) {
+        return { scores: savedResult.scores, isShared: false };
+      }
+      return null;
+    }
+
+    function getCardCacheKey(key) {
+      const ctx = getScoresContext(key);
+      if (!ctx) return `${key}:none`;
+      const runnerKey = findRunnerUpKey(key, ctx) || 'none';
+      return `${key}:runner=${runnerKey}`;
+    }
+
+    function showFeedback(message) {
+      copyFeedback.textContent = message;
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        copyFeedback.textContent = '';
+      }, 3600);
+
+      if (!shareModal.hidden) {
+        shareModalFeedback.textContent = message;
+        clearTimeout(modalFeedbackTimer);
+        modalFeedbackTimer = setTimeout(() => {
+          shareModalFeedback.textContent = '';
+        }, 3600);
+      }
+    }
+
+    function showAnimalImageOrEmblem(data) {
+      resArtBox.style.backgroundColor = data.bgTint;
+      resArtBox.style.color = data.accent;
+      resEmblem.innerHTML = data.emblemSvg;
+
+      resImage.onload = null;
+      resImage.onerror = null;
+
+      if (data.image) {
+        resImage.alt = `ภาพประกอบ ${data.nameTh} (${data.nameEn})`;
+        resImage.onload = () => {
+          resImage.hidden = false;
+          resEmblem.hidden = true;
+        };
+        resImage.onerror = () => {
+          resImage.hidden = true;
+          resEmblem.hidden = false;
+        };
+        resImage.src = data.image;
+      } else {
+        resImage.removeAttribute('src');
+        resImage.alt = '';
+        resImage.hidden = true;
+        resEmblem.hidden = false;
+      }
+    }
+
+    function setSubcardTitleName(el, info) {
+      el.textContent = '';
+      el.appendChild(document.createTextNode(`${info.nameTh} `));
+      const en = document.createElement('span');
+      en.className = 'res-subcard-en';
+      en.textContent = `(${info.nameEn})`;
+      el.appendChild(en);
+    }
+
+    function fillMiniTags(container, keywords) {
+      container.innerHTML = '';
+      keywords.forEach((word) => {
+        const tag = document.createElement('span');
+        tag.className = 'res-expand-tag';
+        tag.textContent = word;
+        container.appendChild(tag);
+      });
+    }
+
+    function setCardExpanded(card, toggleBtn, expanded) {
+      if (!card || !toggleBtn) return;
+      card.classList.toggle('is-open', expanded);
+      toggleBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      const label = toggleBtn.querySelector('.res-toggle-label');
+      if (label) label.textContent = expanded ? 'ซ่อนข้อความ' : 'อ่านเพิ่มเติม';
+    }
+
+    function bindExpandToggle(card, toggleBtn) {
+      if (!card || !toggleBtn) return;
+      toggleBtn.addEventListener('click', () => {
+        setCardExpanded(card, toggleBtn, !card.classList.contains('is-open'));
+      });
+    }
+
+    // แปลงคะแนนดิบเป็นเปอร์เซ็นต์สัดส่วนด้วย Largest Remainder Method ให้ผลรวมเท่ากับ 100%
+    function calculateDisplayPercentages(scoresObj, activeKey) {
+      const items = animalOrder.map((key, orderIndex) => ({
+        key,
+        orderIndex,
+        score: Math.max(0, Number((scoresObj && scoresObj[key]) || 0))
+      }));
+
+      const totalScore = items.reduce((sum, item) => sum + item.score, 0);
+
+      if (totalScore <= 0) {
+        return items.map((item) => ({
+          ...item,
+          percent: 0
+        }));
+      }
+
+      const withBase = items.map((item) => {
+        const exact = (item.score / totalScore) * 100;
+        const base = Math.floor(exact + 1e-9);
+        const remainder = Math.max(0, exact - base);
+        return {
+          ...item,
+          percent: base,
+          remainder
+        };
+      });
+
+      const baseSum = withBase.reduce((sum, item) => sum + item.percent, 0);
+      const remaining = 100 - baseSum;
+
+      if (remaining > 0) {
+        const sortedForRemainder = [...withBase].sort((a, b) => {
+          if (Math.abs(b.remainder - a.remainder) > 1e-9) {
+            return b.remainder - a.remainder;
+          }
+          if (a.key === activeKey && b.key !== activeKey) return -1;
+          if (b.key === activeKey && a.key !== activeKey) return 1;
+          if (b.score !== a.score) return b.score - a.score;
+          return a.orderIndex - b.orderIndex;
+        });
+
+        for (let i = 0; i < remaining; i += 1) {
+          sortedForRemainder[i].percent += 1;
+        }
+      }
+
+      return withBase.sort((a, b) => {
+        if (b.percent !== a.percent) return b.percent - a.percent;
+        if (a.key === activeKey && b.key !== activeKey) return -1;
+        if (b.key === activeKey && a.key !== activeKey) return 1;
+        if (b.score !== a.score) return b.score - a.score;
+        return a.orderIndex - b.orderIndex;
+      });
+    }
+
+    function findRunnerUpKey(activeKey, ctx) {
+      if (!ctx.isShared && savedResult && savedResult.runnerUp && savedResult.runnerUp !== activeKey && animalProfiles[savedResult.runnerUp]) {
+        return savedResult.runnerUp;
+      }
+      const candidates = animalOrder
+        .filter((key) => key !== activeKey)
+        .sort((a, b) => Number(ctx.scores[b] || 0) - Number(ctx.scores[a] || 0));
+      return candidates[0] || null;
+    }
+
+    function renderScores(activeKey) {
+      const ctx = getScoresContext(activeKey);
+
+      if (!ctx) {
+        resScoreSection.hidden = true;
+        return;
+      }
+
+      resScoreSection.hidden = false;
+
+      const runnerKey = findRunnerUpKey(activeKey, ctx);
+      if (runnerKey && animalProfiles[runnerKey]) {
+        const runner = animalProfiles[runnerKey];
+        resRunnerCard.hidden = false;
+        setSubcardTitleName(resRunnerName, runner);
+        resRunnerDesc.textContent = runner.tagline;
+        resRunnerStory.textContent = runner.story;
+        resRunnerNote.textContent = runner.gentleNote;
+        fillMiniTags(resRunnerTags, runner.keywords);
+        setCardExpanded(resRunnerCard, resRunnerToggle, false);
+      } else {
+        resRunnerCard.hidden = true;
+      }
+
+      const percentageList = calculateDisplayPercentages(ctx.scores, activeKey);
+      const topKey = percentageList[0] && percentageList[0].percent > 0 ? percentageList[0].key : null;
+
+      resBars.innerHTML = '';
+      const fillsToAnimate = [];
+
+      percentageList.forEach(({ key, percent }) => {
+        const info = animalProfiles[key];
+
+        const row = document.createElement('div');
+        row.className = 'res-bar-row';
+        if (key === topKey) {
+          row.classList.add('is-winner');
+        }
+
+        const label = document.createElement('span');
+        label.className = 'res-bar-label';
+        label.textContent = info.nameTh;
+
+        const track = document.createElement('div');
+        track.className = 'res-bar-track';
+
+        const fill = document.createElement('div');
+        fill.className = 'res-bar-fill';
+        fill.style.width = '0%';
+        track.appendChild(fill);
+
+        fillsToAnimate.push({
+          el: fill,
+          target: `${percent}%`
+        });
+
+        const val = document.createElement('span');
+        val.className = 'res-bar-val';
+        val.textContent = `${percent}%`;
+
+        row.appendChild(label);
+        row.appendChild(track);
+        row.appendChild(val);
+        resBars.appendChild(row);
+      });
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          fillsToAnimate.forEach(({ el, target }) => {
+            el.style.width = target;
+          });
+        });
+      });
+    }
+
+    function selectAnimal(key, options = {}) {
+      const { scrollToTop = false, updateUrl = false } = options;
+      const data = animalProfiles[key];
+      if (!data) return;
+
+      currentAnimalKey = key;
+      emptyState.hidden = true;
+      resultCard.hidden = false;
+      resultCard.classList.remove('is-closing');
+      copyFeedback.textContent = '';
+
+      document.title = `${data.nameTh} (${data.nameEn}) — ANIMAL INSIDE`;
+
+      const isSharedView = sharedScoresFromUrl && sharedAnimalFromUrl === key;
+
+      if (isArchiveMode) {
+        viewBanner.hidden = true;
+        resScoreSection.hidden = true;
+        if (resArchiveTop) resArchiveTop.hidden = false;
+        if (resArchiveFooter) resArchiveFooter.hidden = false;
+        if (resArchiveLabel) {
+          resArchiveLabel.textContent = `Blue City Archive · Dossier No. ${data.number}`;
+        }
+      } else {
+        if (resArchiveTop) resArchiveTop.hidden = true;
+        if (resArchiveFooter) resArchiveFooter.hidden = true;
+
+        if (isSharedView) {
+          viewBanner.hidden = false;
+          if (savedResult && savedResult.animal !== key) {
+            viewBannerText.textContent = `กำลังเปิดดูผลลัพธ์ที่แชร์มา: “${data.nameTh}”`;
+            btnBackMyResult.hidden = false;
+            btnBackMyResult.onclick = () => {
+              sharedAnimalFromUrl = null;
+              sharedScoresFromUrl = null;
+              selectAnimal(savedResult.animal, { scrollToTop: true, updateUrl: true });
+            };
+          } else if (!savedResult) {
+            viewBannerText.textContent = `กำลังเปิดดูผลลัพธ์ที่แชร์มา: “${data.nameTh}” — ลองทำแบบทดสอบเพื่อค้นหาผลของคุณได้เสมอ`;
+            btnBackMyResult.hidden = true;
+          } else {
+            viewBanner.hidden = true;
+          }
+        } else if (savedResult && savedResult.animal !== key) {
+          viewBanner.hidden = false;
+          viewBannerText.textContent = `กำลังเปิดดูแฟ้ม “${data.nameTh}”`;
+          btnBackMyResult.hidden = false;
+          btnBackMyResult.onclick = () => selectAnimal(savedResult.animal, { scrollToTop: true, updateUrl: true });
+        } else if (!savedResult) {
+          viewBanner.hidden = false;
+          viewBannerText.textContent = `กำลังเปิดดูตัวอย่างแฟ้ม “${data.nameTh}” — ทำแบบทดสอบเพื่อค้นหาผลจริงของคุณได้เสมอ`;
+          btnBackMyResult.hidden = true;
+        } else {
+          viewBanner.hidden = true;
+        }
+      }
+
+      showAnimalImageOrEmblem(data);
+      resCaptionLeft.textContent = `No. ${data.number}`;
+      resCaptionRight.textContent = data.nameEn;
+      resIssueLabel.textContent = data.issueLabel;
+      resNameEn.textContent = data.nameEn;
+      resNameTh.textContent = data.nameTh;
+      resTagline.textContent = data.tagline;
+
+      resKeywords.innerHTML = '';
+      data.keywords.forEach((word) => {
+        const tag = document.createElement('span');
+        tag.className = 'res-keyword-tag';
+        tag.textContent = word;
+        resKeywords.appendChild(tag);
+      });
+
+      resStory.textContent = data.story;
+
+      resStrengths.innerHTML = '';
+      data.strengths.forEach((point) => {
+        const li = document.createElement('li');
+        li.textContent = point;
+        resStrengths.appendChild(li);
+      });
+
+      resGentleNote.textContent = data.gentleNote;
+      resCorner.textContent = data.corner;
+
+      const matchData = animalProfiles[data.bestMatch];
+      setSubcardTitleName(resMatchName, matchData);
+      resMatchDesc.textContent = data.matchDesc;
+      resMatchStory.textContent = matchData.story;
+      resMatchCorner.textContent = matchData.corner;
+      fillMiniTags(resMatchTags, matchData.keywords);
+      setCardExpanded(resMatchCard, resMatchToggle, false);
+
+      if (isArchiveMode) {
+        resScoreSection.hidden = true;
+      } else {
+        renderScores(key);
+        updateShareModalTargets(key);
+      }
+
+      if (updateUrl && window.history && window.history.replaceState) {
+        const url = new URL(window.location.href);
+        url.search = '';
+        url.searchParams.set('animal', key);
+        window.history.replaceState(null, '', url.pathname + url.search);
+      }
+
+      resultCard.classList.remove('fade-in');
+      void resultCard.offsetWidth;
+      resultCard.classList.add('fade-in');
+
+      if (scrollToTop) {
+        const container = document.querySelector('.result-container');
+        window.scrollTo({ top: Math.max((container ? container.offsetTop : 0) - 16, 0), behavior: 'smooth' });
+      }
+    }
+    /* =========================================
+       ระบบแชร์: ป๊อปอัปแสดงภาพผลลัพธ์ + แถบแอปแชร์ + แผงแอปอื่น ๆ
+       ========================================= */
+    function buildShareUrl(key) {
+      const url = new URL(window.location.href);
+      url.search = '';
+      url.hash = '';
+      url.searchParams.set('animal', key);
+
+      const ctx = getScoresContext(key);
+      if (ctx) {
+        const encoded = animalOrder
+          .map((k) => Math.max(0, Math.round(Number(ctx.scores[k] || 0))))
+          .join(',');
+        url.searchParams.set('s', encoded);
+      }
+      return url.toString();
+    }
+
+    function buildShareText(key) {
+      const data = animalProfiles[key];
+      const ctx = getScoresContext(key);
+      let topPercentText = '';
+      if (ctx) {
+        const list = calculateDisplayPercentages(ctx.scores, key);
+        const current = list.find((item) => item.key === key);
+        if (current && current.percent > 0) {
+          topPercentText = ` (${current.percent}%)`;
+        }
+      }
+      return `ผลลัพธ์ ANIMAL INSIDE ของฉันคือ “${data.nameTh} (${data.nameEn})”${topPercentText} — ${data.tagline}`;
+    }
+
+    function updateShareModalTargets(key) {
+      const data = animalProfiles[key];
+      if (!data) return;
+
+      const shareUrl = buildShareUrl(key);
+      const shareText = buildShareText(key);
+      const textWithUrl = `${shareText}\n${shareUrl}`;
+      const mailSubject = `ผลลัพธ์ ANIMAL INSIDE ของฉัน: ${data.nameTh} (${data.nameEn})`;
+
+      shareModalSubtitle.textContent = `${data.nameTh} (${data.nameEn})`;
+      shareUrlInput.value = shareUrl;
+      sharePreviewImg.alt = `ภาพการ์ดผลลัพธ์ ${data.nameTh} (${data.nameEn})`;
+
+      // แถบหลัก
+      shareFbLink.href = `[https://www.facebook.com/sharer/sharer.php?u=$](https://www.facebook.com/sharer/sharer.php?u=$){encodeURIComponent(shareUrl)}`;
+      shareThreadsLink.href = `[https://www.threads.net/intent/post?text=$](https://www.threads.net/intent/post?text=$){encodeURIComponent(textWithUrl)}`;
+      shareWaLink.href = `[https://wa.me/?text=$](https://wa.me/?text=$){encodeURIComponent(textWithUrl)}`;
+      shareLineLink.href = `[https://social-plugins.line.me/lineit/share?url=$](https://social-plugins.line.me/lineit/share?url=$){encodeURIComponent(shareUrl)}`;
+      shareXLink.href = `[https://twitter.com/intent/tweet?text=$](https://twitter.com/intent/tweet?text=$){encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
+
+      // แผง "แอปอื่น ๆ"
+      shareTgLink.href = `[https://t.me/share/url?url=$](https://t.me/share/url?url=$){encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`;
+      shareBskyLink.href = `[https://bsky.app/intent/compose?text=$](https://bsky.app/intent/compose?text=$){encodeURIComponent(textWithUrl)}`;
+      shareRedditLink.href = `[https://www.reddit.com/submit?url=$](https://www.reddit.com/submit?url=$){encodeURIComponent(shareUrl)}&title=${encodeURIComponent(shareText)}`;
+      shareLiLink.href = `[https://www.linkedin.com/sharing/share-offsite/?url=$](https://www.linkedin.com/sharing/share-offsite/?url=$){encodeURIComponent(shareUrl)}`;
+      sharePinLink.href = `[https://pinterest.com/pin/create/button/?url=$](https://pinterest.com/pin/create/button/?url=$){encodeURIComponent(shareUrl)}&description=${encodeURIComponent(shareText)}`;
+      shareTumblrLink.href = `[https://www.tumblr.com/widgets/share/tool?canonicalUrl=$](https://www.tumblr.com/widgets/share/tool?canonicalUrl=$){encodeURIComponent(shareUrl)}&caption=${encodeURIComponent(shareText)}`;
+      shareMailLink.href = `mailto:?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(textWithUrl)}`;
+      shareSmsLink.href = `sms:?body=${encodeURIComponent(textWithUrl)}`;
+    }
+
+    function setMorePanelExpanded(expanded) {
+      shareMorePanel.hidden = !expanded;
+      shareMoreBtn.classList.toggle('is-active', expanded);
+      shareMoreBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      if (expanded) {
+        requestAnimationFrame(() => {
+          shareMorePanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
+    }
+
+    async function loadSharePreview(key) {
+      const cacheKey = getCardCacheKey(key);
+
+      if (cachedCardKey === cacheKey && cachedPreviewUrl) {
+        sharePreviewLoading.hidden = true;
+        sharePreviewImg.src = cachedPreviewUrl;
+        sharePreviewImg.hidden = false;
+        return;
+      }
+
+      sharePreviewImg.hidden = true;
+      sharePreviewLoading.hidden = false;
+      sharePreviewLoading.textContent = 'กำลังสร้างภาพผลลัพธ์...';
+
+      try {
+        await getOrCreateResultBlob(key);
+        if (currentAnimalKey !== key || getCardCacheKey(key) !== cacheKey) return;
+        if (cachedPreviewUrl) {
+          sharePreviewImg.src = cachedPreviewUrl;
+          sharePreviewImg.hidden = false;
+          sharePreviewLoading.hidden = true;
+        }
+      } catch (err) {
+        if (currentAnimalKey !== key) return;
+        sharePreviewImg.hidden = true;
+        sharePreviewLoading.hidden = false;
+        sharePreviewLoading.textContent = 'ไม่สามารถสร้างภาพตัวอย่างได้ ลองปิดแล้วกดเปิดใหม่อีกครั้งนะครับ';
+      }
+    }
+
+    function openShareModal() {
+      if (!currentAnimalKey) return;
+      updateShareModalTargets(currentAnimalKey);
+      setMorePanelExpanded(false);
+      shareModalFeedback.textContent = '';
+      shareStrip.scrollLeft = 0;
+
+      shareModal.hidden = false;
+      document.body.classList.add('modal-open');
+      shareModalClose.focus();
+
+      loadSharePreview(currentAnimalKey);
+    }
+
+    function closeShareModal() {
+      if (shareModal.hidden) return;
+      shareModal.hidden = true;
+      document.body.classList.remove('modal-open');
+      btnOpenShare.focus();
+    }
+
+    async function copyTextToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(temp);
+      if (!ok) throw new Error('Copy failed');
+    }
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + w - radius, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+      ctx.lineTo(x + w, y + h - radius);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+      ctx.lineTo(x + radius, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    function drawSparkle(ctx, cx, cy, r, color) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(0, -r);
+      ctx.quadraticCurveTo(r * 0.14, -r * 0.14, r, 0);
+      ctx.quadraticCurveTo(r * 0.14, r * 0.14, 0, r);
+      ctx.quadraticCurveTo(-r * 0.14, r * 0.14, -r, 0);
+      ctx.quadraticCurveTo(-r * 0.14, -r * 0.14, 0, -r);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function segmentWordsForWrap(text) {
+      if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+        const segmenter = new Intl.Segmenter('th', { granularity: 'word' });
+        return Array.from(segmenter.segment(text), (part) => part.segment);
+      }
+      return text.split(/(\s+)/);
+    }
+
+    function wrapCanvasText(ctx, text, maxWidth, maxLines) {
+      const tokens = segmentWordsForWrap(text);
+      const lines = [];
+      let current = '';
+
+      for (let i = 0; i < tokens.length; i += 1) {
+        const token = tokens[i];
+        const testLine = current + token;
+        if (ctx.measureText(testLine).width <= maxWidth || !current) {
+          current = testLine;
+        } else {
+          lines.push(current.trim());
+          current = token.trimStart();
+          if (maxLines && lines.length >= maxLines - 1) {
+            let lastLine = (current + tokens.slice(i + 1).join('')).trim();
+            if (ctx.measureText(lastLine).width > maxWidth) {
+              while (lastLine.length > 0 && ctx.measureText(`${lastLine}…`).width > maxWidth) {
+                lastLine = lastLine.slice(0, -1);
+              }
+              lastLine = `${lastLine.trim()}…`;
+            }
+            lines.push(lastLine);
+            return lines;
+          }
+        }
+      }
+      if (current.trim()) lines.push(current.trim());
+      return lines;
+    }
+
+    function layoutKeywordPills(ctx, keywords, maxWidth) {
+      const pillGap = 10;
+      const pillPadX = 18;
+      const pillH = 34;
+      const rows = [];
+      let currentRow = [];
+      let rowW = 0;
+
+      keywords.forEach((kw) => {
+        const pw = ctx.measureText(kw).width + pillPadX * 2;
+        const needed = currentRow.length === 0 ? pw : rowW + pillGap + pw;
+        if (currentRow.length > 0 && needed > maxWidth) {
+          rows.push(currentRow);
+          currentRow = [{ text: kw, width: pw }];
+          rowW = pw;
+        } else {
+          currentRow.push({ text: kw, width: pw });
+          rowW = needed;
+        }
+      });
+      if (currentRow.length > 0) rows.push(currentRow);
+      return { rows, pillGap, pillH };
+    }
+
+    function loadImage(src, useAnonymousCors = false) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        if (useAnonymousCors) img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = (err) => reject(err);
+        img.src = src;
+      });
+    }
+
+    function buildSvgDataUrl(svgMarkup, color) {
+      let cleaned = svgMarkup.trim();
+      if (!/xmlns=/.test(cleaned)) {
+        cleaned = cleaned.replace('<svg', '<svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)"');
+      }
+      if (!/width=/.test(cleaned)) {
+        cleaned = cleaned.replace('<svg', '<svg width="320" height="320"');
+      }
+      cleaned = cleaned.replace(/currentColor/g, color);
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(cleaned)}`;
+    }
+
+    async function loadArtworkForCanvas(data, preferRealImage = true) {
+      if (preferRealImage && data.image) {
+        try {
+          const isExternal = /^https?:\/\//i.test(data.image) && !data.image.startsWith(window.location.origin);
+          const img = await loadImage(data.image, isExternal);
+          return { img, isPhoto: true };
+        } catch (err) {
+          // หากรูปจริงโหลดไม่ขึ้นให้ใช้ตราลายเส้นแทน
+        }
+      }
+      const svgUrl = buildSvgDataUrl(data.emblemSvg, data.accent);
+      const img = await loadImage(svgUrl, false);
+      return { img, isPhoto: false };
+    }
+
+    function drawCoverImage(ctx, img, dx, dy, dw, dh) {
+      const iw = img.naturalWidth || img.width;
+      const ih = img.naturalHeight || img.height;
+      const scale = Math.max(dw / iw, dh / ih);
+      const sw = dw / scale;
+      const sh = dh / scale;
+      const sx = (iw - sw) / 2;
+      const sy = (ih - sh) / 2;
+      ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+    }
+
+    /* สร้างภาพผลลัพธ์: รวมทุกส่วนแบบคร่าว ๆ ยกเว้น Reflection Note ที่ใส่เต็มทั้งหมด (ไม่ใส่ร่องรอยคำตอบ 8 สัตว์) */
+    async function renderResultCanvas(key, preferRealImage = true) {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+
+      const data = animalProfiles[key];
+      const matchData = animalProfiles[data.bestMatch];
+      const ctxScores = getScoresContext(key);
+      const runnerKey = ctxScores ? findRunnerUpKey(key, ctxScores) : null;
+      const runnerData = runnerKey && animalProfiles[runnerKey] ? animalProfiles[runnerKey] : null;
+
+      const rootStyle = getComputedStyle(document.documentElement);
+      const bodyFont = rootStyle.getPropertyValue('--font-body').trim() || "'GiGi Font TH', 'Noto Sans Thai', sans-serif";
+      const displayFont = rootStyle.getPropertyValue('--font-display').trim() || "'DM Twilight', 'Cormorant Garamond', 'Noto Serif Thai', serif";
+
+      const W = 1080;
+      const cardX = 72;
+      const cardY = 154;
+      const cardW = W - cardX * 2; // 936
+      const cardPadX = 52;
+      const innerX = cardX + cardPadX; // 124
+      const innerW = cardW - cardPadX * 2; // 832
+
+      const artwork = await loadArtworkForCanvas(data, preferRealImage);
+
+      // วัดขนาดตัวหนังสือและจัดหน้าก่อนเพื่อคำนวณความสูงภาพอัตโนมัติ (ข้อความไม่โดนตัด)
+      const measureCtx = document.createElement('canvas').getContext('2d');
+
+      // ส่วน Hero (กรอบโปสการ์ดซ้าย + ชื่อ/คำโปรย/คีย์เวิร์ดขวา)
+      const postcardCenterX = innerX + 122;
+      const frameW = 232;
+      const frameH = 272;
+      const heroTextX = innerX + 276;
+      const heroTextW = innerW - 276; // 556
+
+      measureCtx.font = `400 20.5px ${bodyFont}`;
+      const taglineLines = wrapCanvasText(measureCtx, data.tagline, heroTextW);
+      const taglineLineH = 31;
+
+      measureCtx.font = `400 17px ${bodyFont}`;
+      const keywordLayout = layoutKeywordPills(measureCtx, data.keywords, heroTextW);
+      const keywordRowGap = 8;
+      const keywordsH =
+        keywordLayout.rows.length * keywordLayout.pillH +
+        Math.max(0, keywordLayout.rows.length - 1) * keywordRowGap;
+
+      const rightHeroH = 26 + 34 + 66 + taglineLines.length * taglineLineH + 18 + keywordsH;
+      const heroBlockH = Math.max(284, rightHeroH);
+
+      // ส่วน Reflection Note (แสดงแบบเต็มทุกประโยค)
+      measureCtx.font = `400 20.5px ${bodyFont}`;
+      const storyLines = wrapCanvasText(measureCtx, data.story, innerW);
+      const storyLineH = 35;
+      const storyBlockH = 32 + storyLines.length * storyLineH;
+
+      // กล่องคู่: จุดแข็ง + ข้อความฝากไว้ให้ใจ & มุมโปรด
+      const duoGap = 20;
+      const colW = (innerW - duoGap) / 2; // 406
+      const boxPadX = 24;
+      const boxPadTop = 22;
+      const boxPadBottom = 22;
+      const colTextW = colW - boxPadX * 2; // 358
+
+      measureCtx.font = `400 21px ${displayFont}`;
+      const strengthsTitleLines = wrapCanvasText(measureCtx, 'จุดแข็งที่ค่อย ๆ เปล่งประกาย', colTextW);
+      const noteTitleLines = wrapCanvasText(measureCtx, 'ข้อความเล็ก ๆ ฝากไว้ให้ใจ', colTextW);
+      const boxTitleLineH = 30;
+
+      measureCtx.font = `400 18px ${bodyFont}`;
+      const strengthItems = data.strengths.map((item) => wrapCanvasText(measureCtx, item, colTextW - 22));
+      const bulletLineH = 27;
+      const bulletGap = 10;
+      const strengthsContentH = strengthItems.reduce(
+        (sum, lines, idx) => sum + lines.length * bulletLineH + (idx < strengthItems.length - 1 ? bulletGap : 0),
+        0
+      );
+      const leftBoxH = boxPadTop + strengthsTitleLines.length * boxTitleLineH + 14 + strengthsContentH + boxPadBottom;
+
+      measureCtx.font = `400 18px ${bodyFont}`;
+      const gentleLines = wrapCanvasText(measureCtx, data.gentleNote, colTextW);
+      const gentleLineH = 27;
+      measureCtx.font = `400 17px ${bodyFont}`;
+      const cornerLines = wrapCanvasText(measureCtx, data.corner, colTextW);
+      const cornerLineH = 25;
+
+      const rightBoxH =
+        boxPadTop +
+        noteTitleLines.length * boxTitleLineH +
+        12 +
+        gentleLines.length * gentleLineH +
+        14 + // ช่องว่างก่อนเส้นประ
+        12 + // ช่องว่างหลังเส้นประ
+        22 + // label มุมโปรด
+        cornerLines.length * cornerLineH +
+        boxPadBottom;
+
+      const duoH = Math.max(leftBoxH, rightBoxH);
+
+      // การ์ดเพื่อนเดินเมือง (แบบคร่าว ๆ)
+      const subPadX = 26;
+      const subPadY = 18;
+      const subTextW = innerW - subPadX * 2;
+      measureCtx.font = `400 18px ${bodyFont}`;
+      const matchDescLines = wrapCanvasText(measureCtx, data.matchDesc, subTextW);
+      const subLineH = 27;
+      const matchBoxH = subPadY + 24 + 36 + matchDescLines.length * subLineH + subPadY;
+
+      // การ์ดอีกด้านที่แอบซ่อนอยู่ (แสดงเฉพาะเมื่อมีคะแนนจริงหรือจากลิงก์แชร์)
+      let runnerDescLines = [];
+      let runnerBoxH = 0;
+      if (runnerData) {
+        measureCtx.font = `400 18px ${bodyFont}`;
+        runnerDescLines = wrapCanvasText(measureCtx, runnerData.tagline, subTextW);
+        runnerBoxH = subPadY + 24 + 36 + runnerDescLines.length * subLineH + subPadY;
+      }
+
+      // คำนวณพิกัดแนวตั้งแต่ละช่วง
+      const heroStartY = cardY + 38;
+      const divider1Y = heroStartY + heroBlockH + 28;
+      const storyStartY = divider1Y + 24;
+      const divider2Y = storyStartY + storyBlockH + 24;
+      const duoStartY = divider2Y + 24;
+      const matchStartY = duoStartY + duoH + 20;
+      const runnerStartY = matchStartY + matchBoxH + 16;
+      const cardBottomY = runnerData ? runnerStartY + runnerBoxH + 34 : matchStartY + matchBoxH + 34;
+      const cardH = cardBottomY - cardY;
+      const H = cardBottomY + 84;
+
+      // สร้าง Canvas จริงด้วยความสูงที่คำนวณได้
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      // พื้นหลังสีครีมไอวอรี
+      ctx.fillStyle = '#F5F3ED';
+      ctx.fillRect(0, 0, W, H);
+
+      // แผ่นสีน้ำอ่อนมุมบนซ้ายและล่างขวา
+      ctx.save();
+      ctx.fillStyle = 'rgba(195, 211, 227, 0.44)';
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(350, 0);
+      ctx.bezierCurveTo(305, 110, 235, 145, 200, 235);
+      ctx.bezierCurveTo(165, 325, 75, 355, 0, 340);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(184, 197, 177, 0.30)';
+      ctx.beginPath();
+      ctx.moveTo(W, H);
+      ctx.lineTo(680, H);
+      ctx.bezierCurveTo(765, H - 120, 845, H - 210, 950, H - 250);
+      ctx.bezierCurveTo(1010, H - 275, 1045, H - 320, W, H - 375);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // กรอบกระดาษบางและจุดมุมทั้งสี่
+      drawRoundRect(ctx, 32, 32, W - 64, H - 64, 12);
+      ctx.strokeStyle = 'rgba(155, 175, 196, 0.42)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(155, 175, 196, 0.55)';
+      [
+        [48, 48],
+        [W - 48, 48],
+        [48, H - 48],
+        [W - 48, H - 48]
+      ].forEach(([dx, dy]) => {
+        ctx.beginPath();
+        ctx.arc(dx, dy, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // ดวงดาววิ้งเล็ก ๆ รอบกรอบ
+      drawSparkle(ctx, 98, 108, 12, 'rgba(147, 166, 138, 0.65)');
+      drawSparkle(ctx, 976, 118, 15, 'rgba(142, 164, 188, 0.58)');
+      drawSparkle(ctx, 108, H - 88, 12, 'rgba(142, 164, 188, 0.52)');
+      drawSparkle(ctx, 964, H - 98, 14, 'rgba(184, 197, 177, 0.72)');
+
+      // โลโก้ด้านบน
+      ctx.textBaseline = 'alphabetic';
+      ctx.font = `600 30px "Cormorant Garamond", serif`;
+      const part1 = 'ANIMAL ';
+      const part2 = 'INSIDE';
+      const w1 = ctx.measureText(part1).width;
+      const w2 = ctx.measureText(part2).width;
+      const logoStartX = (W - (w1 + w2)) / 2;
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#263B56';
+      ctx.fillText(part1, logoStartX, 92);
+      ctx.fillStyle = '#526D8B';
+      ctx.fillText(part2, logoStartX + w1, 92);
+
+      ctx.textAlign = 'center';
+      ctx.font = `500 17px "Cormorant Garamond", serif`;
+      ctx.fillStyle = '#526D8B';
+      ctx.fillText(`YOUR QUIET REFLECTION · ISSUE NO. ${data.number}`, W / 2, 124);
+
+      // การ์ดสีขาวกลางภาพ
+      ctx.save();
+      ctx.shadowColor = 'rgba(38, 59, 86, 0.08)';
+      ctx.shadowBlur = 30;
+      ctx.shadowOffsetY = 12;
+      drawRoundRect(ctx, cardX, cardY, cardW, cardH, 8);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.restore();
+
+      drawRoundRect(ctx, cardX, cardY, cardW, cardH, 8);
+      ctx.strokeStyle = 'rgba(155, 175, 196, 0.44)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // 1) ส่วน Hero: กรอบโปสการ์ดซ้าย
+      const postcardCenterY = heroStartY + heroBlockH / 2;
+      ctx.save();
+      ctx.translate(postcardCenterX, postcardCenterY);
+      ctx.rotate((-1.6 * Math.PI) / 180);
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(38, 59, 86, 0.09)';
+      ctx.shadowBlur = 20;
+      ctx.shadowOffsetY = 8;
+      drawRoundRect(ctx, -frameW / 2, -frameH / 2, frameW, frameH, 4);
+      ctx.fillStyle = '#FFFEFC';
+      ctx.fill();
+      ctx.restore();
+
+      drawRoundRect(ctx, -frameW / 2, -frameH / 2, frameW, frameH, 4);
+      ctx.strokeStyle = 'rgba(155, 175, 196, 0.48)';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      const artSize = 204;
+      const artX = -artSize / 2;
+      const artY = -122;
+      ctx.fillStyle = data.bgTint;
+      ctx.fillRect(artX, artY, artSize, artSize);
+      ctx.strokeStyle = 'rgba(155, 175, 196, 0.35)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(artX, artY, artSize, artSize);
+
+      if (artwork.isPhoto) {
+        drawCoverImage(ctx, artwork.img, artX, artY, artSize, artSize);
+      } else {
+        const pad = 18;
+        ctx.drawImage(artwork.img, artX + pad, artY + pad, artSize - pad * 2, artSize - pad * 2);
+      }
+
+      ctx.textBaseline = 'middle';
+      ctx.font = `400 13px ${bodyFont}`;
+      ctx.fillStyle = '#526D8B';
+      ctx.textAlign = 'left';
+      ctx.fillText(`No. ${data.number}`, artX + 2, 108);
+      ctx.textAlign = 'right';
+      ctx.font = `italic 14px "Cormorant Garamond", serif`;
+      ctx.fillText(data.nameEn, artX + artSize - 2, 108);
+      ctx.restore();
+
+      // 1) ส่วน Hero: ข้อความฝั่งขวา
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      let hy = heroStartY + (heroBlockH - rightHeroH) / 2;
+
+      ctx.font = `500 15.5px "Cormorant Garamond", serif`;
+      ctx.fillStyle = '#526D8B';
+      ctx.fillText(data.issueLabel, heroTextX, hy);
+      hy += 26;
+
+      ctx.font = `italic 25px "Cormorant Garamond", serif`;
+      ctx.fillStyle = '#526D8B';
+      ctx.fillText(data.nameEn, heroTextX, hy);
+      hy += 34;
+
+      ctx.font = `400 52px ${displayFont}`;
+      ctx.fillStyle = '#263B56';
+      ctx.fillText(data.nameTh, heroTextX, hy - 4);
+      hy += 66;
+
+      ctx.font = `400 20.5px ${bodyFont}`;
+      ctx.fillStyle = '#263B56';
+      taglineLines.forEach((line) => {
+        ctx.fillText(line, heroTextX, hy);
+        hy += taglineLineH;
+      });
+      hy += 18;
+
+      ctx.font = `400 17px ${bodyFont}`;
+      ctx.textBaseline = 'middle';
+      keywordLayout.rows.forEach((row) => {
+        let px = heroTextX;
+        row.forEach((pill) => {
+          drawRoundRect(ctx, px, hy, pill.width, keywordLayout.pillH, 999);
+          ctx.fillStyle = 'rgba(213, 223, 233, 0.58)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(155, 175, 196, 0.6)';
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#263B56';
+          ctx.fillText(pill.text, px + pill.width / 2, hy + keywordLayout.pillH / 2 + 1);
+          px += pill.width + keywordLayout.pillGap;
+        });
+        hy += keywordLayout.pillH + keywordRowGap;
+      });
+
+      // เส้นคั่นที่ 1
+      ctx.strokeStyle = 'rgba(155, 175, 196, 0.36)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(innerX, divider1Y);
+      ctx.lineTo(innerX + innerW, divider1Y);
+      ctx.stroke();
+
+      // 2) Reflection Note (เต็มทั้งหมด)
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.font = `italic 19.5px "Cormorant Garamond", serif`;
+      ctx.fillStyle = '#526D8B';
+      ctx.fillText('Reflection Note', innerX, storyStartY);
+
+      ctx.font = `400 20.5px ${bodyFont}`;
+      ctx.fillStyle = '#263B56';
+      let sy = storyStartY + 32;
+      storyLines.forEach((line) => {
+        ctx.fillText(line, innerX, sy);
+        sy += storyLineH;
+      });
+
+      // เส้นคั่นที่ 2
+      ctx.strokeStyle = 'rgba(155, 175, 196, 0.36)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(innerX, divider2Y);
+      ctx.lineTo(innerX + innerW, divider2Y);
+      ctx.stroke();
+
+      // 3) กล่องคู่: จุดแข็ง + ข้อความฝากไว้ให้ใจ & มุมโปรด
+      const leftBoxX = innerX;
+      const rightBoxX = innerX + colW + duoGap;
+
+      // กล่องซ้าย: จุดแข็ง
+      drawRoundRect(ctx, leftBoxX, duoStartY, colW, duoH, 8);
+      ctx.fillStyle = '#FAF9F6';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(155, 175, 196, 0.44)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      let ly = duoStartY + boxPadTop;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.font = `400 21px ${displayFont}`;
+      ctx.fillStyle = '#263B56';
+      strengthsTitleLines.forEach((line) => {
+        ctx.fillText(line, leftBoxX + boxPadX, ly);
+        ly += boxTitleLineH;
+      });
+      ly += 14;
+
+      ctx.font = `400 18px ${bodyFont}`;
+      ctx.fillStyle = '#263B56';
+      strengthItems.forEach((lines) => {
+        drawSparkle(ctx, leftBoxX + boxPadX + 6, ly + 11, 5.2, '#526D8B');
+        lines.forEach((line) => {
+          ctx.fillText(line, leftBoxX + boxPadX + 22, ly);
+          ly += bulletLineH;
+        });
+        ly += bulletGap;
+      });
+
+      // กล่องขวา: ข้อความพักใจ & มุมโปรด
+      drawRoundRect(ctx, rightBoxX, duoStartY, colW, duoH, 8);
+      ctx.fillStyle = 'rgba(184, 197, 177, 0.17)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(147, 166, 138, 0.44)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      let ry = duoStartY + boxPadTop;
+      ctx.font = `400 21px ${displayFont}`;
+      ctx.fillStyle = '#263B56';
+      noteTitleLines.forEach((line) => {
+        ctx.fillText(line, rightBoxX + boxPadX, ry);
+        ry += boxTitleLineH;
+      });
+      ry += 12;
+
+      ctx.font = `400 18px ${bodyFont}`;
+      ctx.fillStyle = '#263B56';
+      gentleLines.forEach((line) => {
+        ctx.fillText(line, rightBoxX + boxPadX, ry);
+        ry += gentleLineH;
+      });
+      ry += 14;
+
+      // เส้นประคั่นมุมโปรด
+      ctx.save();
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = 'rgba(147, 166, 138, 0.62)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(rightBoxX + boxPadX, ry);
+      ctx.lineTo(rightBoxX + colW - boxPadX, ry);
+      ctx.stroke();
+      ctx.restore();
+      ry += 12;
+
+      ctx.font = `400 14.5px ${bodyFont}`;
+      ctx.fillStyle = '#526D8B';
+      ctx.fillText('มุมโปรดในเมืองสีน้ำเงิน', rightBoxX + boxPadX, ry);
+      ry += 22;
+
+      ctx.font = `400 17px ${bodyFont}`;
+      ctx.fillStyle = '#263B56';
+      cornerLines.forEach((line) => {
+        ctx.fillText(line, rightBoxX + boxPadX, ry);
+        ry += cornerLineH;
+      });
+
+      // Helper วาดการ์ดย่อยด้านล่าง (แบบคร่าว ๆ)
+      function drawSummarySubcard(yPos, boxH, bgColor, eyebrowText, thaiLabel, infoObj, descLines) {
+        drawRoundRect(ctx, innerX, yPos, innerW, boxH, 8);
+        ctx.fillStyle = bgColor;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(155, 175, 196, 0.44)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        let cy = yPos + subPadY;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.font = `italic 15.5px "Cormorant Garamond", serif`;
+        ctx.fillStyle = '#526D8B';
+        const ew = ctx.measureText(eyebrowText).width;
+        ctx.fillText(eyebrowText, innerX + subPadX, cy);
+
+        ctx.font = `400 15.5px ${bodyFont}`;
+        ctx.fillText(` · ${thaiLabel}`, innerX + subPadX + ew, cy - 1);
+        cy += 24;
+
+        ctx.font = `400 23px ${displayFont}`;
+        ctx.fillStyle = '#263B56';
+        ctx.fillText(infoObj.nameTh, innerX + subPadX, cy);
+        const nameW = ctx.measureText(`${infoObj.nameTh} `).width;
+
+        ctx.font = `italic 20px "Cormorant Garamond", serif`;
+        ctx.fillStyle = '#526D8B';
+        ctx.fillText(`(${infoObj.nameEn})`, innerX + subPadX + nameW, cy + 2);
+        cy += 36;
+
+        ctx.font = `400 18px ${bodyFont}`;
+        ctx.fillStyle = '#526D8B';
+        descLines.forEach((line) => {
+          ctx.fillText(line, innerX + subPadX, cy);
+          cy += subLineH;
+        });
+      }
+
+      // 4) เพื่อนเดินเมืองที่เข้าจังหวะกัน (คร่าว ๆ)
+      drawSummarySubcard(
+        matchStartY,
+        matchBoxH,
+        'rgba(213, 223, 233, 0.28)',
+        'Kindred Spirit',
+        'เพื่อนเดินเมืองที่เข้าจังหวะกัน',
+        matchData,
+        matchDescLines
+      );
+
+      // 5) อีกด้านที่แอบซ่อนอยู่ (คร่าว ๆ — เฉพาะเมื่อมีคะแนนจริงหรือลิงก์แชร์)
+      if (runnerData) {
+        drawSummarySubcard(
+          runnerStartY,
+          runnerBoxH,
+          '#FAF9F6',
+          'Another Quiet Side',
+          'อีกด้านที่แอบซ่อนอยู่ในตัวคุณ',
+          runnerData,
+          runnerDescLines
+        );
+      }
+
+      // ท้ายภาพ
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = `400 18px "Cormorant Garamond", serif`;
+      ctx.fillStyle = '#526D8B';
+      ctx.fillText('© 2026 ANIMAL INSIDE · Vintage Soft Blue Edition', W / 2, cardBottomY + 42);
+
+      return canvas;
+    }
+
+    function canvasToPngBlob(canvas) {
+      return new Promise((resolve, reject) => {
+        try {
+          canvas.toBlob((blob) => {
+            if (blob) resolve(blob);
+            else reject(new Error('สร้างไฟล์ PNG ไม่สำเร็จ'));
+          }, 'image/png');
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    async function generateResultCardBlob(key) {
+      const canvas = await renderResultCanvas(key, true);
+      try {
+        return await canvasToPngBlob(canvas);
+      } catch (err) {
+        const safeCanvas = await renderResultCanvas(key, false);
+        return canvasToPngBlob(safeCanvas);
+      }
+    }
+
+    async function getOrCreateResultBlob(key) {
+      const cacheKey = getCardCacheKey(key);
+      if (cachedCardKey === cacheKey && cachedCardBlob) {
+        return cachedCardBlob;
+      }
+      if (pendingBlobPromise && pendingBlobKey === cacheKey) {
+        return pendingBlobPromise;
+      }
+
+      pendingBlobKey = cacheKey;
+      pendingBlobPromise = generateResultCardBlob(key)
+        .then((blob) => {
+          if (pendingBlobKey === cacheKey) {
+            if (cachedPreviewUrl) URL.revokeObjectURL(cachedPreviewUrl);
+            cachedCardKey = cacheKey;
+            cachedCardBlob = blob;
+            cachedPreviewUrl = URL.createObjectURL(blob);
+          }
+          return blob;
+        })
+        .finally(() => {
+          if (pendingBlobKey === cacheKey) {
+            pendingBlobPromise = null;
+            pendingBlobKey = null;
+          }
+        });
+
+      return pendingBlobPromise;
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function handleCopyLink() {
+      if (!currentAnimalKey) return;
+      const shareUrl = buildShareUrl(currentAnimalKey);
+
+      try {
+        await copyTextToClipboard(shareUrl);
+        showFeedback('คัดลอกลิงก์ผลลัพธ์แล้ว ส่งให้เพื่อนเปิดดูต่อได้เลยครับ');
+      } catch (err) {
+        shareUrlInput.select();
+        showFeedback('คัดลอกลิงก์อัตโนมัติไม่สำเร็จ ลองกด Ctrl+C จากช่องลิงก์แทนนะครับ');
+      }
+    }
+
+    async function handleCopyShareText() {
+      if (!currentAnimalKey) return;
+      const textWithUrl = `${buildShareText(currentAnimalKey)}\n${buildShareUrl(currentAnimalKey)}`;
+
+      try {
+        await copyTextToClipboard(textWithUrl);
+        showFeedback('คัดลอกข้อความพร้อมลิงก์แล้ว นำไปวางแชร์ในแชทได้เลยครับ');
+      } catch (err) {
+        shareUrlInput.select();
+        showFeedback('คัดลอกข้อความอัตโนมัติไม่สำเร็จ ลองคัดลอกลิงก์ด้านล่างแทนนะครับ');
+      }
+    }
+
+    async function handleNativeShare() {
+      if (!currentAnimalKey || !navigator.share) return;
+      const data = animalProfiles[currentAnimalKey];
+      const shareUrl = buildShareUrl(currentAnimalKey);
+      const shareText = buildShareText(currentAnimalKey);
+
+      try {
+        let sharedWithFile = false;
+        if (navigator.canShare) {
+          try {
+            const blob = await getOrCreateResultBlob(currentAnimalKey);
+            const file = new File([blob], `animal-inside-${currentAnimalKey}.png`, { type: 'image/png' });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                title: `${data.nameTh} (${data.nameEn}) — ANIMAL INSIDE`,
+                text: shareText,
+                url: shareUrl,
+                files: [file]
+              });
+              sharedWithFile = true;
+            }
+          } catch (fileErr) {
+            if (fileErr && fileErr.name === 'AbortError') return;
+            sharedWithFile = false;
+          }
+        }
+
+        if (!sharedWithFile) {
+          await navigator.share({
+            title: `${data.nameTh} (${data.nameEn}) — ANIMAL INSIDE`,
+            text: shareText,
+            url: shareUrl
+          });
+        }
+      } catch (err) {
+        if (err && err.name !== 'AbortError') {
+          showFeedback('เปิดเมนูแชร์ของเครื่องไม่สำเร็จ ลองเลือกแอปจากรายการแทนนะครับ');
+        }
+      }
+    }
+
+    async function handleDownloadImage(triggerBtn, successMessage = 'บันทึกรูปผลลัพธ์เรียบร้อยแล้วครับ') {
+      if (!currentAnimalKey) return;
+      if (triggerBtn) triggerBtn.disabled = true;
+      showFeedback('กำลังเตรียมไฟล์ PNG...');
+
+      try {
+        const blob = await getOrCreateResultBlob(currentAnimalKey);
+        downloadBlob(blob, `animal-inside-${currentAnimalKey}.png`);
+        showFeedback(successMessage);
+      } catch (err) {
+        showFeedback('บันทึกรูปไม่สำเร็จ ลองกดใหม่อีกครั้งนะครับ');
+      } finally {
+        if (triggerBtn) triggerBtn.disabled = false;
+      }
+    }
+
+    // ผูกการทำงานหน้าต่างป๊อปอัปแชร์และปุ่มทั้งหมด
+    btnOpenShare.addEventListener('click', openShareModal);
+    shareModalClose.addEventListener('click', closeShareModal);
+    shareModal.addEventListener('click', (event) => {
+      if (event.target === shareModal) closeShareModal();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      if (!shareModal.hidden) {
+        closeShareModal();
+      } else if (isArchiveMode) {
+        closeArchiveToAbout();
+      }
+    });
+
+    shareScrollPrev.addEventListener('click', () => {
+      shareStrip.scrollBy({ left: -210, behavior: 'smooth' });
+    });
+    shareScrollNext.addEventListener('click', () => {
+      shareStrip.scrollBy({ left: 210, behavior: 'smooth' });
+    });
+
+    shareCopyLinkBtn.addEventListener('click', handleCopyLink);
+    shareInlineCopyBtn.addEventListener('click', handleCopyLink);
+    shareUrlInput.addEventListener('click', () => shareUrlInput.select());
+    shareDownloadImgBtn.addEventListener('click', () => handleDownloadImage(shareDownloadImgBtn));
+
+    // กาง/ซ่อนแผง "แอปอื่น ๆ"
+    shareMoreBtn.addEventListener('click', () => {
+      setMorePanelExpanded(shareMorePanel.hidden);
+    });
+    shareMoreClose.addEventListener('click', () => {
+      setMorePanelExpanded(false);
+    });
+
+    // ปุ่มเสริมภายในแผง "แอปอื่น ๆ"
+    shareIgBtn.addEventListener('click', () => {
+      handleDownloadImage(
+        shareIgBtn,
+        'บันทึกรูปผลลัพธ์แล้ว เปิด Instagram เพื่อเลือกรูปนี้ลง Story หรือโพสต์ได้เลยครับ'
+      );
+    });
+    shareCopyTextBtn.addEventListener('click', handleCopyShareText);
+
+    shareOsBtn.hidden = typeof navigator.share !== 'function';
+    shareOsBtn.addEventListener('click', handleNativeShare);
+
+    function initResultPage() {
+      const params = new URLSearchParams(window.location.search);
+      const urlAnimal = params.get('animal');
+      const urlScores = parseSharedScores(params.get('s'));
+
+      if (urlAnimal && animalProfiles[urlAnimal]) {
+        if (urlScores) {
+          sharedAnimalFromUrl = urlAnimal;
+          sharedScoresFromUrl = urlScores;
+          setArchiveMode(false);
+        } else {
+          setArchiveMode(detectArchiveMode(params, urlAnimal, urlScores));
+        }
+        selectAnimal(urlAnimal);
+      } else if (savedResult && animalProfiles[savedResult.animal]) {
+        setArchiveMode(false);
+        selectAnimal(savedResult.animal);
+      } else {
+        setArchiveMode(false);
+        emptyState.hidden = false;
+        resultCard.hidden = true;
+      }
+    }
+
+    bindExpandToggle(resMatchCard, resMatchToggle);
+    bindExpandToggle(resRunnerCard, resRunnerToggle);
+    initResultPage();
+  </script>
+</body>
+</html>

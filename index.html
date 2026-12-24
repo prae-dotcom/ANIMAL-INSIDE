@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANIMAL INSIDE — บันทึกเรื่องราวของตัวตนที่ซ่อนอยู่</title>
+
+  <!-- Google Fonts: ฟอนต์หัวข้อมีบุคลิก + ฟอนต์เนื้อหาอ่านง่าย -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Noto+Sans+Thai:wght@300;400;500;600&family=Noto+Serif+Thai:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- เชื่อมกับไฟล์ CSS หลักของคุณ -->
+  <link rel="stylesheet" href="css/style.css?v=3" />
+
+  <!-- ขยายแถบหัวด้านบนให้ชิดขอบและเร่งสีให้เข้มขึ้นนิดหน่อย (คงดีไซน์เดิม) -->
+  <style>
+    body.home-page .site-header {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 16px 28px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-sizing: border-box;
+      position: relative;
+      z-index: 10;
+      border-bottom: 1px solid rgba(46, 70, 99, 0.4);
+    }
+
+    body.home-page .site-header .brand-logo {
+      color: #1A2F4B;
+    }
+
+    body.home-page .site-header .brand-logo span {
+      color: #3F5D80;
+    }
+
+    body.home-page .site-header .site-nav a {
+      color: #2E4B6D;
+    }
+
+    body.home-page .site-header .site-nav a:hover,
+    body.home-page .site-header .site-nav a.active {
+      color: #1A2F4B;
+      border-bottom-color: #1A2F4B;
+    }
+
+    body.home-page .site-header .site-nav a.active::after {
+      background-color: #1A2F4B;
+    }
+
+    @media (max-width: 600px) {
+      body.home-page .site-header {
+        padding: 14px 18px 12px;
+      }
+    }
+  </style>
+</head>
+<body class="home-page">
+  <!-- ของตกแต่งพื้นหลัง (คลื่นสีฟ้าอ่อน + เส้นโค้ง + อุ้งเท้า + ดาวประกาย 13 ดวงเข้ม-อ่อนสลับกัน) -->
+  <div class="page-decor" aria-hidden="true">
+    <!-- มุมซ้ายบน -->
+    <svg class="decor-blob decor-top-left" viewBox="0 0 260 280" fill="none">
+      <path d="M-20 -10 H165 C155 45 128 72 136 122 C144 172 96 204 42 204 C12 204 -8 198 -20 192 Z" fill="rgba(195, 211, 227, 0.55)" />
+      <path d="M-10 218 C52 246 112 224 148 164 C178 114 210 76 250 10" stroke="#9BAFC4" stroke-width="1.2" opacity="0.65" />
+    </svg>
+
+    <!-- มุมขวาบน (อุ้งเท้า) -->
+    <svg class="decor-paw-corner" viewBox="0 0 64 64" fill="rgba(180, 199, 219, 0.55)">
+      <ellipse cx="17" cy="26" rx="5.5" ry="7" transform="rotate(-22 17 26)" />
+      <ellipse cx="28" cy="17" rx="5.5" ry="7.2" transform="rotate(-6 28 17)" />
+      <ellipse cx="40" cy="18" rx="5.5" ry="7.2" transform="rotate(8 40 18)" />
+      <ellipse cx="49" cy="28" rx="5.2" ry="6.5" transform="rotate(24 49 28)" />
+      <path d="M33 30c-8.2 0-15 5.8-15 12.4 0 4.8 3.9 8.2 8.7 8.2 2.4 0 4.2-1 6.3-2 2.1 1 3.9 2 6.3 2 4.8 0 8.7-3.4 8.7-8.2 0-6.6-6.8-12.4-15-12.4z" />
+    </svg>
+
+    <!-- มุมขวาล่าง -->
+    <svg class="decor-blob decor-bottom-right" viewBox="0 0 320 320" fill="none">
+      <path d="M340 340 H80 C125 278 160 220 218 202 C268 186 304 162 340 120 Z" fill="rgba(195, 211, 227, 0.5)" />
+      <path d="M198 330 C166 248 214 176 266 130 C292 106 302 68 292 18" stroke="#9BAFC4" stroke-width="1.2" opacity="0.65" />
+    </svg>
+
+    <!-- ดาวประกาย 4 แฉก 13 ดวง กระจายทั่วหน้า (เล็ก-ใหญ่ และเข้ม-อ่อนไม่เท่ากัน) -->
+    <!-- โซนบนและรอบหัวข้อ -->
+    <svg class="decor-star sparkle-s01 star-sage twinkle-mid" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1C13.1 7.8 16.2 10.9 23 12C16.2 13.1 13.1 16.2 12 23C10.9 16.2 7.8 13.1 1 12C7.8 10.9 10.9 7.8 12 1Z" />
+    </svg>
+    <svg class="decor-star sparkle-s02 star-denim twinkle-fast" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1C13.1 7.8 16.2 10.9 23 12C16.2 13.1 13.1 16.2 12 23C10.9 16.2 7.8 13.1 1 12C7.8 10.9 10.9 7.8 12 1Z" />
+    </svg>
+    <svg class="decor-star sparkle-s03 star-navy twinkle-slow" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1C13.1 7.8 16.2 10.9 23 12C16.2 13.1 13.1 16.2 12 23C10.9 16.2 7.8 13.1 1 12C7.8 10.9 10.9 7.8 12 1Z" />
+    </svg>
+    <svg class="decor-star sparkle-s04 sparkle-hide-mobile star-sage-deep twinkle-mid" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1C13.1 7.8 16.2 10.9 23 12C16.2 13.1 13.1 16.2 12 23C10.9 16.2 7.8 13.1 1 12C7.8 10.9 10.9 7.8 12 1Z" />
+    </svg>
+
+    <!-- โซนกลางรอบกรอบรูป -->
+    <svg class="decor-star sparkle-s05 sparkle-hide-tablet sparkle-hide-mobile star-deep twinkle-slow" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1C13.1 7.8 16.2 10.9 23 12C16.2 13.1 13.1 16.2 12 23C10.9 16.2 7.8 13.1 1 12C7.8 10.9 10.9 7.8 12 1Z" />
+    </svg>
+    <svg class="decor-star sparkle-s06 star-dusty twinkle-fast" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1C13.1 7.8 16.2 10.9 23 12C16.2 13.1 13.1 16.2 12 23C10.9 16.2 7.8 13.1 1 12C7.8 10.9 10.9 7.8 12 1Z" />
+    </svg>
+    <svg class="decor-star sparkle-s07 sparkle-hide-mobile star-denim twinkle-mid" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1C13.1 7.8 16.2 10.9 23 12C16.2 13.1 13.1 16.2 12 23C10.9 16.2 7.8 13.1 1 12C7.8 10.9 10.9 7.8 12 1Z" />
+    </svg>
+    <svg class="decor-star sparkle-s08 star-sage twinkle-slow" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1C13.1 7.8 16.2 10.9 23 12C16.2 13.1 13.1 16.2 12 23C10.9 16.2 7.8 13.1 1 12C7.8 10.9 10.9 7.8 12 1Z" />
+    </svg>
+
+    <!-- โซนปุ่มเริ่ม ย่อหน้าแนะนำ และเหนือฟุตเตอร์ -->
+    <svg class="decor-star sparkle-s09 star-navy twinkle-fast" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1C13.1 7.8 16.2 10.9 23 12C16.2 13.1 13.1 16.2 12 23C10.9 16.2 7.8 13.1 1 12C7.8 10.9 10.9 7.8 12 1Z" />
+    </svg>
+    <svg class="decor-star sparkle-s10 star-deep twinkle-mid" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1C13.1 7.8 16.2 10.9 23 12C16.2 13.1 13.1 16.2 12 23C10.9 16.2 7.8 13.1 1 12C7.8 10.9 10.9 7.8 12 1Z" />
+    </svg>
+    <svg class="decor-star sparkle-s11 sparkle-hide-tablet sparkle-hide-mobile star-mist twinkle-slow" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1C13.1 7.8 16.2 10.9 23 12C16.2 13.1 13.1 16.2 12 23C10.9 16.2 7.8 13.1 1 12C7.8 10.9 10.9 7.8 12 1Z" />
+    </svg>
+    <svg class="decor-star sparkle-s12 sparkle-hide-mobile star-denim twinkle-fast" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1C13.1 7.8 16.2 10.9 23 12C16.2 13.1 13.1 16.2 12 23C10.9 16.2 7.8 13.1 1 12C7.8 10.9 10.9 7.8 12 1Z" />
+    </svg>
+    <svg class="decor-star sparkle-s13 star-sage-deep twinkle-mid" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1C13.1 7.8 16.2 10.9 23 12C16.2 13.1 13.1 16.2 12 23C10.9 16.2 7.8 13.1 1 12C7.8 10.9 10.9 7.8 12 1Z" />
+    </svg>
+  </div>
+
+  <!-- แถบนำทางด้านบน (Editorial Minimal) -->
+  <header class="site-header">
+    <a href="index.html" class="brand-logo">ANIMAL <span>INSIDE</span></a>
+    <nav class="site-nav">
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="quiz.html">Quiz</a>
+    </nav>
+  </header>
+
+  <main class="container home-container">
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero-section">
+      <p class="hero-eyebrow">A Soft Blue Personality Journal</p>
+      <h1 class="hero-title">บันทึกเรื่องราวของตัวตนที่ซ่อนอยู่</h1>
+
+      <!-- อุ้งเท้าจิ๋วคั่นระหว่างหัวข้อกับกรอบรูป -->
+      <div class="title-paw" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <ellipse cx="6.2" cy="10.2" rx="2.1" ry="2.6" transform="rotate(-20 6.2 10.2)" />
+          <ellipse cx="10.1" cy="6.6" rx="2.1" ry="2.7" transform="rotate(-6 10.1 6.6)" />
+          <ellipse cx="14.5" cy="6.8" rx="2.1" ry="2.7" transform="rotate(8 14.5 6.8)" />
+          <ellipse cx="18.1" cy="10.5" rx="2" ry="2.5" transform="rotate(24 18.1 10.5)" />
+          <path d="M12 11.3c-3.1 0-5.7 2.2-5.7 4.7 0 1.8 1.5 3.1 3.3 3.1.9 0 1.6-.4 2.4-.8.8.4 1.5.8 2.4.8 1.8 0 3.3-1.3 3.3-3.1 0-2.5-2.6-4.7-5.7-4.7z" />
+        </svg>
+      </div>
+
+      <!-- กรอบภาพหลักสไตล์ White Frame (เหมือนโปสการ์ด/หน้าปกนิตยสาร) -->
+      <div class="hero-frame">
+        <div class="hero-collage">
+          <img
+            src="https://i.pinimg.com/736x/fe/3f/8d/fe3f8d35e387a5aa9e69d9a721098212.jpg"
+            alt="ภาพประกอบหลัก ANIMAL INSIDE"
+            class="hero-main-img"
+          />
+          <img
+            src="images/decorations/flower-sticker.png"
+            alt=""
+            class="hero-sticker sticker-top-left"
+            onerror="this.style.display='none'"
+          />
+          <img
+            src="images/decorations/stamp-blue.png"
+            alt=""
+            class="hero-sticker sticker-bottom-right"
+            onerror="this.style.display='none'"
+          />
+        </div>
+        <p class="frame-caption">
+          <span>Issue No. 01</span>
+          <span>Find the quiet creature within your thoughts</span>
+        </p>
+      </div>
+
+      <!-- ปุ่มเริ่มทำแบบทดสอบดีไซน์ Soft Matte (ไม่มีวงขอบขาว) + วงโคจร -->
+      <div class="hero-cta">
+        <div class="cta-orbit-wrap">
+          <!-- เส้นวงโคจรบางไล่จาง + ดาวประกาย 4 แฉก -->
+          <svg class="cta-orbit-svg" viewBox="0 0 460 120" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="orbitLeftGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8FA4BC" stop-opacity="0.15" />
+                <stop offset="38%" stop-color="#8FA4BC" stop-opacity="0.88" />
+                <stop offset="76%" stop-color="#8FA4BC" stop-opacity="0.7" />
+                <stop offset="100%" stop-color="#8FA4BC" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="orbitRightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8FA4BC" stop-opacity="0.25" />
+                <stop offset="42%" stop-color="#8FA4BC" stop-opacity="0.9" />
+                <stop offset="80%" stop-color="#8FA4BC" stop-opacity="0.6" />
+                <stop offset="100%" stop-color="#8FA4BC" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+
+            <!-- วงโค้งด้านซ้ายล่าง -->
+            <path
+              d="M 110 34 C 58 46 28 65 40 83 C 52 100 108 104 166 99"
+              stroke="url(#orbitLeftGrad)"
+              stroke-width="1.2"
+              stroke-linecap="round"
+            />
+            <!-- วงโค้งด้านขวาบน -->
+            <path
+              d="M 318 22 C 388 18 430 30 422 50 C 415 66 392 77 365 82"
+              stroke="url(#orbitRightGrad)"
+              stroke-width="1.2"
+              stroke-linecap="round"
+            />
+
+            <!-- ดาวประกายซ้ายบน -->
+            <path
+              d="M 62 24 C 62 33.3 63.7 35 73 35 C 63.7 35 62 36.7 62 46 C 62 36.7 60.3 35 51 35 C 60.3 35 62 33.3 62 24 Z"
+              fill="#8FA5BF"
+              opacity="0.88"
+            />
+            <!-- ดาวประกายขวาล่าง -->
+            <path
+              d="M 398 75 C 398 86.2 400 88 411 88 C 400 88 398 89.8 398 101 C 398 89.8 396 88 385 88 C 396 88 398 86.2 398 75 Z"
+              fill="#B8C5B1"
+              opacity="0.9"
+            />
+          </svg>
+
+          <!-- ตัวปุ่มแคปซูล Soft Matte -->
+          <a href="quiz.html" class="btn-start-exact">
+            <span class="pill-inner-body">
+              <span class="pill-paw" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="currentColor">
+                  <ellipse cx="7.4" cy="14.2" rx="2.6" ry="3.3" transform="rotate(-22 7.4 14.2)" />
+                  <ellipse cx="12.6" cy="8.8" rx="2.7" ry="3.5" transform="rotate(-7 12.6 8.8)" />
+                  <ellipse cx="19.4" cy="8.8" rx="2.7" ry="3.5" transform="rotate(7 19.4 8.8)" />
+                  <ellipse cx="24.6" cy="14.2" rx="2.6" ry="3.3" transform="rotate(22 24.6 14.2)" />
+                  <path d="M16 14.8c-3.9 0-7.7 4.4-7.7 7.6 0 2.5 1.8 4.1 4.1 4.1 1.4 0 2.5-.6 3.6-.6s2.2.6 3.6.6c2.3 0 4.1-1.6 4.1-4.1 0-3.2-3.8-7.6-7.7-7.6z" />
+                </svg>
+              </span>
+              <span class="pill-divider" aria-hidden="true"></span>
+              <span class="pill-text">เริ่มเลย!</span>
+              <span class="pill-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9.5 6.5 15.5 12 9.5 17.5" />
+                </svg>
+              </span>
+            </span>
+          </a>
+        </div>
+
+        <p class="hero-subnote">พร้อมค้นพบตัวตนอีกด้านของคุณหรือยัง?</p>
+      </div>
+
+      <!-- ข้อความแนะนำสั้นๆ ด้านล่างแบบอบอุ่น อ่านเพลิน -->
+      <div class="hero-intro">
+        <p>
+          เคยสงสัยไหมว่า ไม่ว่าจะเป็นเวลาที่เราครุ่นคิด ตัดสินใจ หรือเพียงนั่งเงียบ ๆ ในวันฝนตก
+          <strong>ตัวตนลึก ๆ ของเราจะสะท้อนผ่านสัตว์ตัวไหนมากที่สุด?</strong>
+          ลองหยุดพักจากความเร่งรีบสักครู่ แล้วออกสำรวจโลกแห่งความคิดของตัวเอง ผ่านเรื่องราวเล็ก ๆ และสัญชาตญาณที่ซ่อนอยู่ภายในตัวคุณ
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 ANIMAL INSIDE · Vintage Soft Blue Edition</p>
+  </footer>
+
+  <!-- เชื่อมกับไฟล์ JS หลักของคุณ -->
+  <script src="js/main.js?v=2"></script>
+</body>
+</html>
