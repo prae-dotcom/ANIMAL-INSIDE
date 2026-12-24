@@ -6,10 +6,10 @@
   <title>หน้าตัวตนของคุณ — ANIMAL INSIDE</title>
 
   <!-- Google Fonts ชุดเดียวกับ index.html และ quiz.html -->
-  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)" />
-  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="[https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Noto+Sans+Thai:wght@300;400;500;600&family=Noto+Serif+Thai:wght@300;400;500;600&display=swap](https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Noto+Sans+Thai:wght@300;400;500;600&family=Noto+Serif+Thai:wght@300;400;500;600&display=swap)"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Noto+Sans+Thai:wght@300;400;500;600&family=Noto+Serif+Thai:wght@300;400;500;600&display=swap"
     rel="stylesheet"
   />
 
@@ -1839,7 +1839,7 @@
 
       <!-- ช่องลิงก์แบบคัดลอกด้วยตัวเองได้ -->
       <div class="share-url-row">
-        <input type="text" class="share-url-input" id="share-url-input" readonly aria-label="ลิงก์ผลลัพธ์" />
+        <input type="text" class="share-url-input" id="share-url-input" readonly aria-label="ลิงก์เว็บไซต์" />
         <button type="button" class="share-inline-copy" id="share-inline-copy-btn">คัดลอกลิงก์</button>
       </div>
 
@@ -2035,6 +2035,7 @@
         accent: '#4A627B',
         bgTint: '#E9EEF4',
         image: 'images/animals/cat.jpg',
+        imagePos: 'center 20%',
         story:
           'คุณมีจังหวะชีวิตเป็นของตัวเองและไม่ค่อยยอมให้ความเร่งรีบของโลกมาลากไปไหนง่าย ๆ คุณเชื่อในความรู้สึกสบายใจและสัญชาตญาณเล็ก ๆ ที่ผุดขึ้นมาเป็นครั้งแรก ไม่ว่าจะอยู่ในห้องที่ฝนพรำหรือกลางร้านเบเกอรี่ไฟอุ่น คุณก็มักเลือกวิธีที่ยังคงความเป็นตัวเองไว้อย่างพอดีและละมุนที่สุด',
         strengths: [
@@ -2381,6 +2382,7 @@
       resImage.onerror = null;
 
       if (data.image) {
+        resImage.style.objectPosition = data.imagePos || 'center 50%';
         resImage.alt = `ภาพประกอบ ${data.nameTh} (${data.nameEn})`;
         resImage.onload = () => {
           resImage.hidden = false;
@@ -2693,18 +2695,21 @@
     /* =========================================
        ระบบแชร์: ป๊อปอัปแสดงภาพผลลัพธ์ + แถบแอปแชร์ + แผงแอปอื่น ๆ
        ========================================= */
-    function buildShareUrl(key) {
+    // ลิงก์เว็บจริงสำหรับใช้แชร์และคัดลอกลิงก์
+    const SITE_URL = 'https://prae-dotcom.github.io/ANIMAL-INSIDE/';
+
+    function buildShareUrl() {
+      const configuredUrl = SITE_URL.trim();
+      if (configuredUrl) return configuredUrl;
+
       const url = new URL(window.location.href);
       url.search = '';
       url.hash = '';
-      url.searchParams.set('animal', key);
-
-      const ctx = getScoresContext(key);
-      if (ctx) {
-        const encoded = animalOrder
-          .map((k) => Math.max(0, Math.round(Number(ctx.scores[k] || 0))))
-          .join(',');
-        url.searchParams.set('s', encoded);
+      // ตัดชื่อไฟล์ result.html และ ?animal=... ออก ให้เหลือลิงก์หน้าแรกของเว็บ
+      if (url.protocol === 'file:') {
+        url.pathname = url.pathname.replace(/[^/]*$/, 'index.html');
+      } else {
+        url.pathname = url.pathname.replace(/[^/]*$/, '');
       }
       return url.toString();
     }
@@ -2727,7 +2732,7 @@
       const data = animalProfiles[key];
       if (!data) return;
 
-      const shareUrl = buildShareUrl(key);
+      const shareUrl = buildShareUrl();
       const shareText = buildShareText(key);
       const textWithUrl = `${shareText}\n${shareUrl}`;
       const mailSubject = `ผลลัพธ์ ANIMAL INSIDE ของฉัน: ${data.nameTh} (${data.nameEn})`;
@@ -2737,19 +2742,19 @@
       sharePreviewImg.alt = `ภาพการ์ดผลลัพธ์ ${data.nameTh} (${data.nameEn})`;
 
       // แถบหลัก
-      shareFbLink.href = `[https://www.facebook.com/sharer/sharer.php?u=$](https://www.facebook.com/sharer/sharer.php?u=$){encodeURIComponent(shareUrl)}`;
-      shareThreadsLink.href = `[https://www.threads.net/intent/post?text=$](https://www.threads.net/intent/post?text=$){encodeURIComponent(textWithUrl)}`;
-      shareWaLink.href = `[https://wa.me/?text=$](https://wa.me/?text=$){encodeURIComponent(textWithUrl)}`;
-      shareLineLink.href = `[https://social-plugins.line.me/lineit/share?url=$](https://social-plugins.line.me/lineit/share?url=$){encodeURIComponent(shareUrl)}`;
-      shareXLink.href = `[https://twitter.com/intent/tweet?text=$](https://twitter.com/intent/tweet?text=$){encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
+      shareFbLink.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
+      shareThreadsLink.href = `https://www.threads.net/intent/post?text=${encodeURIComponent(textWithUrl)}`;
+      shareWaLink.href = `https://wa.me/?text=${encodeURIComponent(textWithUrl)}`;
+      shareLineLink.href = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(shareUrl)}`;
+      shareXLink.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
 
       // แผง "แอปอื่น ๆ"
-      shareTgLink.href = `[https://t.me/share/url?url=$](https://t.me/share/url?url=$){encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`;
-      shareBskyLink.href = `[https://bsky.app/intent/compose?text=$](https://bsky.app/intent/compose?text=$){encodeURIComponent(textWithUrl)}`;
-      shareRedditLink.href = `[https://www.reddit.com/submit?url=$](https://www.reddit.com/submit?url=$){encodeURIComponent(shareUrl)}&title=${encodeURIComponent(shareText)}`;
-      shareLiLink.href = `[https://www.linkedin.com/sharing/share-offsite/?url=$](https://www.linkedin.com/sharing/share-offsite/?url=$){encodeURIComponent(shareUrl)}`;
-      sharePinLink.href = `[https://pinterest.com/pin/create/button/?url=$](https://pinterest.com/pin/create/button/?url=$){encodeURIComponent(shareUrl)}&description=${encodeURIComponent(shareText)}`;
-      shareTumblrLink.href = `[https://www.tumblr.com/widgets/share/tool?canonicalUrl=$](https://www.tumblr.com/widgets/share/tool?canonicalUrl=$){encodeURIComponent(shareUrl)}&caption=${encodeURIComponent(shareText)}`;
+      shareTgLink.href = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`;
+      shareBskyLink.href = `https://bsky.app/intent/compose?text=${encodeURIComponent(textWithUrl)}`;
+      shareRedditLink.href = `https://www.reddit.com/submit?url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(shareText)}`;
+      shareLiLink.href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`;
+      sharePinLink.href = `https://pinterest.com/pin/create/button/?url=${encodeURIComponent(shareUrl)}&description=${encodeURIComponent(shareText)}`;
+      shareTumblrLink.href = `https://www.tumblr.com/widgets/share/tool?canonicalUrl=${encodeURIComponent(shareUrl)}&caption=${encodeURIComponent(shareText)}`;
       shareMailLink.href = `mailto:?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(textWithUrl)}`;
       shareSmsLink.href = `sms:?body=${encodeURIComponent(textWithUrl)}`;
     }
@@ -2818,8 +2823,12 @@
 
     async function copyTextToClipboard(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(text);
-        return;
+        try {
+          await navigator.clipboard.writeText(text);
+          return;
+        } catch (err) {
+          // กรณีเปิดผ่าน file:// หรือเบราว์เซอร์บล็อก Clipboard API ให้ fallback ไปใช้ execCommand ด้านล่าง
+        }
       }
       const temp = document.createElement('textarea');
       temp.value = text;
@@ -2828,6 +2837,7 @@
       temp.style.opacity = '0';
       document.body.appendChild(temp);
       temp.select();
+      temp.setSelectionRange(0, temp.value.length);
       const ok = document.execCommand('copy');
       document.body.removeChild(temp);
       if (!ok) throw new Error('Copy failed');
@@ -2938,7 +2948,7 @@
     function buildSvgDataUrl(svgMarkup, color) {
       let cleaned = svgMarkup.trim();
       if (!/xmlns=/.test(cleaned)) {
-        cleaned = cleaned.replace('<svg', '<svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)"');
+        cleaned = cleaned.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
       }
       if (!/width=/.test(cleaned)) {
         cleaned = cleaned.replace('<svg', '<svg width="320" height="320"');
@@ -2962,15 +2972,35 @@
       return { img, isPhoto: false };
     }
 
-    function drawCoverImage(ctx, img, dx, dy, dw, dh) {
+    function parseObjectPosition(pos = 'center 50%') {
+      const parts = String(pos).trim().toLowerCase().split(/\s+/);
+      const toRatio = (val) => {
+        if (val === 'left' || val === 'top') return 0;
+        if (val === 'center') return 0.5;
+        if (val === 'right' || val === 'bottom') return 1;
+        if (val && val.endsWith('%')) {
+          const n = parseFloat(val);
+          return Number.isFinite(n) ? Math.min(1, Math.max(0, n / 100)) : 0.5;
+        }
+        return 0.5;
+      };
+      let xVal = parts[0] || 'center';
+      let yVal = parts[1] || (xVal === 'top' || xVal === 'bottom' ? xVal : 'center');
+      if (xVal === 'top' || xVal === 'bottom') {
+        yVal = xVal;
+        xVal = parts[1] || 'center';
+      }
+      return { rx: toRatio(xVal), ry: toRatio(yVal) };
+    }
+
+    function drawCoverImage(ctx, img, dx, dy, dw, dh, pos = 'center 50%') {
       const iw = img.naturalWidth || img.width;
       const ih = img.naturalHeight || img.height;
       const scale = Math.max(dw / iw, dh / ih);
       const sw = dw / scale;
       const sh = dh / scale;
-      const sx = (iw - sw) / 2;
-      const sy = (ih - sh) / 2;
-      ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+      const { rx, ry } = parseObjectPosition(pos);
+      ctx.drawImage(img, (iw - sw) * rx, (ih - sh) * ry, sw, sh, dx, dy, dw, dh);
     }
 
     /* สร้างภาพผลลัพธ์: รวมทุกส่วนแบบคร่าว ๆ ยกเว้น Reflection Note ที่ใส่เต็มทั้งหมด (ไม่ใส่ร่องรอยคำตอบ 8 สัตว์) */
@@ -3221,7 +3251,7 @@
       ctx.strokeRect(artX, artY, artSize, artSize);
 
       if (artwork.isPhoto) {
-        drawCoverImage(ctx, artwork.img, artX, artY, artSize, artSize);
+        drawCoverImage(ctx, artwork.img, artX, artY, artSize, artSize, data.imagePos);
       } else {
         const pad = 18;
         ctx.drawImage(artwork.img, artX + pad, artY + pad, artSize - pad * 2, artSize - pad * 2);
@@ -3538,11 +3568,11 @@
 
     async function handleCopyLink() {
       if (!currentAnimalKey) return;
-      const shareUrl = buildShareUrl(currentAnimalKey);
+      const shareUrl = buildShareUrl();
 
       try {
         await copyTextToClipboard(shareUrl);
-        showFeedback('คัดลอกลิงก์ผลลัพธ์แล้ว ส่งให้เพื่อนเปิดดูต่อได้เลยครับ');
+        showFeedback('คัดลอกลิงก์เว็บไซต์แล้ว ส่งให้เพื่อนลองมาเล่นได้เลยครับ');
       } catch (err) {
         shareUrlInput.select();
         showFeedback('คัดลอกลิงก์อัตโนมัติไม่สำเร็จ ลองกด Ctrl+C จากช่องลิงก์แทนนะครับ');
@@ -3551,7 +3581,7 @@
 
     async function handleCopyShareText() {
       if (!currentAnimalKey) return;
-      const textWithUrl = `${buildShareText(currentAnimalKey)}\n${buildShareUrl(currentAnimalKey)}`;
+      const textWithUrl = `${buildShareText(currentAnimalKey)}\n${buildShareUrl()}`;
 
       try {
         await copyTextToClipboard(textWithUrl);
@@ -3565,7 +3595,7 @@
     async function handleNativeShare() {
       if (!currentAnimalKey || !navigator.share) return;
       const data = animalProfiles[currentAnimalKey];
-      const shareUrl = buildShareUrl(currentAnimalKey);
+      const shareUrl = buildShareUrl();
       const shareText = buildShareText(currentAnimalKey);
 
       try {
