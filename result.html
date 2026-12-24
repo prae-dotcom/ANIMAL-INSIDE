@@ -701,7 +701,6 @@
       font-size: 0.9rem;
       color: #5E7565;
     }
-
     /* หน้าต่างป๊อปอัปแชร์ผลลัพธ์ (Share Modal) */
     .share-modal-backdrop {
       position: fixed;
@@ -1318,7 +1317,7 @@
       }
     }
   </style>
-</head>
+  </head>
 <body class="result-page">
   <!-- ของตกแต่งพื้นหลัง -->
   <div class="result-decor" aria-hidden="true">
@@ -1551,7 +1550,6 @@
       </div>
     </article>
   </main>
-
   <!-- หน้าต่างป๊อปอัปแชร์ผลลัพธ์ (เด้งขึ้นมาพร้อมภาพการ์ดผลลัพธ์ทันที) -->
   <div
     class="share-modal-backdrop"
@@ -2279,7 +2277,6 @@
     let cachedPreviewUrl = null;
     let pendingBlobPromise = null;
     let pendingBlobKey = null;
-
     function readSavedResult() {
       try {
         const raw = localStorage.getItem('animalInsideResult');
@@ -2733,7 +2730,6 @@
         window.scrollTo({ top: Math.max((container ? container.offsetTop : 0) - 16, 0), behavior: 'smooth' });
       }
     }
-
     /* =========================================
        ระบบแชร์: ป๊อปอัปแสดงภาพผลลัพธ์ + แถบแอปแชร์ + แผงแอปอื่น ๆ
        ========================================= */
@@ -3139,7 +3135,6 @@
       const { rx, ry } = parseObjectPosition(pos);
       ctx.drawImage(img, (iw - sw) * rx, (ih - sh) * ry, sw, sh, dx, dy, dw, dh);
     }
-
     async function renderResultCanvas(key, preferRealImage = true) {
       if (document.fonts && document.fonts.ready) {
         await document.fonts.ready;
@@ -3540,7 +3535,6 @@
         ctx.fillText(line, rightBoxX + boxPadX, ry);
         ry += cornerLineH;
       });
-
       function drawSummarySubcard(yPos, boxH, bgColor, eyebrowText, thaiLabel, infoObj, descLines) {
         drawRoundRect(ctx, innerX, yPos, innerW, boxH, 8);
         ctx.fillStyle = bgColor;
