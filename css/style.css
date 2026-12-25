@@ -261,6 +261,23 @@ img {
   border-top: 1px solid rgba(155, 175, 196, 0.35);
 }
 
+.footer-sep {
+  margin: 0 8px;
+  opacity: 0.55;
+}
+
+.footer-ref-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: opacity 0.2s ease;
+}
+
+.footer-ref-link:hover {
+  opacity: 0.72;
+}
+
 /* =========================================
 6. Responsive (แท็บเล็ต & มือถือ)
    ========================================= */
@@ -699,8 +716,10 @@ body.home-page .hero-intro {
 @media (prefers-reduced-motion: reduce) {
   .twinkle-slow,
   .twinkle-mid,
-  .twinkle-fast {
+  .twinkle-fast,
+  .footer-ref-link {
     animation: none;
+    transition: none;
   }
 }
 
@@ -938,6 +957,7 @@ body.quiz-page {
   background-color: var(--bg-ivory);
   position: relative;
   min-height: 100vh;
+  min-height: 100svh;
   overflow-x: hidden;
   overflow-x: clip;
 }
@@ -951,6 +971,10 @@ body.quiz-page .site-footer {
 
 .quiz-letter-decor {
   position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   pointer-events: none;
   z-index: 0;
@@ -959,7 +983,11 @@ body.quiz-page .site-footer {
 
 /* กรอบกระดาษเส้นบางมาก ๆ คงฟีลการ์ดโดยไม่ดูอึดอัด */
 .ql-paper-frame {
-  position: fixed;
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  bottom: 18px;
+  left: 18px;
   inset: 18px;
   border: 1px solid rgba(155, 175, 196, 0.22);
   border-radius: 6px;
@@ -981,7 +1009,7 @@ body.quiz-page .site-footer {
 
 /* ชิ้นแสตมป์และตราประทับทั้งหมด (คละตำแหน่งแบบซิกแซ็ก ไม่ติดมุม) */
 .ql-item {
-  position: fixed;
+  position: absolute;
   pointer-events: none;
 }
 
@@ -989,6 +1017,7 @@ body.quiz-page .site-footer {
 
 /* 1. แสตมป์ขอบปรุสีฟ้าอ่อนรูปอุ้งเท้า (NO. 01 · LETTER) */
 .ql-stamp-paw {
+  top: 124px;
   top: max(124px, 16.5%);
   left: 9%;
   width: 142px;
@@ -996,6 +1025,7 @@ body.quiz-page .site-footer {
 }
 
 .ql-stamp-paw-svg {
+  display: block;
   width: 112px;
   height: 87px;
   filter: drop-shadow(0 6px 14px rgba(38, 59, 86, 0.055));
@@ -1022,6 +1052,7 @@ body.quiz-page .site-footer {
 }
 
 .ql-mini-round-svg {
+  display: block;
   width: 100%;
   height: 100%;
   transform: rotate(15deg);
@@ -1037,6 +1068,7 @@ body.quiz-page .site-footer {
 }
 
 .ql-oval-mail-svg {
+  display: block;
   width: 100%;
   height: 100%;
   transform: rotate(-11deg);
@@ -1052,6 +1084,7 @@ body.quiz-page .site-footer {
 }
 
 .ql-tag-airmail-svg {
+  display: block;
   width: 100%;
   height: 100%;
   transform: rotate(8deg);
@@ -1067,6 +1100,7 @@ body.quiz-page .site-footer {
 }
 
 .ql-date-ink-svg {
+  display: block;
   width: 100%;
   height: 100%;
   transform: rotate(-5deg);
@@ -1076,6 +1110,7 @@ body.quiz-page .site-footer {
 
 /* 6. แสตมป์สี่เหลี่ยมจิ๋วลายดอกไม้ (03 · NO. 03) */
 .ql-mini-sq {
+  top: 118px;
   top: max(118px, 16%);
   right: 15.5%;
   width: 66px;
@@ -1083,6 +1118,7 @@ body.quiz-page .site-footer {
 }
 
 .ql-mini-sq-svg {
+  display: block;
   width: 100%;
   height: 100%;
   filter: drop-shadow(0 5px 12px rgba(38, 59, 86, 0.05));
@@ -1099,6 +1135,7 @@ body.quiz-page .site-footer {
 }
 
 .ql-seal-circle-svg {
+  display: block;
   width: 100%;
   height: 100%;
   transform: rotate(13deg);
@@ -1114,6 +1151,7 @@ body.quiz-page .site-footer {
 }
 
 .ql-diamond-stamp-svg {
+  display: block;
   width: 100%;
   height: 100%;
   transform: rotate(12deg);
@@ -1131,6 +1169,7 @@ body.quiz-page .site-footer {
   position: absolute;
   right: 0;
   bottom: 0;
+  display: block;
   width: 90px;
   height: 112px;
   filter: drop-shadow(0 6px 14px rgba(38, 59, 86, 0.055));
@@ -1157,6 +1196,7 @@ body.quiz-page .site-footer {
 }
 
 .ql-pill-ink-svg {
+  display: block;
   width: 100%;
   height: 100%;
   transform: rotate(-7deg);
@@ -1164,8 +1204,9 @@ body.quiz-page .site-footer {
 
 /* --- ของตกแต่งจิ๋วเสริม (อุ้งเท้า, คลื่นลอย, ดอกจัน, ดาวประกาย, จุดหมึก) --- */
 .ql-tiny {
-  position: fixed;
+  position: absolute;
   pointer-events: none;
+  display: block;
   height: auto;
   opacity: var(--ql-op, 0.45);
 }
@@ -1186,7 +1227,8 @@ body.quiz-page .site-footer {
 
 /* ดาวประกาย 4 แฉก 8 ดวง (กระพริบช้า ๆ ละมุนตา) */
 .ql-sparkle {
-  position: fixed;
+  position: absolute;
+  display: block;
   height: auto;
   pointer-events: none;
   opacity: var(--ql-op, 0.5);
@@ -1204,7 +1246,7 @@ body.quiz-page .site-footer {
 
 /* จุดละอองหมึกจิ๋ว 7 จุด */
 .ql-dot {
-  position: fixed;
+  position: absolute;
   border-radius: 50%;
   background-color: currentColor;
   pointer-events: none;
@@ -1249,24 +1291,143 @@ body.quiz-page .site-footer {
   }
 }
 
-/* แท็บเล็ตและมือถือ: ซ่อนชิ้นตราประทับ เหลือกรอบเส้นบางกับดาวจิ๋ว 2 ดวงให้โปร่งสะอาด */
+/* แท็บเล็ตและมือถือ (<= 1040px): คัดแสตมป์หลัก 2 ชิ้น + ตราประทับ 2 ชิ้น ไว้ตามขอบ ไม่บังการ์ดคำถาม */
 @media (max-width: 1040px) {
   .ql-item,
   .ql-tiny,
   .ql-dot,
-  .ql-sparkle {
+  .ql-sparkle,
+  .ql-stamp-paw .ql-waves-1,
+  .ql-vstamp-sage .ql-waves-br {
     display: none;
   }
 
+  /* ปิด drop-shadow บนจอเล็กเพื่อกันบั๊ก SVG mask ถูกตัดใน Safari มือถือ */
+  .ql-stamp-paw-svg,
+  .ql-vstamp-sage-svg {
+    filter: none;
+  }
+
+  /* ตราประทับมุมบนซ้าย-ขวา (วางใต้ Header บนแท็บเล็ต) */
+  .ql-mini-round {
+    display: block;
+    top: 96px;
+    left: 18px;
+    width: 54px;
+    height: 54px;
+    opacity: 0.36;
+    transform: none;
+  }
+
+  .ql-seal-circle {
+    display: block;
+    top: 92px;
+    right: 18px;
+    width: 68px;
+    height: 68px;
+    opacity: 0.42;
+    transform: none;
+  }
+
+  /* แสตมป์มุมล่างซ้าย-ขวา */
+  .ql-stamp-paw {
+    display: block;
+    top: auto;
+    bottom: 18px;
+    left: 16px;
+    width: 88px;
+    height: 68px;
+    opacity: 0.48;
+    transform: none;
+  }
+
+  .ql-stamp-paw-svg {
+    width: 88px;
+    height: 68px;
+  }
+
+  .ql-vstamp-sage {
+    display: block;
+    top: auto;
+    bottom: 18px;
+    right: 16px;
+    width: 72px;
+    height: 89px;
+    opacity: 0.48;
+    transform: none;
+  }
+
+  .ql-vstamp-sage-svg {
+    width: 72px;
+    height: 89px;
+  }
+
+  /* ดาวประกาย 4 ดวง + จุดหมึก 2 จุด ริมขอบ */
   .ql-sp-1,
-  .ql-sp-8 {
+  .ql-sp-4,
+  .ql-sp-5,
+  .ql-sp-8,
+  .ql-dot-3,
+  .ql-dot-6 {
     display: block;
   }
 }
 
+/* มือถือ (<= 600px): ขยับตราประทับไปมุมข้างโลโก้ และย่อแสตมป์มุมล่างให้โปร่งสบายตา */
 @media (max-width: 600px) {
   .ql-paper-frame {
+    top: 10px;
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
     inset: 10px;
     border-radius: 4px;
   }
+
+  .ql-mini-round {
+    top: 16px;
+    left: 12px;
+    width: 44px;
+    height: 44px;
+    opacity: 0.35;
+  }
+
+  .ql-seal-circle {
+    top: 14px;
+    right: 10px;
+    width: 50px;
+    height: 50px;
+    opacity: 0.36;
+  }
+
+  .ql-stamp-paw {
+    bottom: 14px;
+    left: 10px;
+    width: 70px;
+    height: 54px;
+    opacity: 0.42;
+  }
+
+  .ql-stamp-paw-svg {
+    width: 70px;
+    height: 54px;
+  }
+
+  .ql-vstamp-sage {
+    bottom: 14px;
+    right: 10px;
+    width: 56px;
+    height: 69px;
+    opacity: 0.42;
+  }
+
+  .ql-vstamp-sage-svg {
+    width: 56px;
+    height: 69px;
+  }
+
+  .ql-sp-1 { top: 11%; left: 4%; }
+  .ql-sp-4 { top: auto; bottom: 82px; left: 5%; }
+  .ql-sp-5 { top: 11%; right: 4%; }
+  .ql-sp-8 { top: auto; bottom: 88px; right: 5%; }
 }

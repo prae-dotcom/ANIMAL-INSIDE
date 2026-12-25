@@ -22,6 +22,10 @@
       display: none !important;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body.about-page {
       background-color: var(--bg-ivory, #F5F3ED);
       color: var(--deep-blue, #263B56);
@@ -401,7 +405,7 @@
       border: 1px solid #D0D9CC;
       border-radius: 6px;
       padding: 24px 28px;
-      margin-bottom: 34px;
+      margin-bottom: 30px;
     }
 
     .about-note-box .ab-section-title {
@@ -433,6 +437,169 @@
       top: 1px;
       font-size: 0.72rem;
       color: #7C9281;
+    }
+
+    /* ส่วนแหล่งที่มา การอ้างอิง และลิขสิทธิ์ */
+    .about-ref-card {
+      scroll-margin-top: 88px;
+      margin-bottom: 36px;
+    }
+
+    .ref-group {
+      padding-top: 22px;
+      margin-top: 22px;
+      border-top: 1px solid rgba(155, 175, 196, 0.34);
+    }
+
+    .ref-group-title {
+      font-family: var(--font-display, 'DM Twilight', 'Cormorant Garamond', 'Noto Serif Thai', serif);
+      font-size: 1.16rem;
+      font-weight: 400;
+      color: var(--deep-blue, #263B56);
+      margin: 0 0 12px;
+      line-height: 1.4;
+    }
+
+    .ref-image-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .ref-image-item {
+      background-color: #FAF9F6;
+      border: 1px solid rgba(155, 175, 196, 0.38);
+      border-radius: 6px;
+      padding: 12px 14px;
+      min-width: 0;
+    }
+
+    .ref-image-item.is-wide {
+      grid-column: 1 / -1;
+    }
+
+    .ref-item-head {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .ref-item-no {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.84rem;
+      letter-spacing: 0.1em;
+      color: var(--muted-navy, #526D8B);
+    }
+
+    .ref-item-name {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--deep-blue, #263B56);
+    }
+
+    .ref-item-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--muted-navy, #526D8B);
+    }
+
+    .ref-source-tag {
+      display: inline-block;
+      margin-left: auto;
+      font-size: 0.72rem;
+      padding: 1px 8px;
+      border-radius: 999px;
+      color: var(--muted-navy, #526D8B);
+      background-color: rgba(213, 223, 233, 0.48);
+      border: 1px solid rgba(155, 175, 196, 0.42);
+    }
+
+    .ref-link {
+      color: var(--muted-navy, #526D8B);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      transition: color 0.2s ease;
+    }
+
+    .ref-link:hover {
+      color: var(--deep-blue, #263B56);
+    }
+
+    .ref-url {
+      display: block;
+      font-size: 0.78rem;
+      line-height: 1.55;
+    }
+
+    .ref-copyright-note {
+      margin-top: 14px;
+      padding: 12px 16px;
+      background-color: rgba(213, 223, 233, 0.22);
+      border-left: 3px solid rgba(82, 109, 139, 0.55);
+      border-radius: 0 6px 6px 0;
+      font-size: 0.88rem;
+      line-height: 1.72;
+      color: var(--muted-navy, #526D8B);
+    }
+
+    .ref-copyright-note strong {
+      color: var(--deep-blue, #263B56);
+    }
+
+    .ref-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .ref-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.94rem;
+      line-height: 1.78;
+      color: var(--deep-blue, #263B56);
+      overflow-wrap: anywhere;
+    }
+
+    .ref-list li::before {
+      content: '·';
+      position: absolute;
+      left: 3px;
+      top: 0;
+      font-weight: 700;
+      color: var(--muted-navy, #526D8B);
+    }
+
+    .ref-sub-note {
+      color: var(--muted-navy, #526D8B);
+      font-size: 0.88rem;
+    }
+
+    /* ลิงก์อ้างอิงใน Footer */
+    .footer-sep {
+      margin: 0 8px;
+      opacity: 0.55;
+    }
+
+    .footer-ref-link {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: opacity 0.2s ease;
+    }
+
+    .footer-ref-link:hover {
+      opacity: 0.72;
     }
 
     /* ส่วนปุ่มท้ายหน้า */
@@ -478,6 +645,10 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
       .ab-sparkle,
       .about-hero,
       .about-card {
@@ -485,7 +656,9 @@
       }
 
       .creature-card,
-      .creature-link-hint {
+      .creature-link-hint,
+      .ref-link,
+      .footer-ref-link {
         transition: none;
       }
     }
@@ -493,7 +666,8 @@
     /* Responsive หน้า About */
     @media (max-width: 820px) {
       .ab-pillars,
-      .ab-steps {
+      .ab-steps,
+      .ref-image-grid {
         grid-template-columns: 1fr;
       }
 
@@ -529,6 +703,10 @@
 
       .about-note-box {
         padding: 20px 18px;
+      }
+
+      .ref-source-tag {
+        margin-left: 0;
       }
 
       .about-cta-actions .btn-quiz {
@@ -935,6 +1113,209 @@
       </ul>
     </section>
 
+    <!-- แหล่งที่มา การอ้างอิง และลิขสิทธิ์ -->
+    <section class="about-card about-ref-card" id="references" aria-labelledby="references-title">
+      <p class="ab-eyebrow">Sources &amp; Credits</p>
+      <h2 class="ab-section-title" id="references-title">แหล่งที่มา การอ้างอิง และลิขสิทธิ์</h2>
+      <p class="ab-prose">
+        เพื่อความโปร่งใสและเคารพลิขสิทธิ์ของผลงานต้นฉบับ เว็บไซต์ <strong>ANIMAL INSIDE</strong>
+        รวบรวมแหล่งที่มาของรูปภาพ ฟอนต์ กราฟิกตกแต่ง และเครื่องมือที่ใช้พัฒนาไว้ทั้งหมดดังนี้ครับ
+      </p>
+
+      <!-- 1. รูปภาพประกอบทั้งหมด 9 รูป -->
+      <div class="ref-group">
+        <h3 class="ref-group-title">1. รูปภาพประกอบ (Image Credits)</h3>
+        <div class="ref-image-grid">
+          <div class="ref-image-item">
+            <div class="ref-item-head">
+              <span class="ref-item-no">NO. 01</span>
+              <span class="ref-item-name">สุนัขจิ้งจอก</span>
+              <span class="ref-item-en">The Quiet Fox</span>
+              <span class="ref-source-tag">Pinterest</span>
+            </div>
+            <a class="ref-link ref-url" href="https://i.pinimg.com/1200x/a0/07/5a/a0075a77a9533b66ddf50abdc8eec0ae.jpg" target="_blank" rel="noopener noreferrer">
+              https://i.pinimg.com/1200x/a0/07/5a/a0075a77a9533b66ddf50abdc8eec0ae.jpg
+            </a>
+          </div>
+
+          <div class="ref-image-item">
+            <div class="ref-item-head">
+              <span class="ref-item-no">NO. 02</span>
+              <span class="ref-item-name">นกฮูก</span>
+              <span class="ref-item-en">The Quiet Owl</span>
+              <span class="ref-source-tag">Pinterest</span>
+            </div>
+            <a class="ref-link ref-url" href="https://i.pinimg.com/736x/aa/3a/a3/aa3aa3a44b22ccc5631ed849e0cb24f1.jpg" target="_blank" rel="noopener noreferrer">
+              https://i.pinimg.com/736x/aa/3a/a3/aa3aa3a44b22ccc5631ed849e0cb24f1.jpg
+            </a>
+          </div>
+
+          <div class="ref-image-item">
+            <div class="ref-item-head">
+              <span class="ref-item-no">NO. 03</span>
+              <span class="ref-item-name">หมาป่า</span>
+              <span class="ref-item-en">The Quiet Wolf</span>
+              <span class="ref-source-tag">Pinterest</span>
+            </div>
+            <a class="ref-link ref-url" href="https://i.pinimg.com/1200x/fa/b2/57/fab257293f5b73c944f6e6c5b3e98c5c.jpg" target="_blank" rel="noopener noreferrer">
+              https://i.pinimg.com/1200x/fa/b2/57/fab257293f5b73c944f6e6c5b3e98c5c.jpg
+            </a>
+          </div>
+
+          <div class="ref-image-item">
+            <div class="ref-item-head">
+              <span class="ref-item-no">NO. 04</span>
+              <span class="ref-item-name">โลมา</span>
+              <span class="ref-item-en">The Quiet Dolphin</span>
+              <span class="ref-source-tag">Pinterest</span>
+            </div>
+            <a class="ref-link ref-url" href="https://i.pinimg.com/1200x/00/95/34/009534d588f07583e87b89c7e4440b24.jpg" target="_blank" rel="noopener noreferrer">
+              https://i.pinimg.com/1200x/00/95/34/009534d588f07583e87b89c7e4440b24.jpg
+            </a>
+          </div>
+
+          <div class="ref-image-item">
+            <div class="ref-item-head">
+              <span class="ref-item-no">NO. 05</span>
+              <span class="ref-item-name">ช้าง</span>
+              <span class="ref-item-en">The Quiet Elephant</span>
+              <span class="ref-source-tag">Pinterest</span>
+            </div>
+            <a class="ref-link ref-url" href="https://i.pinimg.com/736x/32/40/95/3240952750609002e41171b717f3d238.jpg" target="_blank" rel="noopener noreferrer">
+              https://i.pinimg.com/736x/32/40/95/3240952750609002e41171b717f3d238.jpg
+            </a>
+          </div>
+
+          <div class="ref-image-item">
+            <div class="ref-item-head">
+              <span class="ref-item-no">NO. 06</span>
+              <span class="ref-item-name">แมว</span>
+              <span class="ref-item-en">The Quiet Cat</span>
+              <span class="ref-source-tag">Pinterest</span>
+            </div>
+            <a class="ref-link ref-url" href="https://i.pinimg.com/736x/3e/1e/60/3e1e60c8c1d159800cbc24dad2dded3b.jpg" target="_blank" rel="noopener noreferrer">
+              https://i.pinimg.com/736x/3e/1e/60/3e1e60c8c1d159800cbc24dad2dded3b.jpg
+            </a>
+          </div>
+
+          <div class="ref-image-item">
+            <div class="ref-item-head">
+              <span class="ref-item-no">NO. 07</span>
+              <span class="ref-item-name">อีกา</span>
+              <span class="ref-item-en">The Quiet Raven</span>
+              <span class="ref-source-tag">Pinterest</span>
+            </div>
+            <a class="ref-link ref-url" href="https://i.pinimg.com/736x/f7/2e/93/f72e937497a1b348eccfe942bad65e44.jpg" target="_blank" rel="noopener noreferrer">
+              https://i.pinimg.com/736x/f7/2e/93/f72e937497a1b348eccfe942bad65e44.jpg
+            </a>
+          </div>
+
+          <div class="ref-image-item">
+            <div class="ref-item-head">
+              <span class="ref-item-no">NO. 08</span>
+              <span class="ref-item-name">กวาง</span>
+              <span class="ref-item-en">The Quiet Deer</span>
+              <span class="ref-source-tag">Pinterest</span>
+            </div>
+            <a class="ref-link ref-url" href="https://i.pinimg.com/1200x/f4/81/85/f48185fbc9a8f76094cca34bcb41de7c.jpg" target="_blank" rel="noopener noreferrer">
+              https://i.pinimg.com/1200x/f4/81/85/f48185fbc9a8f76094cca34bcb41de7c.jpg
+            </a>
+          </div>
+
+          <div class="ref-image-item is-wide">
+            <div class="ref-item-head">
+              <span class="ref-item-no">HOME</span>
+              <span class="ref-item-name">สุนัขซามอยด์ (ภาพประกอบหน้าแรก index.html)</span>
+              <span class="ref-item-en">Samoyed</span>
+              <span class="ref-source-tag">Pinterest</span>
+            </div>
+            <a class="ref-link ref-url" href="https://i.pinimg.com/736x/fe/3f/8d/fe3f8d35e387a5aa9e69d9a721098212.jpg" target="_blank" rel="noopener noreferrer">
+              https://i.pinimg.com/736x/fe/3f/8d/fe3f8d35e387a5aa9e69d9a721098212.jpg
+            </a>
+          </div>
+        </div>
+
+        <p class="ref-copyright-note">
+          <strong>หมายเหตุลิขสิทธิ์ภาพ:</strong> ลิงก์ข้างต้นเป็นลิงก์ไฟล์ภาพที่รวบรวมผ่าน Pinterest
+          ลิขสิทธิ์ของภาพประกอบทั้งหมดยังคงเป็นของศิลปินหรือเจ้าของผลงานต้นฉบับแต่ละท่าน
+          เว็บไซต์นี้จัดทำขึ้นเพื่อการศึกษาและไม่แสวงหากำไร หากเจ้าของผลงานต้องการให้เพิ่มเติมชื่อเครดิตต้นฉบับหรือนำภาพออก
+          สามารถติดต่อผู้จัดทำได้ทันที
+        </p>
+        <!-- TODO (แนะนำ): หากหาหน้า Pin ต้นฉบับหรือชื่อผู้วาดพบภายหลัง สามารถเปลี่ยนลิงก์และระบุชื่อผู้วาดเพิ่มได้ตรงนี้ครับ -->
+      </div>
+
+      <!-- 2. ฟอนต์ที่ใช้งาน -->
+      <div class="ref-group">
+        <h3 class="ref-group-title">2. ฟอนต์และตัวอักษร (Typography)</h3>
+        <ul class="ref-list">
+          <li>
+            <strong>Cormorant Garamond</strong>, <strong>Noto Sans Thai</strong> และ <strong>Noto Serif Thai</strong>
+            — เรียกใช้งานผ่าน
+            <a class="ref-link" href="https://fonts.google.com/" target="_blank" rel="noopener noreferrer">Google Fonts</a>
+            <span class="ref-sub-note">(เงื่อนไขการใช้งานเป็นไปตามใบอนุญาตของแต่ละฟอนต์บน Google Fonts)</span>
+          </li>
+          <!-- TODO: เติมชื่อผู้สร้าง / ลิงก์แหล่งดาวน์โหลด และตรวจสอบเงื่อนไขลิขสิทธิ์การใช้งานบนเว็บของ DM Twilight และ GiGi Font TH -->
+          <li>
+            <strong>DM Twilight</strong> และ <strong>GiGi Font TH</strong>
+            — ฟอนต์สำหรับหัวข้อและเนื้อหาภาษาไทยที่ใช้งานภายในเว็บไซต์
+            <span class="ref-sub-note">(กรุณาระบุชื่อผู้ออกแบบ/แหล่งดาวน์โหลด และตรวจสอบเงื่อนไขการใช้งานเชิงสาธารณะก่อนเผยแพร่)</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 3. เนื้อหา กราฟิกตกแต่ง และการใช้ AI ช่วยพัฒนา -->
+      <div class="ref-group">
+        <h3 class="ref-group-title">3. เนื้อหา ของตกแต่ง และการใช้ AI ช่วยพัฒนา</h3>
+        <ul class="ref-list">
+          <li>
+            <strong>เนื้อหาคำถามและคำบรรยายผลลัพธ์:</strong>
+            เรื่องเล่า 12 ข้อ บุคลิกสัตว์ทั้ง 8 ชนิด จุดแข็ง และข้อความฝากใจ สร้างสรรค์ขึ้นเพื่อความบันเทิงและการสำรวจมุมมองตนเองเบื้องต้น
+            โดยมีเครื่องมือปัญญาประดิษฐ์ (AI) ช่วยในการร่างและเรียบเรียงถ้อยคำ ไม่ได้คัดลอกหรืออ้างอิงเป็นแบบวินิจฉัยทางจิตวิทยาคลินิก
+          </li>
+          <li>
+            <strong>กราฟิกตกแต่งและตรา SVG:</strong>
+            พื้นหลังรูปทรงโค้ง (Blob) ประกายดาว 4 แฉก กรอบกระดาษ และตรา SVG สัญลักษณ์สัตว์ทั้ง 8 ชนิด
+            สร้างขึ้นด้วยโค้ด Inline SVG และ CSS โดยตรงภายในเว็บไซต์ โดยมี AI ช่วยออกแบบและเขียนโค้ดประกอบ
+          </li>
+          <li>
+            <strong>โค้ดและระบบการทำงาน:</strong>
+            โครงสร้างหน้าเว็บ ระบบคำนวณสัดส่วนเปอร์เซ็นต์รวม 100% ระบบสร้างภาพการ์ดผลลัพธ์ PNG และป๊อปอัปแชร์
+            พัฒนาขึ้นโดยมี AI เป็นผู้ช่วยเขียนและปรับปรุงโค้ด
+          </li>
+        </ul>
+      </div>
+
+      <!-- 4. ไอคอนแพลตฟอร์มแชร์ -->
+      <div class="ref-group">
+        <h3 class="ref-group-title">4. ไอคอนแพลตฟอร์มและเครื่องหมายการค้า</h3>
+        <ul class="ref-list">
+          <li>
+            ไอคอนช่องทางแชร์ในหน้าผลลัพธ์ ได้แก่ Facebook, Messenger, Instagram, Threads, WhatsApp, LINE, X,
+            Telegram, Bluesky, Reddit, LinkedIn, Pinterest และ Tumblr
+            ใช้เพื่อเชื่อมโยงปุ่มแชร์ไปยังแต่ละแพลตฟอร์มเท่านั้น เครื่องหมายการค้าและโลโก้ทั้งหมดเป็นสิทธิ์ของเจ้าของแต่ละผู้ให้บริการ
+          </li>
+        </ul>
+      </div>
+
+      <!-- 5. เทคโนโลยีและพื้นที่เผยแพร่ -->
+      <div class="ref-group">
+        <h3 class="ref-group-title">5. เทคโนโลยีและพื้นที่เผยแพร่เว็บไซต์</h3>
+        <ul class="ref-list">
+          <li>
+            พัฒนาด้วยมาตรฐานเว็บ <strong>HTML5</strong>, <strong>CSS3</strong>, <strong>JavaScript</strong>,
+            <strong>Canvas API</strong> (สร้างไฟล์ภาพการ์ดผลลัพธ์ PNG), <strong>Web Share API</strong>
+            และ <code>localStorage</code> (เก็บข้อมูลเฉพาะในเบราว์เซอร์ของผู้ใช้)
+          </li>
+          <li>
+            เผยแพร่บนอินเทอร์เน็ตผ่าน <strong>GitHub Pages</strong> ที่
+            <a class="ref-link" href="https://prae-dotcom.github.io/ANIMAL-INSIDE/" target="_blank" rel="noopener noreferrer">
+              https://prae-dotcom.github.io/ANIMAL-INSIDE/
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <!-- ปุ่มชวนไปเริ่มทำแบบทดสอบ -->
     <section class="about-cta-section">
       <h2 class="about-cta-title">พร้อมเดินเข้าสู่เมืองสีน้ำเงินแล้วหรือยัง?</h2>
@@ -948,7 +1329,11 @@
   </main>
 
   <footer class="site-footer">
-    <p>© 2026 ANIMAL INSIDE · Vintage Soft Blue Edition</p>
+    <p>
+      © 2026 ANIMAL INSIDE · Vintage Soft Blue Edition
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="#references" class="footer-ref-link">แหล่งที่มาและอ้างอิง</a>
+    </p>
   </footer>
 
   <!-- เชื่อมกับไฟล์ JS หลัก -->
